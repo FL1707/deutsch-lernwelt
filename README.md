@@ -11,4 +11,4 @@ Die Seite besteht aus einer Datei (`index.html`). Der Fortschritt wird nur im Br
 
 **Ändern:** Inhalte in `quellcode/content.js`, Wortlisten in `quellcode/drills.js`, Zeichnungen in `quellcode/diagrams.js`. Danach im Ordner `quellcode/` den Befehl `python3 build.py` ausführen.
 
-Die Märchentexte stammen aus den Kinder- und Hausmärchen der Brüder Grimm (Ausgabe 1857, gemeinfrei), Rechtschreibung angepasst. Alle Übungen sind selbst formuliert.
+Die Märchentexte (`quellcode/maerchen.js`) stammen von Jacob und Wilhelm Grimm (gemeinfrei) und stehen in heutiger Rechtschreibung. Alle Merksätze und Übungen sind selbst formuliert.

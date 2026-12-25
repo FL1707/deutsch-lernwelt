@@ -367,6 +367,7 @@ function exShell(ch, ex, c){
   const top = el("div", { class:"exhead" }, `<button class="back2">← Alle Übungen</button><h2>${ex.title}</h2>`);
   top.querySelector("button").onclick = () => renderPracticeList(ch, (c.innerHTML="", c));
   c.appendChild(top);
+  if(ex.story) c.appendChild(el("div", {}, storyHtml(ex.story, "📖 Märchen lesen: " + STORIES[ex.story].title)));
   const body = el("div", { class:"exbody" }); c.appendChild(body);
   return body;
 }
@@ -640,6 +641,10 @@ function exWrite(ch, ex, body){
   const p = chP(ch.id);
   body.appendChild(el("p", { class:"note" }, esc(ex.prompt)));
   if(ex.keywords) body.appendChild(el("div", { class:"kw" }, ex.keywords.map(k=>`<span>${esc(k)}</span>`).join("")));
+  if(ex.deck){ const dk = el("div", { class:"deck" }), re = el("button", { class:"btn small ghost" }, "🎲 Neue Karten ziehen");
+    const saved = "karten-" + ex.id, show = () => { dk.innerHTML = BAUKASTEN.map(([k, l], i) => `<div class="tile"><small>${esc(k)}</small><b>${esc(l[(p.notes[saved] || [])[i] || 0])}</b></div>`).join(""); };
+    const pull = () => { p.notes[saved] = BAUKASTEN.map(x => Math.floor(Math.random() * x[1].length)); save(); show(); };
+    if(p.notes[saved]) show(); else pull(); re.onclick = pull; body.append(dk, re); }
   const ta = el("textarea", { rows:"8", class:"ans big", placeholder:"Schreibe hier deinen Text … oder sprich ihn mit 🎤 ein." }); ta.value = p.notes[ex.id] || "";
   ta.oninput = () => { p.notes[ex.id] = ta.value; save(); };
   const btn = el("button", { class:"btn" }, "Fertig – Musterlösung zeigen");
@@ -716,7 +721,7 @@ function renderTest(ch, c){
 }
 
 // ================= GROSSER ABSCHLUSSTEST =================
-const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v1";
+const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v2";
 var examTimer = null;
 const EXAM_TASKS = [];
 FINAL_EXAM.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => EXAM_TASKS.push(Object.assign({ sec: si, id: "s"+si+"t"+ti }, t))));

@@ -50,7 +50,23 @@ function schlossSvg(){
     <path d="M70,308 q50,-62 100,0 Z" fill="#8a5a33"/>${[[60,314],[95,318],[130,313],[180,316],[205,310],[230,317]].map(([x,y]) => `<g fill="#2b1a12"><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x+7}" cy="${y}" r="3"/><circle cx="${x+13}" cy="${y}" r="4"/></g>`).join("")}
     ${bee(180,110,1.700)}<path d="M160,82 l5,-17 9,10 6,-14 7,14 9,-10 4,17 Z" fill="#f4b400" stroke="#a97c00" stroke-width="2"/>${bee(90,70,.7)}${bee(110,175,.7)}${bee(255,60,.6)}`;
 }
+function bergSvg(){
+  const baum = (x, y) => `<path d="M${x-16},${y} L${x},${y-44} L${x+16},${y} Z" fill="#4f8a5b"/><rect x="${x-3}" y="${y}" width="6" height="9" fill="#6b3f1e"/>`;
+  const kopf = (x, c, m) => `<path d="M${x-15},618 L${x-9},580 H${x+9} L${x+15},618 Z" fill="${c}"/><circle cx="${x}" cy="568" r="13" fill="#f3cfa8"/><path d="M${x-14},562 a14,13 0 0 1 28,0 Z" fill="${c}"/><circle cx="${x-4}" cy="567" r="1.800"/><circle cx="${x+5}" cy="567" r="1.800"/><path d="${m ? `M${x-5},573 q5,5 10,0` : `M${x-5},576 q5,-5 10,0`}" stroke="#7a3b22" stroke-width="2" fill="none"/>`;
+  return `<rect width="800" height="650" rx="14" fill="#dcecf5"/><ellipse cx="150" cy="110" rx="62" ry="20" fill="#fff"/><ellipse cx="655" cy="170" rx="70" ry="20" fill="#fff"/><circle cx="90" cy="230" r="28" fill="#ffd84d"/>
+    <path d="M10,625 L150,430 L230,350 L300,215 L370,120 L430,120 L520,230 L590,340 L680,440 L790,625 Z" fill="#b9b0a2"/><path d="M370,120 L430,120 L462,160 L425,150 L400,168 L372,150 L345,160 Z" fill="#fff"/>
+    <path d="M190,612 C330,600 560,590 610,530 C640,480 330,500 270,440 C230,390 520,410 530,350 C530,300 330,330 330,270 C330,220 440,240 430,190 L402,130" fill="none" stroke="#f0e6d2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M400,120 V52" stroke="#7a4a1f" stroke-width="6"/><path d="M403,54 q34,-14 62,0 t54,0 V84 q-26,14 -54,0 t-62,0 Z" fill="#f4b400"/>
+    ${baum(120,560)}${baum(725,585)}${baum(230,400)}${baum(590,400)}
+    ${kopf(60,"#c4502f",1)}${kopf(98,"#4b7bb5",1)}${kopf(150,"#2f9e6e",0)}
+    ${bee(395,560,.8)}<g fill="#2b1a12"><circle cx="452" cy="566" r="5"/><circle cx="461" cy="566" r="4"/><circle cx="469" cy="566" r="5"/></g><g transform="translate(510,566)"><ellipse rx="17" ry="9" fill="#fff" stroke="#8a8a94" stroke-width="1.500"/><circle cx="14" cy="-12" r="7" fill="#2f9e6e"/><path d="M20,-12 l9,2 -9,3 Z" fill="#e07b39"/></g>
+    <g transform="translate(560,455)"><rect x="-26" y="-24" width="52" height="40" fill="#cdc0db"/><rect x="-36" y="-38" width="18" height="54" fill="#b8a9c9"/><rect x="18" y="-38" width="18" height="54" fill="#b8a9c9"/><path d="M-39,-38 l12,-22 12,22 Z M15,-38 l12,-22 12,22 Z" fill="#7b2d5b"/><path d="M-8,16 v-16 a8,8 0 0 1 16,0 v16 Z" fill="#5a3414"/></g>
+    ${[[350,452],[368,458],[386,451],[359,440],[378,439]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#c9b8d6" stroke-width="2"/>`).join("")}
+    <g stroke="#6d6a75" stroke-width="6" fill="none"><circle cx="425" cy="362" r="11"/><path d="M436,362 h46 v12 M468,362 v10"/></g>
+    <g transform="translate(378,258)"><rect x="-17" y="-16" width="34" height="34" rx="6" fill="#f4a800" stroke="#8a5a00" stroke-width="2"/><rect x="-19" y="-22" width="38" height="8" rx="3" fill="#8a5a00"/></g>`;
+}
 const DIAGRAMS = {
+  berg: { vb:"0 0 800 650", draw:bergSvg, items:[["anfang","Brüder spotten",105,524],["tiere","Tiere retten",455,528],["schloss","verwunschenes Schloss",590,494],["perlen","Perlen suchen",300,476],["schluessel","Schlüssel holen",352,364],["erkennen","Jüngste erkennen",470,256],["ende","glückliches Ende",600,72]].map(([id, name, x, y]) => ({ id, name, keys:[name], t:[0,0], m:[x,y] })) },
   prep: { vb:"0 0 800 456", draw:prepSvg, items:PREP.map(([n], i) => ({ id:n, name:n, keys:["=" + n], t:[0,0], m:[100 + (i%4)*200, 188 + Math.floor(i/4)*230] })) },
   stufen: { vb:"0 0 640 350", draw:stufenSvg, items:[["positiv","Positiv",120],["komparativ","Komparativ",320],["superlativ","Superlativ",520]].map(([id, name, x]) => ({ id, name, keys:["=" + id], t:[0,0], m:[x,326] })) },
   stern: { vb:"0 0 780 340", draw:sternSvg, items:[] },

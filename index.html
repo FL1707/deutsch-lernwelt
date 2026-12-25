@@ -341,6 +341,7 @@ textarea.ans.big{min-height:170px}
 .lungw.in .sac{transform:scale(1.22)}.lungw.in .lung{transform:scale(1.1)}
 .lungw .diag{max-width:460px;margin:0 auto}
 /* Deutsch */
+.deck{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:8px 0}.deck small{display:block;color:var(--muted);font-weight:700}.deck .tile{margin:0;border-color:var(--c)}.tile ul{margin:6px 0;padding-left:20px;font-size:15px}
 .d-w{font-family:Fredoka,Nunito,sans-serif;font-size:24px;font-weight:600;text-anchor:middle}
 .grp{grid-column:1/-1;margin:16px 4px 0;font-size:23px}.grid>.grp:first-child{color:#fff;margin-top:-14px;margin-bottom:6px;position:relative}
 .ans.one{display:block;width:100%;font:inherit;font-size:19px;font-weight:700;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}.ans.one:focus,.gapin:focus{outline:none;border-color:var(--c)}
@@ -408,7 +409,23 @@ function schlossSvg(){
     <path d="M70,308 q50,-62 100,0 Z" fill="#8a5a33"/>${[[60,314],[95,318],[130,313],[180,316],[205,310],[230,317]].map(([x,y]) => `<g fill="#2b1a12"><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x+7}" cy="${y}" r="3"/><circle cx="${x+13}" cy="${y}" r="4"/></g>`).join("")}
     ${bee(180,110,1.700)}<path d="M160,82 l5,-17 9,10 6,-14 7,14 9,-10 4,17 Z" fill="#f4b400" stroke="#a97c00" stroke-width="2"/>${bee(90,70,.7)}${bee(110,175,.7)}${bee(255,60,.6)}`;
 }
+function bergSvg(){
+  const baum = (x, y) => `<path d="M${x-16},${y} L${x},${y-44} L${x+16},${y} Z" fill="#4f8a5b"/><rect x="${x-3}" y="${y}" width="6" height="9" fill="#6b3f1e"/>`;
+  const kopf = (x, c, m) => `<path d="M${x-15},618 L${x-9},580 H${x+9} L${x+15},618 Z" fill="${c}"/><circle cx="${x}" cy="568" r="13" fill="#f3cfa8"/><path d="M${x-14},562 a14,13 0 0 1 28,0 Z" fill="${c}"/><circle cx="${x-4}" cy="567" r="1.800"/><circle cx="${x+5}" cy="567" r="1.800"/><path d="${m ? `M${x-5},573 q5,5 10,0` : `M${x-5},576 q5,-5 10,0`}" stroke="#7a3b22" stroke-width="2" fill="none"/>`;
+  return `<rect width="800" height="650" rx="14" fill="#dcecf5"/><ellipse cx="150" cy="110" rx="62" ry="20" fill="#fff"/><ellipse cx="655" cy="170" rx="70" ry="20" fill="#fff"/><circle cx="90" cy="230" r="28" fill="#ffd84d"/>
+    <path d="M10,625 L150,430 L230,350 L300,215 L370,120 L430,120 L520,230 L590,340 L680,440 L790,625 Z" fill="#b9b0a2"/><path d="M370,120 L430,120 L462,160 L425,150 L400,168 L372,150 L345,160 Z" fill="#fff"/>
+    <path d="M190,612 C330,600 560,590 610,530 C640,480 330,500 270,440 C230,390 520,410 530,350 C530,300 330,330 330,270 C330,220 440,240 430,190 L402,130" fill="none" stroke="#f0e6d2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M400,120 V52" stroke="#7a4a1f" stroke-width="6"/><path d="M403,54 q34,-14 62,0 t54,0 V84 q-26,14 -54,0 t-62,0 Z" fill="#f4b400"/>
+    ${baum(120,560)}${baum(725,585)}${baum(230,400)}${baum(590,400)}
+    ${kopf(60,"#c4502f",1)}${kopf(98,"#4b7bb5",1)}${kopf(150,"#2f9e6e",0)}
+    ${bee(395,560,.8)}<g fill="#2b1a12"><circle cx="452" cy="566" r="5"/><circle cx="461" cy="566" r="4"/><circle cx="469" cy="566" r="5"/></g><g transform="translate(510,566)"><ellipse rx="17" ry="9" fill="#fff" stroke="#8a8a94" stroke-width="1.500"/><circle cx="14" cy="-12" r="7" fill="#2f9e6e"/><path d="M20,-12 l9,2 -9,3 Z" fill="#e07b39"/></g>
+    <g transform="translate(560,455)"><rect x="-26" y="-24" width="52" height="40" fill="#cdc0db"/><rect x="-36" y="-38" width="18" height="54" fill="#b8a9c9"/><rect x="18" y="-38" width="18" height="54" fill="#b8a9c9"/><path d="M-39,-38 l12,-22 12,22 Z M15,-38 l12,-22 12,22 Z" fill="#7b2d5b"/><path d="M-8,16 v-16 a8,8 0 0 1 16,0 v16 Z" fill="#5a3414"/></g>
+    ${[[350,452],[368,458],[386,451],[359,440],[378,439]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#c9b8d6" stroke-width="2"/>`).join("")}
+    <g stroke="#6d6a75" stroke-width="6" fill="none"><circle cx="425" cy="362" r="11"/><path d="M436,362 h46 v12 M468,362 v10"/></g>
+    <g transform="translate(378,258)"><rect x="-17" y="-16" width="34" height="34" rx="6" fill="#f4a800" stroke="#8a5a00" stroke-width="2"/><rect x="-19" y="-22" width="38" height="8" rx="3" fill="#8a5a00"/></g>`;
+}
 const DIAGRAMS = {
+  berg: { vb:"0 0 800 650", draw:bergSvg, items:[["anfang","Brüder spotten",105,524],["tiere","Tiere retten",455,528],["schloss","verwunschenes Schloss",590,494],["perlen","Perlen suchen",300,476],["schluessel","Schlüssel holen",352,364],["erkennen","Jüngste erkennen",470,256],["ende","glückliches Ende",600,72]].map(([id, name, x, y]) => ({ id, name, keys:[name], t:[0,0], m:[x,y] })) },
   prep: { vb:"0 0 800 456", draw:prepSvg, items:PREP.map(([n], i) => ({ id:n, name:n, keys:["=" + n], t:[0,0], m:[100 + (i%4)*200, 188 + Math.floor(i/4)*230] })) },
   stufen: { vb:"0 0 640 350", draw:stufenSvg, items:[["positiv","Positiv",120],["komparativ","Komparativ",320],["superlativ","Superlativ",520]].map(([id, name, x]) => ({ id, name, keys:["=" + id], t:[0,0], m:[x,326] })) },
   stern: { vb:"0 0 780 340", draw:sternSvg, items:[] },
@@ -582,8 +599,45 @@ const DRILLS = {
     return { t:"in", q:`Possessivpronomen zu „${p[0]}“: Das ist … ${n.w}.`, a:[f, f + " " + n.w].concat(f === "eure" ? ["euere"] : f === "unsere" ? ["unsre"] : []) }; }
 };
 </script>
+<script>// ================= MÄRCHENTEXTE (Jacob und Wilhelm Grimm, gemeinfrei) =================
+// Fassungen wie im Unterricht verwendet, in heutiger Rechtschreibung.
+const STORIES = {
+biene: { title:"Die Bienenkönigin", text:[
+"Zwei Königssöhne gingen einmal auf Abenteuer und gerieten in ein wildes, wüstes Leben, sodass sie gar nicht wieder nach Haus kamen. Der Jüngste, welcher der Dummling hieß, ging aus und suchte seine Brüder. Aber als er sie fand, verspotteten sie ihn, dass er mit seiner Einfalt sich durch die Welt schlagen wolle, da sie zwei nicht durchkämen und wären doch viel klüger.",
+"Da zogen sie miteinander fort und kamen an einen Ameisenhaufen. Die zwei Ältesten wollten ihn aufwühlen und sehen, wie die kleinen Ameisen in der Angst herumkröchen und ihre Eier forttrügen; aber der Dummling sagte: „Lasst die Tiere in Frieden, ich leid’s nicht, dass ihr sie stört.“",
+"Da gingen sie weiter und kamen an einen See, auf dem schwammen viele, viele Enten. Die zwei Brüder wollten ein paar fangen und braten, aber der Dummling sagte wieder: „Lasst die Tiere in Frieden, ich leid’s nicht, dass ihr sie tötet.“",
+"Endlich kamen sie an ein Bienennest, darin war so viel Honig, dass er am Stamm herunterlief. Die zwei wollten Feuer unter den Baum legen und die Bienen ersticken, damit sie den Honig wegnehmen könnten. Der Dummling hielt sie aber wieder ab und sprach: „Lasst die Tiere in Frieden, ich leid’s nicht, dass ihr sie verbrennt.“",
+"Da kamen die drei Brüder in ein Schloss, wo in den Ställen lauter steinerne Pferde standen, auch war kein Mensch zu sehen, und sie gingen durch alle Säle, bis sie vor eine Türe ganz am Ende kamen, davor hingen drei Schlösser. Es war aber mitten in der Türe ein Lädlein, dadurch konnte man in die Stube sehen. Da sahen sie ein graues Männchen an einem Tische sitzen, das riefen sie an, einmal, zweimal, aber es hörte nicht. Endlich riefen sie zum dritten Mal, da stand es auf und kam heraus. Es sprach aber kein Wort, sondern fasste sie an und führte sie zu einem reich besetzten Tisch; und als sie gegessen und getrunken hatten, führte es einen jeglichen in ein eigenes Schlafgemach.",
+"Am andern Morgen kam es zu dem Ältesten, winkte ihm und brachte ihn zu einer steinernen Tafel, darauf standen die drei Aufgaben geschrieben, wodurch das Schloss erlöst werden konnte. Die erste war: In dem Wald unter dem Moos lagen die tausend Perlen der Königstochter, die mussten aufgesucht werden, und wenn vor Sonnenuntergang noch eine einzige fehlte, so ward der, welcher gesucht hatte, zu Stein. Der Älteste ging hin und suchte den ganzen Tag, als aber der Tag zu Ende war, hatte er erst hundert gefunden. Es folgte, wie auf der Tafel stand, und er ward in Stein verwandelt.",
+"Am folgenden Tag unternahm der zweite Bruder das Abenteuer. Es ging ihm aber nicht besser als dem ältesten, er fand nicht mehr als zweihundert Perlen und ward zu Stein.",
+"Endlich kam auch an den Dummling die Reihe, der suchte im Moos, es war aber so schwer, die Perlen zu finden, und ging so langsam! Da setzte er sich auf einen Stein und weinte. Und wie er so saß, kam der Ameisenkönig, dem er einmal das Leben erhalten hatte, mit fünftausend Ameisen, und es währte gar nicht lang, so hatten diese die Perlen miteinander gefunden und auf einen Haufen getragen.",
+"Die zweite Aufgabe aber war, den Schlüssel zu der Schlafkammer der Königstochter aus dem See zu holen. Wie der Dummling zum See kam, schwammen die Enten, die er einmal gerettet hatte, heran, tauchten unter und holten den Schlüssel aus der Tiefe.",
+"Die dritte Aufgabe aber war die schwerste: Aus den drei schlafenden Töchtern des Königs sollte die jüngste und die liebste herausgesucht werden. Sie glichen sich aber vollkommen und waren durch nichts verschieden, als dass die älteste ein Stück Zucker, die zweite Sirup, die jüngste einen Löffel voll Honig gegessen hatte, und es war bloß an dem Hauch zu erkennen, welche den Honig gegessen. Da kam aber die Bienenkönigin von den Bienen, die der Dummling vor dem Feuer geschützt, und versuchte den Mund von allen dreien. Zuletzt blieb sie auf dem Mund sitzen, der Honig gegessen, und so erkannte der Königssohn die rechte.",
+"Da war aller Zauber vorbei. Alles war aus dem Schlaf erlöst, und wer von Stein war, erhielt seine menschliche Gestalt wieder. Und der Dummling vermählte sich mit der jüngsten und liebsten Tochter und ward König nach ihres Vaters Tod; seine zwei Brüder aber erhielten die beiden andern Schwestern."] },
+stern: { title:"Sterntaler", text:[
+"Es war einmal ein kleines Mädchen, dem waren Vater und Mutter gestorben, und es war so arm, dass es kein Kämmerchen mehr hatte, darin zu wohnen, und kein Bettchen mehr hatte, darin zu schlafen, und endlich gar nichts mehr als die Kleider auf dem Leib und ein Stückchen Brot in der Hand, das ihm ein mitleidiges Herz geschenkt hatte. Es war aber gut und fromm. Und weil es so von aller Welt verlassen war, ging es im Vertrauen auf den lieben Gott hinaus ins Feld.",
+"Da begegnete ihm ein armer Mann, der sprach: „Ach, gib mir etwas zu essen, ich bin so hungrig.“ Es reichte ihm das ganze Stückchen Brot und sagte: „Gott segne dir’s“, und ging weiter. Da kam ein Kind, das jammerte und sprach: „Es friert mich so an meinem Kopfe, schenk mir etwas, womit ich ihn bedecken kann.“ Da tat es seine Mütze ab und gab sie ihm. Und als es noch eine Weile gegangen war, kam wieder ein Kind und hatte kein Leibchen an und fror: Da gab es ihm seins. Und noch weiter, da bat eins um ein Röcklein, das gab es auch von sich hin.",
+"Endlich gelangte es in einen Wald, und es war schon dunkel geworden. Da kam noch eins und bat um ein Hemdlein, und das fromme Mädchen dachte: „Es ist dunkle Nacht, da sieht dich niemand, du kannst wohl dein Hemd weggeben“, und zog das Hemd ab und gab es auch noch hin.",
+"Und wie es so stand und gar nichts mehr hatte, fielen auf einmal die Sterne vom Himmel und waren lauter blanke Taler. Und ob es gleich sein Hemdlein weggegeben, so hatte es ein neues an, und das war vom allerfeinsten Linnen. Da sammelte es sich die Taler hinein und war reich für sein Lebtag."] },
+maeusehaut: { title:"Prinzessin Mäusehaut", text:[
+"Ein König hatte drei Töchter. Da wollte er wissen, welche ihn am liebsten hätte. Er ließ sie zu sich und fragte sie. Die älteste sprach, sie habe ihn lieber als das ganze Königreich. Die zweite, als alle Edelsteine und Perlen auf der Welt. Die dritte aber sagte, sie habe ihn lieber als das Salz. Der König war aufgebracht, dass sie ihre Liebe zu ihm mit einer so geringen Sache vergleiche, übergab sie einem Diener und befahl, er solle sie in den Wald führen und töten.",
+"Wie sie in den Wald gekommen waren, bat die Prinzessin den Diener um ihr Leben. Dieser war ihr treu und sagte auch, er wolle mit ihr gehen und ganz nach ihren Befehlen tun. Die Prinzessin verlangte aber nichts als ein Kleid von Mäusehaut. Und als er ihr das geholt hatte, wickelte sie sich hinein und ging fort.",
+"Sie ging geradezu an den Hof eines benachbarten Königs, gab sich für einen Mann aus und bat den König, dass er sie in seine Dienste nehme. Abends musste sie ihm die Stiefel ausziehen, die warf er ihr allemal an den Kopf. Einmal fragte er, woher sie sei. „Aus dem Lande, wo man den Leuten die Stiefel nicht um den Kopf wirft.“ Der König wurde aufmerksam.",
+"Endlich brachten ihm die anderen Diener einen Ring: Mäusehaut habe ihn verloren, der sei zu kostbar, den müsse er gestohlen haben. Der König ließ Mäusehaut vor sich kommen und fragte, woher der Ring sei. Da konnte sich Mäusehaut nicht länger verbergen. Sie wickelte sich von der Mäusehaut los und ihre goldgelben Haare quollen hervor. Und sie trat heraus, so schön, dass der König gleich die Krone von seinem Kopf abnahm und ihr aufsetzte und sie für seine Gemahlin erklärte.",
+"Zu der Hochzeit wurde auch der Vater der Mäusehaut eingeladen, der glaubte, seine Tochter sei schon längst tot, und erkannte sie nicht wieder. Auf der Tafel aber waren alle Speisen, die ihm vorgesetzt wurden, ungesalzen, da wurde er ärgerlich und sagte: „Ich will lieber nicht leben als solche Speise essen!“ Wie er das Wort ausgesagt hatte, sprach die Königin zu ihm: „Jetzt wollt Ihr nicht leben ohne Salz, und doch habt Ihr mich einmal wollen töten lassen, weil ich sagte, ich hätte Euch lieber als Salz!“ Da erkannte er seine Tochter und küsste sie und bat sie um Verzeihung, und es war ihm lieber als sein Königreich und alle Edelsteine der Welt, dass er sie wiedergefunden hatte."] }
+};
+function storyHtml(id, titel, offen){ const m = STORIES[id]; return `<details class="story"${offen ? " open" : ""}><summary>${titel}</summary>${m.text.map(p => `<p>${p}</p>`).join("")}<p class="small">Jacob und Wilhelm Grimm, in heutiger Rechtschreibung.</p></details>`; }
+
+// Karten für „Schreibe ein eigenes Märchen“
+const BAUKASTEN = [
+  ["Held / Heldin", ["ein armer Müllerssohn","die jüngste Königstochter","ein mutiges Hirtenmädchen","ein verspotteter Prinz","die Tochter eines Fischers","ein kleiner Schneider"]],
+  ["Gegenspieler", ["eine neidische Königin","ein wütender Drache","eine alte Hexe","ein habgieriger Riese","ein schlauer Wolf","ein finsterer Zauberer"]],
+  ["Magische Hilfe", ["eine sprechende Eule","ein silberner Schlüssel","drei fleißige Zwerge","eine gute Fee","ein Mantel, der unsichtbar macht","ein dankbarer Fisch"]],
+  ["Aufgabe", ["einen Bruder aus Stein erlösen","drei goldene Federn finden","den höchsten Berg besteigen","ein verwunschenes Schloss befreien","das Wasser des Lebens holen","ein schweres Rätsel lösen"]]
+];
+</script>
 <script>// ================= INHALTE: Deutsch – Märchen und Grammatik =================
-// Märchentexte: Brüder Grimm, Kinder- und Hausmärchen, Ausgabe 1857 (gemeinfrei), Rechtschreibung angepasst.
+// Märchentexte (gemeinfrei) stehen in maerchen.js. Alle Übungen und Merksätze sind selbst formuliert.
 // Fragetypen:  mc = Auswahl (die erste Antwort ist richtig, sie wird gemischt), open = freie Antwort mit Schlüsselwörtern, inn = genaue Antwort
 // Übungstypen: quiz, sort, order, label, pick {falsch|*richtig}, gap [Lösung|auch richtig], mark (*Wort antippen), write, drill (Trainer)
 const mc = (q, ...opts) => ({ t:"mc", q, opts, a:0 });
@@ -593,34 +647,50 @@ const P_ = (pts, task) => Object.assign({}, task, { pts });
 
 const TOPIC = { title:"Märchen und Grammatik", emoji:"👑", key:"maerchen-grammatik" };
 
+// Datum in allen richtigen Schreibweisen
+const MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+function datum(t, m, j, alsListe){ const z = x => String(x).padStart(2, "0"), r = [];
+  [String(t), z(t)].forEach(a => { [String(m), z(m)].forEach(b => ["", " "].forEach(l => r.push(a + "." + l + b + "." + l + j))); ["", " "].forEach(l => r.push(a + "." + l + MONATE[m-1] + " " + j)); r.push(a + " " + MONATE[m-1] + " " + j); });
+  const u = [...new Set([t + ". " + MONATE[m-1] + " " + j, ...r])]; return alsListe ? u : u.join("|"); }
+
 const CHAPTERS = [
 // ================================================================ 1
 {
   id:"maerchen", group:"Märchen", emoji:"🏰", color:"#7b2d5b", title:"Märchenmerkmale", short:"Woran erkennst du ein Märchen?",
   learn:`<h3>⭐ Das Wichtigste</h3>
   <div class="box sum"><ul>
-    <li><b>Ort und Zeit</b> sind unbestimmt: „Es war einmal …“, „in einem Wald“.</li>
-    <li>Die <b>Figuren</b> sind Typen: König, Prinzessin, Hexe, armes Kind. Oft haben sie keinen Namen.</li>
-    <li>Es gibt <b>Gegensätze</b>: gut – böse, arm – reich, klug – dumm, fleißig – faul.</li>
-    <li>Die Hauptfigur muss <b>Aufgaben oder Prüfungen</b> bestehen.</li>
-    <li>Es passiert <b>Wunderbares</b>: Zauber, Verwandlungen, sprechende oder helfende Tiere.</li>
-    <li><b>Magische Zahlen</b> kommen vor: 3, 7, 12, 13.</li>
-    <li>Am Ende <b>siegt das Gute</b>. Das Gute wird belohnt, das Böse oft bestraft.</li>
-    <li>Oft gibt es feste <b>Formeln und Verse</b>: „Spieglein, Spieglein an der Wand …“</li>
+    <li><b>1. Aufbau:</b> Anfang mit einer Notlage → Hauptteil mit Aufgaben und Prüfungen → Schluss mit glücklichem Ende.</li>
+    <li><b>2. Figuren:</b> typische Märchenfiguren wie König, Prinzessin, Hexe, Zwerg oder sprechendes Tier.</li>
+    <li><b>3. Erzählweise:</b> alte Ausdrücke, feste Wendungen („Es war einmal …“) und magische Zahlen (3, 7, 12).</li>
+    <li><b>4. Ort und Zeit:</b> Beides bleibt ungenau („vor langer Zeit“, „in einem Schloss“).</li>
   </ul></div>
-  <div class="box def">Ein <b>Märchen</b> ist eine erfundene Geschichte, in der wunderbare Dinge ganz selbstverständlich geschehen. <b>Volksmärchen</b> wurden lange mündlich weitererzählt, bevor jemand sie aufschrieb. Niemand weiß, wer sie erfunden hat.</div>
-  <h3>Merkmale mit Beispielen</h3>
-  <table class="tbl fintbl"><tr><th>Merkmal</th><th>Beispiel</th></tr>
-    <tr><td>Anfangsformel</td><td>Es war einmal … / Vor langer Zeit …</td></tr>
+  <div class="box def">Ein <b>Märchen</b> ist eine erfundene Geschichte, in der wunderbare Dinge ganz selbstverständlich geschehen. <b>Volksmärchen</b> wurden lange mündlich weitererzählt, bevor jemand sie aufschrieb.</div>
+  <h3>1. Aufbau: die drei Handlungsbausteine</h3>
+  <div class="three"><div class="tile c-geo"><b>🧩 Anfang</b><p><b>Schwierige Situation</b>, in der die Hauptfigur steckt: Hunger, Armut, Streit oder Spott in der Familie.</p></div>
+    <div class="tile oc3"><b>🧩 Hauptteil</b><p><b>Problem</b>, das der Held oder die Heldin löst: Aufgaben, Prüfungen, Abenteuer. Oft helfen Tiere, Zauberwesen oder magische Gegenstände.</p></div>
+    <div class="tile c-pol"><b>🧩 Schluss</b><p><b>Glückliches Ende:</b> Das Gute wird belohnt, das Böse häufig bestraft.</p></div></div>
+  <h3>2. Figuren</h3>
+  <table class="tbl fintbl"><tr><td>Held / Heldin</td><td>der jüngste Königssohn, ein armes Mädchen, eine mutige Prinzessin</td></tr>
+    <tr><td>Gegenspieler</td><td>eine Hexe, eine böse Stiefmutter, ein Riese, ein Wolf</td></tr>
+    <tr><td>Magische Helfer</td><td>Zwerge, Feen, sprechende Tiere, ein Zauberring, eine Wunderlampe</td></tr></table>
+  <h3>3. Erzählweise</h3>
+  <table class="tbl fintbl"><tr><td>Anfangsformel</td><td>Es war einmal … / Vor langer Zeit …</td></tr>
     <tr><td>Schlussformel</td><td>Und wenn sie nicht gestorben sind, dann leben sie noch heute.</td></tr>
-    <tr><td>Magische Zahl</td><td>drei Aufgaben, sieben Zwerge, zwölf Brüder</td></tr>
-    <tr><td>Zauber</td><td>Der Prinz wird in einen Frosch verwandelt.</td></tr>
-    <tr><td>Magischer Gegenstand</td><td>der sprechende Spiegel, das Tischlein deck dich</td></tr>
-    <tr><td>Vers</td><td>Knusper, knusper, Knäuschen, wer knuspert an meinem Häuschen?</td></tr></table>
-  <div class="box tip">💡 <b>Achtung:</b> Nicht jedes Märchen hat alle Merkmale! „Die Bienenkönigin“ beginnt zum Beispiel nicht mit „Es war einmal“. Prüfe, welche Merkmale du findest, und belege sie mit einer Textstelle.</div>`,
+    <tr><td>Alte Ausdrücke</td><td>„er ward zu Stein“, „es währte nicht lang“, „für sein Lebtag“</td></tr>
+    <tr><td>Magische Zahlen</td><td><b>drei</b> Wünsche, <b>sieben</b> Zwerge, <b>zwölf</b> Brüder</td></tr>
+    <tr><td>Verse</td><td>Spieglein, Spieglein an der Wand …</td></tr></table>
+  <h3>4. Ort und Zeit</h3>
+  <p>Du erfährst nie genau, wo und wann das Märchen spielt: „hinter den Bergen“, „in einem Wald“, „vor langer Zeit“.</p>
+  <div class="box tip">💡 <b>Achtung:</b> Nicht jedes Märchen hat alle Merkmale! „Die Bienenkönigin“ beginnt zum Beispiel nicht mit „Es war einmal“. Prüfe jedes Merkmal und <b>belege es mit einer Textstelle</b>.</div>
+  <h3>✍️ Ein Märchen schreiben</h3>
+  <div class="split"><div class="tile"><b>Erst planen</b><ul><li>Welche Figuren kommen vor: gute Figuren und Gegenspieler?</li><li>Welche Prüfungen gibt es? Oft sind es drei.</li><li>Wer oder was hilft?</li><li>Wie geht es märchenhaft aus?</li></ul></div>
+    <div class="tile"><b>Dann schreiben</b><ul><li>Schreibe im <em>Präteritum</em>: es war, sie ging, er fand.</li><li>Nutze Märchenwendungen: Vor langer Zeit … / Eines Tages jedoch … / Tagein, tagaus …</li><li>Zeige, was die Figuren sagen und denken: „Fürchte dich nicht“, sprach der Zwerg.</li></ul></div></div>
+  ${storyHtml("maeusehaut", "📖 Übungsmärchen: Prinzessin Mäusehaut")}`,
   practice:[
     { type:"sort", id:"m1", title:"Typisch Märchen?", prompt:"Passt das zu einem Märchen oder nicht?", cats:[["ja","👑 typisch Märchen"],["nein","📰 nicht typisch"]],
       items:[["Es war einmal …","ja"],["Am 12. Mai 2024 in Berlin …","nein"],["ein sprechender Wolf","ja"],["drei Wünsche","ja"],["ein genauer Wetterbericht","nein"],["Das Gute siegt.","ja"],["eine böse Stiefmutter","ja"],["Quellenangaben und Statistiken","nein"],["ein verzaubertes Schloss","ja"],["ein Interview mit einem Fußballer","nein"]] },
+    { type:"sort", id:"m8", title:"Die drei Handlungsbausteine", prompt:"Was gehört in den Anfang, was in den Hauptteil, was in den Schluss eines Märchens?", cats:[["a","🧩 Anfang"],["h","🧩 Hauptteil"],["s","🧩 Schluss"]], items:[["Die Familie hat nichts mehr zu essen.","a"],["Die Stiefmutter ist lieblos.","a"],["Ein Mädchen hat keine Eltern mehr.","a"],["Der Held muss drei Aufgaben lösen.","h"],["Ein sprechendes Tier hilft.","h"],["Die Heldin sucht einen Zauberring.","h"],["Die Hexe wird bestraft.","s"],["Der Zauber ist vorbei und es gibt eine Hochzeit.","s"],["Das Gute wird belohnt.","s"]] },
+    { type:"sort", id:"m9", title:"Held, Gegenspieler oder Helfer?", prompt:"Welche Rolle passt am besten?", cats:[["h","🦸 Held / Heldin"],["g","😈 Gegenspieler"],["m","✨ magische Helfer"]], items:[["der verspottete jüngste Sohn","h"],["ein armes, gutes Mädchen","h"],["der mutige Schneider","h"],["die neidische Königin","g"],["ein wütender Drache","g"],["die Hexe im Wald","g"],["eine sprechende Ente","m"],["ein Tarnumhang","m"],["eine gute Fee","m"]] },
     { type:"sort", id:"m2", title:"Welches Merkmal ist das?", prompt:"Ordne jedes Beispiel dem passenden Merkmal zu.", cats:[["f","Formel oder Vers"],["z","magische Zahl"],["w","Zauber und Wunder"],["g","Gegensatz"]],
       items:[["Und wenn sie nicht gestorben sind …","f"],["Rapunzel, Rapunzel, lass dein Haar herunter!","f"],["sieben Geißlein","z"],["drei Aufgaben","z"],["zwölf Brüder","z"],["Ein Prinz wird zum Frosch.","w"],["Ein Spiegel kann sprechen.","w"],["die fleißige und die faule Tochter","g"],["der arme Müller und der reiche König","g"]] },
     { type:"quiz", id:"m3", title:"Fragen zu den Merkmalen", questions:[
@@ -637,6 +707,15 @@ const CHAPTERS = [
     { type:"pick", id:"m4", title:"Tippe das richtige Wort an", prompt:"Nur ein Ausdruck passt.", lines:[
       "Ort und Zeit sind im Märchen {genau angegeben|*unbestimmt}.","Oft kommen magische {*Zahlen|Rechnungen} wie 3 und 7 vor.","Die Hauptfigur muss {*Prüfungen|Interviews} bestehen.","Wunderbare Dinge geschehen {nie|*ganz selbstverständlich}.","Am Ende siegt {*das Gute|der Zufall}.","„Spieglein, Spieglein an der Wand“ ist ein {*Vers|Datum}."] },
     { type:"mark", id:"m5", title:"Merkmale im Text finden", prompt:"Tippe die sechs Wörter an, die besonders typisch für Märchen sind: zwei Figuren, eine Zahl, zwei Wörter für Zauber und ein magisches Tier.", lines:["Ein armer *König hatte *drei Töchter.","Die jüngste wurde von einer *Hexe *verwünscht.","Da half ihr ein *sprechender *Fuchs."] },
+    { type:"sort", id:"m10", story:"maeusehaut", title:"Prinzessin Mäusehaut gliedern", prompt:"Lies zuerst das Märchen. Ordne dann die Ereignisse den drei Handlungsbausteinen zu.", cats:[["a","🧩 Anfang"],["h","🧩 Hauptteil"],["s","🧩 Schluss"]], items:[["Der König fragt, welche Tochter ihn am liebsten hat.","a"],["Der König ist wütend wegen des Salzes.","a"],["Die jüngste Tochter soll getötet werden.","a"],["Sie verkleidet sich mit einem Kleid aus Mäusehaut.","h"],["Sie dient als Mann bei einem anderen König.","h"],["Ein kostbarer Ring wird gefunden.","h"],["Sie wird Königin und feiert Hochzeit.","s"],["Der Vater bekommt ungesalzene Speisen.","s"],["Der Vater bittet um Verzeihung.","s"]] },
+    { type:"quiz", id:"m11", story:"maeusehaut", title:"Prinzessin Mäusehaut: Merkmale prüfen", questions:[
+      open("Mit welcher Sache vergleicht die dritte Tochter ihre Liebe?", [["salz"]], "Mit Salz."),
+      open("Welche magische Zahl kommt vor?", [["=3","=drei"]], "Drei: Der König hat drei Töchter."),
+      open("Nenne zwei typische Märchenfiguren aus dem Text.", [["koenig","prinzessin","diener","tochter","toechter","koenigin","maeusehaut"]], "Zum Beispiel König und Prinzessin.", 2),
+      open("Warum hat das Märchen ein glückliches Ende?", [["hochzeit","heirat","verzeih","erkenn","erkannt","koenigin","versoehn","wiedergef","gefunden","gemahlin"]], "Die Prinzessin wird Königin, der Vater erkennt sie und bittet um Verzeihung."),
+      mc("Was wird über Ort und Zeit gesagt?","Beides bleibt ungenau","Es spielt 1812 in Hanau","Es spielt im Winter in Kassel","Es spielt gestern"),
+      mc("Welche Anfangsformel hat das Märchen?","Keine – es beginnt gleich mit dem König","Es war einmal","Vor langer Zeit","Hinter den sieben Bergen"),
+      mc("Was erkennt der Vater durch das ungesalzene Essen?","Wie wichtig Salz ist und wie sehr die Tochter ihn liebte","Dass der Koch krank ist","Dass das Essen verzaubert ist","Dass er keinen Hunger hat") ]},
     { type:"quiz", id:"m6", extra:true, title:"Welches Märchen ist es?", questions:[
       mc("Zwei Geschwister finden im Wald ein Haus aus Brot und Kuchen.","Hänsel und Gretel","Rapunzel","Frau Holle","Dornröschen"),
       mc("Eine goldene Kugel fällt in den Brunnen.","Der Froschkönig","Aschenputtel","Die Bremer Stadtmusikanten","Rumpelstilzchen"),
@@ -644,18 +723,18 @@ const CHAPTERS = [
       mc("Vier alte Tiere vertreiben die Räuber aus einem Haus.","Die Bremer Stadtmusikanten","Der Wolf und die sieben Geißlein","Die Bienenkönigin","Frau Holle"),
       mc("Eine Königin fragt jeden Tag ihren Spiegel.","Schneewittchen","Sterntaler","Rapunzel","Hänsel und Gretel"),
       mc("Ein Männchen kann Stroh zu Gold spinnen.","Rumpelstilzchen","Das tapfere Schneiderlein","Die Bienenkönigin","Dornröschen") ]},
-    { type:"write", id:"m7", extra:true, title:"Schreibe einen Märchenanfang", prompt:"Schreibe den Anfang eines eigenen Märchens (mindestens vier Sätze). Benutze eine Anfangsformel, eine typische Figur und eine magische Zahl. Schreibe im Präteritum.", keywords:["Anfangsformel","König","drei Aufgaben","Zauber","verwunschener Wald"],
-      muster:"Es war einmal ein armer Müllerssohn, der lebte am Rande eines großen Waldes. Eines Tages begegnete ihm ein kleiner Zwerg. Der Zwerg sprach: „Ich gebe dir drei Aufgaben. Wenn du sie löst, wird der Zauber gebrochen und das Schloss ist erlöst.“ Da machte sich der Müllerssohn auf den Weg." } ],
-  cards:[["Volksmärchen","Wurde lange mündlich weitererzählt und später aufgeschrieben. Der Verfasser ist unbekannt."],["Anfangsformel","Es war einmal …"],["Schlussformel","Und wenn sie nicht gestorben sind, dann leben sie noch heute."],["Magische Zahlen","3, 7, 12, 13"],["Figuren im Märchen","Typen, oft ohne Namen: König, Prinzessin, Hexe, armes Kind"],["Gegensätze","gut – böse, arm – reich, klug – dumm, fleißig – faul"],["Ort und Zeit","Sie sind unbestimmt."],["Das Wunderbare","Zauber, Verwandlungen, sprechende Tiere, magische Gegenstände"],["Ende des Märchens","Das Gute siegt und wird belohnt."]],
+    { type:"write", id:"m7", deck:true, title:"Schreibe ein eigenes Märchen", prompt:"Ziehe vier Karten und erfinde dazu ein Märchen mit Anfang, Hauptteil und Schluss. Denke an eine Überschrift, eine Märchenwendung, eine magische Zahl und das Präteritum.", keywords:["Es war einmal","eines Tages","drei Aufgaben","sprach","glücklich"],
+      muster:"Der Müllerssohn und die sprechende Eule. Es war einmal ein armer Müllerssohn, der lebte am Rande eines großen Waldes. Eines Tages jedoch verwandelte eine Hexe seine Schwester in Stein. „Wie kann ich sie erlösen?“, fragte er. „Löse drei Aufgaben“, sprach eine alte Eule, „ich will dir helfen.“ Tagein, tagaus suchte er die drei Federn, und die Eule zeigte ihm den Weg. Da war der Zauber vorbei. Die Hexe musste fortgehen, und die Geschwister lebten glücklich." } ],
+  cards:[["Drei Handlungsbausteine","Anfang (schwierige Situation), Hauptteil (Aufgaben, Prüfungen), Schluss (glückliches Ende)"],["Anfang im Märchen","Schwierige Situation oder Notlage, zum Beispiel Hunger, Armut, Streit"],["Hauptteil im Märchen","Der Held oder die Heldin löst Aufgaben, oft mit magischer Hilfe."],["Gegenspieler","Figur, die gegen den Helden oder die Heldin arbeitet, zum Beispiel eine Hexe"],["In welchem Tempus schreibt man Märchen?","Im Präteritum: es war, sie ging, er fand"],["Volksmärchen","Wurde lange mündlich weitererzählt und später aufgeschrieben. Der Verfasser ist unbekannt."],["Anfangsformel","Es war einmal …"],["Schlussformel","Und wenn sie nicht gestorben sind, dann leben sie noch heute."],["Magische Zahlen","3, 7, 12, 13"],["Figuren im Märchen","Typen, oft ohne Namen: König, Prinzessin, Hexe, armes Kind"],["Gegensätze","gut – böse, arm – reich, klug – dumm, fleißig – faul"],["Ort und Zeit","Sie sind unbestimmt."],["Das Wunderbare","Zauber, Verwandlungen, sprechende Tiere, magische Gegenstände"],["Ende des Märchens","Das Gute siegt und wird belohnt."]],
   test:[
     open("Mit welcher Formel beginnen viele Märchen?", [["es war einmal"]], "Es war einmal …"),
     open("Nenne drei Märchenmerkmale.", [["formel","es war einmal","zahl","zauber","wunder","sprechend","tier","gut","boese","gegensa","pruefung","aufgabe","unbestimmt","ort","zeit","vers","koenig","hexe","verwand","figur","ende"]], "Zum Beispiel: unbestimmter Ort und unbestimmte Zeit, magische Zahlen, Zauber und Wunder, Prüfungen, das Gute siegt.", 3),
     mc("Was ist ein Volksmärchen?","Eine lange mündlich weitererzählte Geschichte","Ein Bericht über ein wahres Ereignis","Ein Theaterstück über ein Volk","Ein Gedicht von Goethe"),
-    mc("Welche Zahl ist KEINE typische Märchenzahl?","58","3","7","12"),
+    open("Nenne die drei Handlungsbausteine eines Märchens.", [["anfang","ausgang","einleit"],["hauptteil","mitte"],["schluss","ende"]], "Anfang, Hauptteil, Schluss."),
     mc("Welcher Satz passt am besten in ein Märchen?","Der Frosch sprach zur Königstochter.","Der Bus fährt um 7:45 Uhr ab.","Laut Umfrage essen viele gern Pizza.","Man nehme 200 g Mehl."),
     open("Was passiert am Ende mit dem Guten?", [["sieg","belohn","gewinn","gluecklich"]], "Es siegt und wird belohnt."),
     mc("Wo spielen Märchen?","An unbestimmten Orten wie Wald oder Schloss","Immer in Kassel","Nur in Großstädten","Auf einer Landkarte genau ablesbar"),
-    mc("„Rapunzel, Rapunzel, lass dein Haar herunter!“ ist …","ein Vers","eine magische Zahl","eine Schlussformel","ein Ort"),
+    mc("Was steht meist am Anfang eines Märchens?","Eine schwierige Situation oder Notlage","Eine Hochzeit","Die Bestrafung des Bösen","Die Belohnung des Guten"),
     open("Nenne einen typischen Gegensatz im Märchen.", [["gut","arm","klug","dumm","fleiss","schoen","jung","gross","faul"]], "Zum Beispiel gut und böse oder arm und reich."),
     mc("Warum haben viele Märchenfiguren keinen Namen?","Weil sie Typen sind, zum Beispiel der König","Weil der Text sonst zu lang wäre","Weil die Namen geheim sind","Weil sie immer Tiere sind") ]
 },
@@ -672,17 +751,13 @@ const CHAPTERS = [
     <li><b>Ende:</b> Der Zauber ist vorbei. Der Dummling heiratet die Jüngste und wird König.</li>
     <li><b>Das zeigt das Märchen:</b> Wer gut zu Schwächeren ist, bekommt selbst Hilfe.</li>
   </ul></div>
-  <details class="story" open><summary>📖 Das Märchen lesen</summary>
-  <p>Zwei Königssöhne gingen einmal auf Abenteuer und gerieten in ein wildes, wüstes Leben, sodass sie gar nicht wieder nach Haus kamen. Der jüngste, welcher der Dummling hieß, machte sich auf und suchte seine Brüder. Aber wie er sie endlich fand, verspotteten sie ihn, dass er mit seiner Einfalt sich durch die Welt schlagen wollte, und sie zwei könnten nicht durchkommen und wären doch viel klüger.</p>
-  <p>Sie zogen alle drei miteinander fort und kamen an einen Ameisenhaufen. Die zwei ältesten wollten ihn aufwühlen und sehen, wie die kleinen Ameisen in der Angst herumkröchen und ihre Eier forttrügen, aber der Dummling sagte: „Lasst die Tiere in Frieden, ich leid’s nicht, dass ihr sie stört.“ Da gingen sie weiter und kamen an einen See, auf dem schwammen viele, viele Enten. Die zwei Brüder wollten ein paar fangen und braten, aber der Dummling ließ es nicht zu und sprach: „Lasst die Tiere in Frieden, ich leid’s nicht, dass ihr sie tötet.“ Endlich kamen sie an ein Bienennest, darin war so viel Honig, dass er am Stamm herunterlief. Die zwei wollten Feuer unter den Baum legen und die Bienen ersticken, damit sie den Honig wegnehmen könnten. Der Dummling hielt sie aber wieder ab und sprach: „Lasst die Tiere in Frieden, ich leid’s nicht, dass ihr sie verbrennt.“</p>
-  <p>Endlich kamen die drei Brüder in ein Schloss, wo in den Ställen lauter steinerne Pferde standen, auch war kein Mensch zu sehen, und sie gingen durch alle Säle, bis sie vor eine Tür ganz am Ende kamen, davor hingen drei Schlösser; es war aber mitten in der Türe ein Lädlein, dadurch konnte man in die Stube sehen. Da sahen sie ein graues Männchen, das an einem Tisch saß. Sie riefen es an, einmal, zweimal, aber es hörte nicht; endlich riefen sie zum dritten Mal, da stand es auf, öffnete die Schlösser und kam heraus. Es sprach aber kein Wort, sondern führte sie zu einem reich besetzten Tisch; und als sie gegessen und getrunken hatten, brachte es einen jeden in sein eigenes Schlafgemach.</p>
-  <p>Am andern Morgen kam das graue Männchen zu dem ältesten, winkte und leitete ihn zu einer steinernen Tafel, darauf standen drei Aufgaben geschrieben, wodurch das Schloss erlöst werden könnte. Die erste war: In dem Wald unter dem Moos lagen die Perlen der Königstochter, tausend an der Zahl, die mussten aufgesucht werden, und wenn vor Sonnenuntergang noch eine einzige fehlte, so ward der, welcher gesucht hatte, zu Stein. Der älteste ging hin und suchte den ganzen Tag, als aber der Tag zu Ende war, hatte er erst hundert gefunden; es geschah, wie auf der Tafel stand, er ward in Stein verwandelt. Am folgenden Tag unternahm der zweite Bruder das Abenteuer; es ging ihm aber nicht viel besser als dem ältesten, er fand nicht mehr als zweihundert Perlen und ward zu Stein.</p>
-  <p>Endlich kam auch an den Dummling die Reihe, der suchte im Moos, es war aber so schwer, die Perlen zu finden, und ging so langsam. Da setzte er sich auf einen Stein und weinte. Und wie er so saß, kam der Ameisenkönig, dem er einmal das Leben erhalten hatte, mit fünftausend Ameisen, und es währte gar nicht lange, so hatten die kleinen Tiere die Perlen miteinander gefunden und auf einen Haufen getragen. Die zweite Aufgabe aber war, den Schlüssel zu der Schlafkammer der Königstochter aus der See zu holen. Wie der Dummling zur See kam, schwammen die Enten, die er einmal gerettet hatte, heran, tauchten unter und holten den Schlüssel aus der Tiefe.</p>
-  <p>Die dritte Aufgabe aber war die schwerste: Aus den drei schlafenden Töchtern des Königs sollte die jüngste und die liebste herausgesucht werden. Sie glichen sich aber vollkommen und waren durch nichts verschieden, als dass sie, bevor sie eingeschlafen waren, verschiedene Süßigkeiten gegessen hatten, die älteste ein Stück Zucker, die zweite ein wenig Sirup, die jüngste einen Löffel voll Honig. Da kam die Bienenkönigin von den Bienen, die der Dummling vor dem Feuer geschützt hatte, und versuchte den Mund von allen dreien, zuletzt blieb sie auf dem Mund sitzen, der Honig gegessen hatte, und so erkannte der Königssohn die rechte.</p>
-  <p>Da war der Zauber vorbei, alles war aus dem Schlaf erlöst, und wer von Stein war, erhielt seine menschliche Gestalt wieder. Und der Dummling vermählte sich mit der jüngsten und liebsten und ward König nach ihres Vaters Tod; seine zwei Brüder aber erhielten die beiden andern Schwestern.</p>
-  <p class="small">Brüder Grimm, Kinder- und Hausmärchen Nr. 62. Rechtschreibung angepasst.</p></details>
+  ${storyHtml("biene", "📖 Das Märchen lesen", true)}
   <h3>Schwierige Wörter</h3>
-  <table class="tbl fintbl"><tr><td>Einfalt</td><td>Man hält jemanden für nicht besonders klug.</td></tr><tr><td>ich leid’s nicht</td><td>Ich erlaube es nicht.</td></tr><tr><td>Lädlein</td><td>kleiner Fensterladen</td></tr><tr><td>er ward</td><td>er wurde</td></tr><tr><td>es währte nicht lange</td><td>es dauerte nicht lange</td></tr><tr><td>sich vermählen</td><td>heiraten</td></tr></table>
+  <table class="tbl fintbl"><tr><td>Einfalt</td><td>Man hält jemanden für nicht besonders klug.</td></tr><tr><td>wüstes Leben</td><td>ein Leben ohne Ordnung und Regeln</td></tr><tr><td>ich leid’s nicht</td><td>Ich erlaube es nicht.</td></tr><tr><td>Lädlein</td><td>kleiner Laden, also ein Fensterchen</td></tr><tr><td>Stube</td><td>Zimmer</td></tr><tr><td>ein jeglicher</td><td>jeder</td></tr><tr><td>Schlafgemach</td><td>Schlafzimmer</td></tr><tr><td>er ward</td><td>er wurde</td></tr><tr><td>es währte nicht lange</td><td>es dauerte nicht lange</td></tr><tr><td>sich vermählen</td><td>heiraten</td></tr></table>
+  <h3>Der Märchenberg</h3>
+  <p>Die Handlung führt wie ein Weg den Berg hinauf: vom Anfang über die Aufgaben bis zum Gipfel, dem glücklichen Ende.</p>
+  <div class="dg" data-d="berg"></div>
+  <table class="tbl fintbl"><tr><td>Anfang</td><td>Der Dummling findet seine Brüder. Sie verspotten ihn.</td></tr><tr><td>Hauptteil</td><td>Er rettet die Tiere. Im verwunschenen Schloss müssen drei Aufgaben gelöst werden.</td></tr><tr><td>Schluss</td><td>Der Zauber ist vorbei. Der Dummling heiratet und wird König.</td></tr></table>
   <h3>Gute Tat → Hilfe</h3>
   <table class="tbl fintbl"><tr><th>Tiere</th><th>Der Dummling verhindert …</th><th>Die Tiere helfen bei …</th></tr>
     <tr><td>🐜 Ameisen</td><td>dass der Haufen aufgewühlt wird.</td><td>Aufgabe 1: tausend Perlen finden</td></tr>
@@ -690,6 +765,7 @@ const CHAPTERS = [
     <tr><td>🐝 Bienen</td><td>dass sie mit Feuer erstickt werden.</td><td>Aufgabe 3: die jüngste Königstochter erkennen</td></tr></table>`,
   practice:[
     { type:"order", id:"b1", title:"Was passiert nacheinander?", prompt:"Tippe die Ereignisse in der richtigen Reihenfolge an.", items:["Der Dummling sucht und findet seine Brüder.","Er schützt die Ameisen.","Er schützt die Enten.","Er schützt die Bienen.","Die Brüder kommen in ein stilles Schloss.","Die älteren Brüder werden zu Stein.","Die Ameisen finden die Perlen.","Die Enten holen den Schlüssel.","Die Bienenkönigin erkennt die Jüngste.","Der Zauber ist vorbei."] },
+    { type:"label", id:"b8", title:"Der Märchenberg", diagram:"berg", prompt:"Beschrifte den Weg zum Gipfel: Tippe unten eine Station an und dann die passende Nummer im Bild." },
     { type:"sort", id:"b2", title:"Welches Tier gehört dazu?", prompt:"Ordne jede Aussage den richtigen Tieren zu.", cats:[["a","🐜 Ameisen"],["e","🦆 Enten"],["b","🐝 Bienen"]], items:[["Ihr Haufen soll aufgewühlt werden.","a"],["Sie sollen gebraten werden.","e"],["Unter ihrem Baum soll Feuer gelegt werden.","b"],["Sie finden tausend Perlen.","a"],["Sie holen den Schlüssel.","e"],["Ihre Königin erkennt den Honig.","b"],["Sie kommen zu fünftausend.","a"],["Sie leben auf dem See.","e"]] },
     { type:"quiz", id:"b3", title:"Fragen zum Märchen", questions:[
       open("Wie wird der jüngste Königssohn genannt?", [["dummling"]], "Dummling."),
@@ -700,13 +776,24 @@ const CHAPTERS = [
       open("Wie viele Perlen müssen gefunden werden?", [["tausend","1000","1.000"]], "Tausend Perlen."),
       mc("Was geschieht mit dem, der die Aufgabe nicht schafft?","Er wird zu Stein","Er schläft ein","Er wird zur Ameise","Er muss nach Hause gehen"),
       open("Wie viele Perlen findet der älteste Bruder?", [["=hundert","=100","=einhundert"]], "Nur hundert."),
-      open("Woran erkennt die Bienenkönigin die jüngste Königstochter?", [["honig"]], "Am Honig, den sie vor dem Einschlafen gegessen hat."),
+      open("Woran erkennt die Bienenkönigin die jüngste Königstochter?", [["honig"]], "Am Honig, den sie gegessen hat."),
       mc("Was hat die älteste Königstochter gegessen?","Ein Stück Zucker","Sirup","Honig","Brot"),
       mc("Was wird am Ende aus dem Dummling?","Er heiratet die Jüngste und wird König","Er wird Imker","Er zieht allein weiter","Er wird zu Stein"),
       open("Warum helfen die Tiere dem Dummling?", [["gerettet","geholfen","geschuetz","rett","schuetz","gehol","half","dank","beschuetz","gut zu"]], "Weil er sie vorher vor seinen Brüdern geschützt hat.") ]},
     { type:"sort", id:"b4", title:"Märchenmerkmale belegen", prompt:"Welches Märchenmerkmal zeigt die Textstelle?", cats:[["z","magische Zahl"],["w","Zauber und Wunder"],["p","Prüfung"],["g","das Gute siegt"]], items:[["drei Brüder","z"],["drei Schlösser hängen vor der Tür","z"],["Menschen werden zu Stein.","w"],["Alle im Schloss schlafen verzaubert.","w"],["Die Perlen müssen vor Sonnenuntergang gefunden sein.","p"],["Er muss die jüngste Tochter erkennen.","p"],["Der freundliche Dummling wird König.","g"]] },
+    { type:"quiz", id:"b9", title:"Alte Sprache – was heißt das heute?", questions:[
+      mc("„ich leid’s nicht, dass ihr sie stört“","Ich lasse nicht zu, dass ihr sie stört.","Es tut mir leid, dass ihr sie stört.","Ich leide, weil ich krank bin.","Ich störe sie auch gern."),
+      mc("„gerieten in ein wildes, wüstes Leben“","Sie lebten ohne Regeln und Ordnung.","Sie wohnten in der Wüste.","Sie jagten wilde Tiere.","Sie wurden sehr krank."),
+      mc("„dadurch konnte man in die Stube sehen“","Man konnte in das Zimmer schauen.","Man konnte in den Stall schauen.","Man konnte in den Spiegel schauen.","Man konnte nach draußen gehen."),
+      mc("„einen jeglichen in ein eigenes Schlafgemach“","jeden in ein eigenes Schlafzimmer","keinen in ein Schlafzimmer","alle zusammen in den Stall","den Jüngsten in einen Saal"),
+      mc("„so ward der … zu Stein“","So wurde er zu Stein.","So warf er einen Stein.","So wartete er auf einem Stein.","So war er schon immer ein Stein."),
+      mc("„versuchte den Mund von allen dreien“","Sie prüfte die Lippen aller drei Schwestern.","Sie wollte mit allen dreien sprechen.","Sie küsste drei Brüder.","Sie stach alle drei."),
+      mc("„es währte gar nicht lang“","Es dauerte nicht lange.","Es wehrte sich nicht.","Es war nicht weit.","Es war nicht wahr."),
+      mc("„der Dummling vermählte sich“","Er heiratete.","Er mahlte Mehl.","Er verlief sich.","Er malte ein Bild.") ]},
+    { type:"sort", id:"b10", title:"Nur im Märchen möglich?", prompt:"Was gibt es nur in der Märchenwelt, was auch in der Wirklichkeit?", cats:[["m","✨ nur im Märchen"],["w","🌍 auch in Wirklichkeit"]], items:[["Menschen werden zu Stein.","m"],["Ameisen suchen auf Befehl Perlen.","m"],["Enten holen einen Schlüssel, um zu helfen.","m"],["Ein ganzes Schloss schläft verzaubert.","m"],["Enten schwimmen auf einem See.","w"],["Bienen machen Honig.","w"],["Brüder streiten sich.","w"],["Jemand isst einen Löffel Honig.","w"]] },
     { type:"gap", id:"b5", title:"Inhaltsangabe mit Lücken", prompt:"Ergänze die Lücken. Tipp: Alle Wörter stehen im Märchen.", lines:["Der jüngste Königssohn heißt [Dummling].","Er verbietet seinen Brüdern, die [Ameisen], die [Enten] und die [Bienen] zu quälen.","Im Schloss stehen auf einer steinernen Tafel drei [Aufgaben].","Zuerst müssen tausend [Perlen] im Moos gefunden werden.","Danach wird der [Schlüssel] aus dem See geholt.","Zuletzt erkennt die [Bienenkönigin] die jüngste Königstochter am [Honig]."] },
-    { type:"write", id:"b6", extra:true, title:"Ist der Dummling wirklich dumm?", prompt:"Erkläre deine Meinung und belege sie mit Beispielen aus dem Märchen.", keywords:["Tiere","geschützt","Hilfe","Brüder","Aufgaben"], muster:"Der Dummling ist nicht dumm. Seine Brüder nennen ihn einfältig, aber er ist mitfühlend und schützt die Tiere. Weil er gut zu ihnen war, bekommt er bei allen drei Aufgaben Hilfe. Seine Brüder halten sich für klüger, werden aber zu Stein. Der Name passt also gar nicht zu ihm." },
+    { type:"write", id:"b6", title:"Ist der Dummling wirklich dumm?", prompt:"Erkläre deine Meinung und belege sie mit Beispielen aus dem Märchen.", keywords:["Tiere","geschützt","Hilfe","Brüder","Aufgaben"], muster:"Der Dummling ist nicht dumm. Seine Brüder nennen ihn einfältig, aber er ist mitfühlend und schützt die Tiere. Weil er gut zu ihnen war, bekommt er bei allen drei Aufgaben Hilfe. Seine Brüder halten sich für klüger, werden aber zu Stein. Der Name passt also gar nicht zu ihm." },
+    { type:"write", id:"b11", extra:true, title:"Ein anderer Titel", prompt:"Warum heißt das Märchen „Die Bienenkönigin“? Erkläre es und schlage einen anderen passenden Titel vor.", keywords:["Bienenkönigin","schwerste Aufgabe","Honig","Titel"], muster:"Das Märchen heißt so, weil die Bienenkönigin bei der schwersten Aufgabe hilft. Sie erkennt am Honig, welche die jüngste Königstochter ist. Ein anderer Titel wäre „Der Dummling und die drei Aufgaben“, weil der Dummling die Hauptfigur ist." },
     { type:"write", id:"b7", extra:true, title:"Erzähle aus der Sicht der Bienenkönigin", prompt:"Schreibe in der Ich-Form, wie du den Dummling kennengelernt und ihm geholfen hast. Schreibe im Präteritum.", keywords:["Feuer","Baum","Dummling","Königstochter","Honig"], muster:"Eines Tages kamen drei Brüder zu unserem Baum. Zwei wollten ein Feuer anzünden und uns den Honig stehlen. Doch der Dummling beschützte uns. Später hörte ich, dass er Hilfe brauchte. Ich flog ins Schloss und setzte mich auf den Mund der Königstochter, die Honig gegessen hatte." } ],
   cards:[["Dummling","Der jüngste Königssohn, die Hauptfigur"],["Drei Tierarten","Ameisen, Enten, Bienen"],["1. Aufgabe","Tausend Perlen im Moos finden – die Ameisen helfen."],["2. Aufgabe","Den Schlüssel aus dem See holen – die Enten helfen."],["3. Aufgabe","Die jüngste Königstochter erkennen – die Bienenkönigin hilft."],["Strafe","Wer scheitert, wird zu Stein."],["Zucker, Sirup, Honig","Das haben die älteste, die zweite und die jüngste Königstochter gegessen."],["Ende","Der Zauber ist vorbei. Der Dummling heiratet die Jüngste und wird König."],["Was zeigt das Märchen?","Wer gut zu Schwächeren ist, bekommt selbst Hilfe."]],
   test:[
@@ -723,7 +810,7 @@ const CHAPTERS = [
 },
 // ================================================================ 3
 {
-  id:"sterntaler", emoji:"✨", color:"#2f4a9e", title:"Die Sterntaler", short:"Das Märchen lesen und mit der Bienenkönigin vergleichen",
+  id:"sterntaler", emoji:"✨", color:"#2f4a9e", title:"Sterntaler", short:"Das Märchen lesen und mit der Bienenkönigin vergleichen",
   learn:`<div class="dg" data-d="stern" data-mode="plain"></div>
   <h3>⭐ Das Wichtigste</h3>
   <div class="box sum"><ul>
@@ -733,16 +820,13 @@ const CHAPTERS = [
     <li><b>Ende:</b> Es ist reich für sein Leben lang.</li>
     <li><b>Das zeigt das Märchen:</b> Wer selbstlos teilt, wird belohnt.</li>
   </ul></div>
-  <details class="story" open><summary>📖 Das Märchen lesen</summary>
-  <p>Es war einmal ein kleines Mädchen, dem war Vater und Mutter gestorben, und es war so arm, dass es kein Kämmerchen mehr hatte, darin zu wohnen, und kein Bettchen mehr, darin zu schlafen, und endlich gar nichts mehr als die Kleider auf dem Leib und ein Stückchen Brot in der Hand, das ihm ein mitleidiges Herz geschenkt hatte. Es war aber gut und fromm. Und weil es so von aller Welt verlassen war, ging es im Vertrauen auf den lieben Gott hinaus ins Feld.</p>
-  <p>Da begegnete ihm ein armer Mann, der sprach: „Ach, gib mir etwas zu essen, ich bin so hungrig.“ Es reichte ihm das ganze Stückchen Brot und sagte: „Gott segne dir’s“, und ging weiter. Da kam ein Kind, das jammerte und sprach: „Es friert mich so an meinem Kopfe, schenk mir etwas, womit ich ihn bedecken kann.“ Da tat es seine Mütze ab und gab sie ihm. Und als es noch eine Weile gegangen war, kam wieder ein Kind und hatte kein Leibchen an und fror; da gab es ihm seins. Und noch weiter, da bat eins um ein Röcklein, das gab es auch von sich hin.</p>
-  <p>Endlich gelangte es in einen Wald, und es war schon dunkel geworden, da kam noch eins und bat um ein Hemdlein, und das fromme Mädchen dachte: „Es ist dunkle Nacht, da sieht dich niemand, du kannst wohl dein Hemd weggeben“, und zog das Hemd ab und gab es auch noch hin.</p>
-  <p>Und wie es so stand und gar nichts mehr hatte, fielen auf einmal die Sterne vom Himmel und waren lauter harte, blanke Taler; und ob es gleich sein Hemdlein weggegeben, so hatte es ein neues an, und das war vom allerfeinsten Linnen. Da sammelte es sich die Taler hinein und war reich für sein Lebtag.</p>
-  <p class="small">Brüder Grimm, Kinder- und Hausmärchen Nr. 153. Rechtschreibung angepasst.</p></details>
+  ${storyHtml("stern", "📖 Das Märchen lesen", true)}
   <h3>Schwierige Wörter</h3>
-  <table class="tbl fintbl"><tr><td>Leibchen</td><td>eine Art Weste oder Unterhemd</td></tr><tr><td>Taler</td><td>alte, große Silbermünze</td></tr><tr><td>blank</td><td>glänzend</td></tr><tr><td>Linnen</td><td>Leinen, ein feiner Stoff</td></tr><tr><td>für sein Lebtag</td><td>für sein ganzes Leben</td></tr></table>
+  <table class="tbl fintbl"><tr><td>fromm</td><td>gläubig</td></tr><tr><td>Leibchen</td><td>Kleidungsstück für den Oberkörper</td></tr><tr><td>Taler</td><td>alte Münze, ein Geldstück</td></tr><tr><td>und ob es gleich …</td><td>und obwohl es …</td></tr><tr><td>blank</td><td>glänzend</td></tr><tr><td>Linnen</td><td>Leinen, ein feiner Stoff</td></tr><tr><td>für sein Lebtag</td><td>für sein ganzes Leben</td></tr></table>
+  <h3>Aufbau: die drei Handlungsbausteine</h3>
+  <table class="tbl fintbl"><tr><td>Anfang</td><td>Das Mädchen ist arm, hat keine Eltern und kein Zuhause.</td></tr><tr><td>Hauptteil</td><td>Es trifft nacheinander fünf Menschen und verschenkt alles.</td></tr><tr><td>Schluss</td><td>Die Sterne fallen als Taler vom Himmel. Es ist reich.</td></tr></table>
   <h3>Die beiden Märchen im Vergleich</h3>
-  <div class="scroll"><table class="tbl fintbl"><tr><th></th><th>🐝 Die Bienenkönigin</th><th>✨ Die Sterntaler</th></tr>
+  <div class="scroll"><table class="tbl fintbl"><tr><th></th><th>🐝 Die Bienenkönigin</th><th>✨ Sterntaler</th></tr>
     <tr><td>Anfang</td><td>„Zwei Königssöhne gingen einmal auf Abenteuer“</td><td>„Es war einmal ein kleines Mädchen“</td></tr>
     <tr><td>Hauptfigur</td><td>Königssohn (Dummling)</td><td>armes Mädchen ohne Eltern</td></tr>
     <tr><td>Eigenschaft</td><td>mitfühlend, schützt Tiere</td><td>selbstlos, hilft Armen</td></tr>
@@ -765,86 +849,101 @@ const CHAPTERS = [
       mc("Woraus ist das neue Hemdlein?","Aus allerfeinstem Linnen","Aus Gold","Aus Wolle","Aus Sternenstaub"),
       open("Wie ist das Mädchen? Nenne eine Eigenschaft.", [["gut","fromm","hilfsbereit","selbstlos","freundlich","nett","mitfuehl","grosszuegig","arm","lieb"]], "Zum Beispiel gut, fromm, hilfsbereit oder selbstlos."),
       mc("Welches Märchenmerkmal steht gleich im ersten Satz?","Die Formel „Es war einmal“","Eine magische Zahl","Ein sprechendes Tier","Ein Zauberspruch") ]},
-    { type:"sort", id:"s3", title:"Die Märchen vergleichen", prompt:"Gilt das für „Die Bienenkönigin“, für „Die Sterntaler“ oder für beide?", cats:[["b","🐝 Bienenkönigin"],["s","✨ Sterntaler"],["x","🤝 beide"]], items:[["Die Hauptfigur ist gut zu anderen.","x"],["Das Gute wird belohnt.","x"],["Etwas Wunderbares geschieht.","x"],["Der genaue Ort wird nicht genannt.","x"],["Es gibt drei Aufgaben.","b"],["Tiere helfen.","b"],["Menschen werden zu Stein.","b"],["Das Märchen endet mit einer Hochzeit.","b"],["Die Hauptfigur ist sehr arm.","s"],["Es beginnt mit „Es war einmal“.","s"],["Sterne werden zu Münzen.","s"]] },
-    { type:"gap", id:"s4", title:"Inhaltsangabe mit Lücken", prompt:"Ergänze die Lücken zum Märchen „Die Sterntaler“.", lines:["Ein armes [Mädchen] hat keine Eltern mehr.","Es schenkt einem hungrigen Mann sein [Brot].","Einem frierenden Kind gibt es seine [Mütze].","Am Ende verschenkt es im [Wald] sogar sein Hemdlein.","Da fallen die [Sterne] vom Himmel und werden zu [Talern|Taler]."] },
+    { type:"sort", id:"s3", title:"Die Märchen vergleichen", prompt:"Gilt das für „Die Bienenkönigin“, für „Sterntaler“ oder für beide?", cats:[["b","🐝 Bienenkönigin"],["s","✨ Sterntaler"],["x","🤝 beide"]], items:[["Die Hauptfigur ist gut zu anderen.","x"],["Das Gute wird belohnt.","x"],["Etwas Wunderbares geschieht.","x"],["Der genaue Ort wird nicht genannt.","x"],["Es gibt drei Aufgaben.","b"],["Tiere helfen.","b"],["Menschen werden zu Stein.","b"],["Das Märchen endet mit einer Hochzeit.","b"],["Die Hauptfigur ist sehr arm.","s"],["Es beginnt mit „Es war einmal“.","s"],["Sterne werden zu Münzen.","s"]] },
+    { type:"sort", id:"s8", title:"Wie ist das Mädchen?", prompt:"Passt die Eigenschaft zum Mädchen? Achte genau darauf, was im Text steht.", cats:[["ja","✅ passt"],["nein","❌ passt nicht"],["x","❓ steht nicht im Text"]], items:[["arm","ja"],["fromm","ja"],["gut","ja"],["hilfsbereit","ja"],["großzügig","ja"],["geizig","nein"],["gemein","nein"],["schön","x"],["fleißig","x"]] },
+    { type:"sort", id:"s9", title:"Sterntaler gliedern", prompt:"Ordne die Ereignisse den drei Handlungsbausteinen zu.", cats:[["a","🧩 Anfang"],["h","🧩 Hauptteil"],["s","🧩 Schluss"]], items:[["Vater und Mutter sind gestorben.","a"],["Es hat kein Kämmerchen und kein Bettchen mehr.","a"],["Es gibt dem armen Mann sein Brot.","h"],["Es verschenkt seine Mütze.","h"],["Es kommt in den dunklen Wald.","h"],["Die Sterne fallen vom Himmel.","s"],["Es ist reich für sein Lebtag.","s"]] },
+    { type:"gap", id:"s4", title:"Inhaltsangabe mit Lücken", prompt:"Ergänze die Lücken zum Märchen „Sterntaler“.", lines:["Ein armes [Mädchen] hat keine Eltern mehr.","Es schenkt einem hungrigen Mann sein [Brot].","Einem frierenden Kind gibt es seine [Mütze].","Am Ende verschenkt es im [Wald] sogar sein Hemdlein.","Da fallen die [Sterne] vom Himmel und werden zu [Talern|Taler]."] },
     { type:"pick", id:"s5", title:"Vergleichswörter", prompt:"Welches Wort passt in den Vergleich?", lines:["{*Beide|Keine} Märchen erzählen von einer hilfsbereiten Hauptfigur.","{*Während|Weil} der Dummling ein Königssohn ist, ist das Mädchen arm.","Der Dummling bekommt ein Königreich, das Mädchen {*dagegen|deshalb} bekommt Taler.","{*Sowohl|Weder} der Dummling als auch das Mädchen werden belohnt."] },
-    { type:"write", id:"s6", title:"Schreibe einen Vergleich", prompt:"Vergleiche „Die Bienenkönigin“ und „Die Sterntaler“. Nenne mindestens zwei Gemeinsamkeiten und zwei Unterschiede.", keywords:["beide Märchen","Hauptfigur","belohnt","Aufgaben","Tiere","Taler","während"], muster:"Beide Märchen haben eine Hauptfigur, die gut zu anderen ist und dafür belohnt wird. In beiden geschieht etwas Wunderbares. Während der Dummling ein Königssohn ist und drei Aufgaben lösen muss, ist das Mädchen in „Die Sterntaler“ arm und muss keine Aufgaben lösen. Dem Dummling helfen Tiere, und er wird König. Das Mädchen dagegen bekommt Taler vom Himmel." },
-    { type:"write", id:"s7", extra:true, title:"Das Märchen heute", prompt:"Stell dir vor, „Die Sterntaler“ spielt heute in deiner Stadt. Was verschenkt das Mädchen? Was fällt vom Himmel?", keywords:["Es war einmal","verschenken","Himmel","belohnt"], muster:"Es war einmal ein Mädchen, das nur noch ein Butterbrot und einen warmen Schal hatte. Am Bahnhof schenkte es das Brot einem hungrigen Mann. Den Schal gab es einem frierenden Kind. Da leuchtete der Himmel, und lauter glitzernde Münzen fielen herab. So wurde das Mädchen belohnt." } ],
-  cards:[["Hauptfigur in „Die Sterntaler“","Ein armes Mädchen ohne Eltern, gut und fromm"],["Fünf Geschenke","Brot, Mütze, Leibchen, Röcklein, Hemdlein"],["Das Wunder","Sterne fallen vom Himmel und sind blanke Taler."],["Belohnung in „Die Sterntaler“","Ein neues Hemdlein und Reichtum"],["Taler","Alte, große Silbermünze"],["Gemeinsamkeiten beider Märchen","Gute Hauptfigur, Hilfe für andere, ein Wunder, Belohnung am Ende"],["Unterschied: Hauptfigur","Dummling: Königssohn. Sterntaler: armes Mädchen."],["Unterschied: Prüfungen","Bienenkönigin: drei Aufgaben. Sterntaler: keine genannten Aufgaben."]],
+    { type:"write", id:"s6", title:"Schreibe einen Vergleich", prompt:"Vergleiche „Die Bienenkönigin“ und „Sterntaler“. Nenne mindestens zwei Gemeinsamkeiten und zwei Unterschiede.", keywords:["beide Märchen","Hauptfigur","belohnt","Aufgaben","Tiere","Taler","während"], muster:"Beide Märchen haben eine Hauptfigur, die gut zu anderen ist und dafür belohnt wird. In beiden geschieht etwas Wunderbares. Während der Dummling ein Königssohn ist und drei Aufgaben lösen muss, ist das Mädchen in „Sterntaler“ arm und muss keine Aufgaben lösen. Dem Dummling helfen Tiere, und er wird König. Das Mädchen dagegen bekommt Taler vom Himmel." },
+    { type:"write", id:"s10", extra:true, title:"Eine typische Märchenfigur?", prompt:"Ist das Mädchen eine typische Märchenfigur? Und findest du es richtig, dass es belohnt wird? Begründe.", keywords:["arm","gut","ohne Namen","belohnt","weil"], muster:"Das Mädchen ist eine typische Märchenfigur, weil es arm und gut ist und keinen Namen hat. Es ist zwar keine Prinzessin, aber viele Märchen erzählen von armen Kindern. Ich finde es richtig, dass es belohnt wird, weil es alles verschenkt hat, ohne etwas dafür zu verlangen." },
+    { type:"write", id:"s7", extra:true, title:"Das Märchen heute", prompt:"Stell dir vor, „Sterntaler“ spielt heute in deiner Stadt. Was verschenkt das Mädchen? Was fällt vom Himmel?", keywords:["Es war einmal","verschenken","Himmel","belohnt"], muster:"Es war einmal ein Mädchen, das nur noch ein Butterbrot und einen warmen Schal hatte. Am Bahnhof schenkte es das Brot einem hungrigen Mann. Den Schal gab es einem frierenden Kind. Da leuchtete der Himmel, und lauter glitzernde Münzen fielen herab. So wurde das Mädchen belohnt." } ],
+  cards:[["Hauptfigur in „Sterntaler“","Ein armes Mädchen ohne Eltern, gut und fromm"],["Fünf Geschenke","Brot, Mütze, Leibchen, Röcklein, Hemdlein"],["Das Wunder","Sterne fallen vom Himmel und sind blanke Taler."],["Belohnung in „Sterntaler“","Ein neues Hemdlein und Reichtum"],["Taler","Alte Münze, ein Geldstück"],["Gemeinsamkeiten beider Märchen","Gute Hauptfigur, Hilfe für andere, ein Wunder, Belohnung am Ende"],["Unterschied: Hauptfigur","Dummling: Königssohn. Sterntaler: armes Mädchen."],["Unterschied: Prüfungen","Bienenkönigin: drei Aufgaben. Sterntaler: keine genannten Aufgaben."]],
   test:[
     open("Was schenkt das Mädchen dem armen Mann?", [["brot"]], "Das ganze Stückchen Brot."),
     mc("Was verschenkt das Mädchen zuletzt?","Das Hemdlein","Die Mütze","Das Brot","Das Leibchen"),
     open("In was verwandeln sich die Sterne?", [["taler","muenz","geld"]], "In Taler."),
-    mc("Wie beginnt „Die Sterntaler“?","Es war einmal ein kleines Mädchen","Zwei Königssöhne gingen einmal auf Abenteuer","Vor einem großen Walde wohnte ein armer Holzhacker","Es lebte ein König mit drei Töchtern"),
-    open("Nenne eine Gemeinsamkeit von „Die Bienenkönigin“ und „Die Sterntaler“.", [["belohn","gut","hilf","helf","hilfsbereit","wunder","zauber","freundlich","ende","unbestimmt"]], "In beiden Märchen ist die Hauptfigur gut zu anderen und wird belohnt."),
-    open("Nenne einen Unterschied zwischen den beiden Märchen.", [["arm","koenig","tier","aufgabe","taler","stern","hochzeit","heirat","stein","bruder","brueder","perle"]], "Zum Beispiel: In „Die Bienenkönigin“ gibt es drei Aufgaben, in „Die Sterntaler“ nicht."),
-    mc("In welchem Märchen helfen Tiere?","Nur in „Die Bienenkönigin“","Nur in „Die Sterntaler“","In beiden","In keinem"),
+    mc("Wie beginnt „Sterntaler“?","Es war einmal ein kleines Mädchen","Zwei Königssöhne gingen einmal auf Abenteuer","Vor einem großen Walde wohnte ein armer Holzhacker","Es lebte ein König mit drei Töchtern"),
+    open("Nenne eine Gemeinsamkeit von „Die Bienenkönigin“ und „Sterntaler“.", [["belohn","gut","hilf","helf","hilfsbereit","wunder","zauber","freundlich","ende","unbestimmt"]], "In beiden Märchen ist die Hauptfigur gut zu anderen und wird belohnt."),
+    open("Nenne einen Unterschied zwischen den beiden Märchen.", [["arm","koenig","tier","aufgabe","taler","stern","hochzeit","heirat","stein","bruder","brueder","perle"]], "Zum Beispiel: In „Die Bienenkönigin“ gibt es drei Aufgaben, in „Sterntaler“ nicht."),
+    mc("In welchem Märchen helfen Tiere?","Nur in „Die Bienenkönigin“","Nur in „Sterntaler“","In beiden","In keinem"),
     mc("Wofür wird das Mädchen belohnt?","Für seine Selbstlosigkeit","Für seine Kraft","Für ein gelöstes Rätsel","Für einen Zaubertrank"),
     mc("Welches Wort leitet einen Unterschied ein?","dagegen","beide","ebenso","genauso"),
     mc("Was hat das Mädchen nach dem Wunder an?","Ein neues Hemdlein aus feinem Linnen","Ein goldenes Kleid","Seine alte Mütze","Einen Königsmantel") ]
 },
 // ================================================================ 4
 {
-  id:"grimm", emoji:"🪶", color:"#3f6b52", title:"Die Brüder Grimm", short:"Jacob und Wilhelm – Leben und Werk",
+  id:"grimm", emoji:"🪶", color:"#3f6b52", title:"Die Gebrüder Grimm", short:"Jacob und Wilhelm – Leben und Werk",
   learn:`<h3>⭐ Das Wichtigste</h3>
   <div class="box sum"><ul>
-    <li><b>Jacob Grimm</b> (1785–1863) und <b>Wilhelm Grimm</b> (1786–1859) waren Brüder, geboren in <b>Hanau</b> (Hessen).</li>
-    <li>Sie waren <b>Sprachforscher</b> und <b>Märchensammler</b>.</li>
+    <li><b>Jacob</b> und <b>Wilhelm Grimm</b> waren berühmte deutsche <b>Sprachwissenschaftler</b> und <b>Märchensammler</b>.</li>
     <li>Sie haben die Märchen <b>nicht erfunden</b>. Sie haben sie gesammelt, aufgeschrieben und überarbeitet.</li>
-    <li>Ihr berühmtestes Buch heißt <b>„Kinder- und Hausmärchen“</b>. Der erste Band erschien <b>1812</b>.</li>
-    <li>Sie begannen auch das große <b>Deutsche Wörterbuch</b>.</li>
-    <li>Beide starben in <b>Berlin</b>. Ihr Grab ist in Berlin-Schöneberg.</li>
-  </ul></div>
+    <li>Ihr berühmtestes Buch: <b>„Kinder- und Hausmärchen“</b>. Der erste Band erschien <b>1812</b>.</li>
+    <li>Weitere Werke: <b>„Deutsche Sagen“</b>, <b>„Deutsche Grammatik“</b>, <b>„Deutsches Wörterbuch“</b>.</li></ul></div>
+  <h3>Steckbrief</h3>
+  <div class="scroll"><table class="tbl fintbl"><tr><th></th><th>Wilhelm</th><th>Jacob</th></tr>
+    <tr><td>Geburtsdatum</td><td>24. Februar 1786</td><td>4. Januar 1785</td></tr>
+    <tr><td>Geburtsort</td><td colspan="2">Hanau</td></tr>
+    <tr><td>Wohnorte als Kind</td><td colspan="2">Hanau, ab 1791 Steinau an der Straße, später Kassel</td></tr>
+    <tr><td>Einschneidendes Erlebnis</td><td colspan="2">Tod des Vaters 1796</td></tr>
+    <tr><td>Ausbildung</td><td colspan="2">Schule in Kassel, Jurastudium in Marburg</td></tr>
+    <tr><td>Berufe</td><td colspan="2">Bibliothekare, Sprachwissenschaftler, Forscher, Professoren</td></tr>
+    <tr><td>Bedeutende Werke</td><td colspan="2">Kinder- und Hausmärchen, Deutsche Sagen, Deutsche Grammatik, Deutsches Wörterbuch</td></tr>
+    <tr><td>Bedeutende Leistungen</td><td colspan="2">Sie sammelten Märchen und bewahrten sie für die Nachwelt. Sie erforschten die deutsche Sprache.</td></tr>
+    <tr><td>Todestag</td><td>16. Dezember 1859</td><td>20. September 1863</td></tr>
+    <tr><td>Sterbeort</td><td colspan="2">Berlin</td></tr></table></div>
+  <div class="box tip">💡 <b>Eselsbrücke:</b> <b>J</b>acob kommt im Alphabet vor <b>W</b>ilhelm. Er wurde auch zuerst geboren, im <b>J</b>anuar.</div>
   <h3>Ihr Leben in Stationen</h3>
   <ul class="time">
-    <li><b>1785</b><span>Jacob wird in Hanau geboren, ein Jahr später (<b>1786</b>) Wilhelm.</span></li>
-    <li><b>Kindheit</b><span>Die Familie lebt in Steinau. Der Vater stirbt früh. Die Mutter schickt beide 1798 zur Tante nach <b>Kassel</b>, damit sie dort zur Schule gehen.</span></li>
-    <li><b>ab 1802</b><span>Sie studieren in <b>Marburg</b> Rechtswissenschaft.</span></li>
-    <li><b>ab 1806</b><span>Sie beginnen, Märchen zu sammeln. Später arbeiten beide in der Bibliothek in Kassel.</span></li>
-    <li><b>1812</b><span>Der erste Band der <b>„Kinder- und Hausmärchen“</b> erscheint. Der zweite Band folgt 1815.</span></li>
-    <li><b>1837</b><span>Sie sind Professoren in <b>Göttingen</b>. Zusammen mit fünf anderen protestieren sie, weil der König die Verfassung aufhebt. Alle sieben werden entlassen: die <b>„Göttinger Sieben“</b>.</span></li>
-    <li><b>1838</b><span>Sie beginnen mit dem <b>Deutschen Wörterbuch</b>.</span></li>
-    <li><b>ab 1840</b><span>Der preußische König holt sie nach <b>Berlin</b>. Dort forschen sie bis zu ihrem Tod.</span></li>
-    <li><b>1859</b><span>Wilhelm stirbt, <b>1863</b> stirbt Jacob.</span></li></ul>
+    <li><b>1785/86</b><span>Jacob und Wilhelm werden in <b>Hanau</b> geboren.</span></li>
+    <li><b>1791</b><span>Die Familie zieht nach <b>Steinau</b>.</span></li>
+    <li><b>1796</b><span>Der <b>Vater stirbt</b>. Die Brüder ziehen später nach <b>Kassel</b> und gehen dort zur Schule.</span></li>
+    <li><b>ab 1802</b><span>Sie studieren <b>Jura</b> in <b>Marburg</b>. Besonders interessieren sie Sprache, Literatur und alte Geschichten.</span></li>
+    <li><b>1812</b><span>Der erste Band der <b>„Kinder- und Hausmärchen“</b> erscheint.</span></li>
+    <li><b>1837</b><span>Sie sind Professoren in <b>Göttingen</b>. Mit fünf anderen protestieren sie, weil der König die Verfassung bricht. Alle sieben werden entlassen: die <b>„Göttinger Sieben“</b>.</span></li>
+    <li><b>ab 1840</b><span>Sie leben und forschen in <b>Berlin</b>.</span></li>
+    <li><b>1859/1863</b><span>Erst stirbt Wilhelm, dann Jacob.</span></li></ul>
   <h3>Woher hatten sie die Märchen?</h3>
   <p>Freunde und Bekannte erzählten ihnen Geschichten. Andere fanden sie in alten Büchern. Eine wichtige Erzählerin war <b>Dorothea Viehmann</b> aus der Nähe von Kassel. Die Brüder wollten, dass die alten Geschichten nicht verloren gehen. Vor allem <b>Wilhelm</b> überarbeitete die Texte später immer wieder. So entstand der typische Märchenton.</p>
-  <div class="box def"><b>Berühmte Märchen aus ihrer Sammlung:</b> Die Bienenkönigin, Die Sterntaler, Schneewittchen, Hänsel und Gretel, Dornröschen, Rapunzel, Der Froschkönig, Rumpelstilzchen, Die Bremer Stadtmusikanten, Frau Holle.</div>
+  <div class="box def"><b>Berühmte Märchen aus ihrer Sammlung:</b> Die Bienenkönigin, Sterntaler, Rotkäppchen, Schneewittchen, Hänsel und Gretel, Dornröschen, Rapunzel, Der Froschkönig, Rumpelstilzchen, Die Bremer Stadtmusikanten, Frau Holle.</div>
   <h3>Schon gewusst?</h3>
   <ul><li>Die Märchen wurden in über <b>160 Sprachen</b> übersetzt. Seit 2005 gehören sie zum Weltdokumentenerbe der UNESCO.</li>
     <li>Der Bruder <b>Ludwig Emil Grimm</b> zeichnete Bilder zu den Märchen.</li>
     <li>Das Deutsche Wörterbuch wurde erst rund <b>100 Jahre nach ihrem Tod</b> fertig. Der letzte Band erschien um 1960.</li>
-    <li>Sie selbst nannten sich <b>„Brüder Grimm“</b>. „Gebrüder Grimm“ sagt man auch, aber „Brüder Grimm“ ist genauer.</li></ul>`,
+    <li>Beide Namen sind üblich: <b>„Gebrüder Grimm“</b> und <b>„Brüder Grimm“</b>. Auf ihren Büchern nannten sie sich selbst „Brüder Grimm“.</li></ul>`,
   practice:[
-    { type:"sort", id:"g1", title:"Jacob, Wilhelm oder beide?", prompt:"Zu wem passt die Aussage?", cats:[["j","Jacob"],["w","Wilhelm"],["b","beide"]], items:[["geboren 1785","j"],["geboren 1786","w"],["der ältere Bruder","j"],["der jüngere Bruder","w"],["gestorben 1859","w"],["gestorben 1863","j"],["geboren in Hanau","b"],["Sprachforscher","b"],["sammelte Märchen","b"],["überarbeitete die Märchen später fast allein","w"]] },
-    { type:"order", id:"g2", title:"Das Leben der Brüder Grimm", prompt:"Bringe die Stationen in die richtige Reihenfolge.", items:["Geburt in Hanau","Schule in Kassel","Studium in Marburg","Erster Band der Kinder- und Hausmärchen","Entlassung in Göttingen","Umzug nach Berlin","Tod in Berlin"] },
-    { type:"quiz", id:"g3", title:"Fragen zu den Brüdern Grimm", questions:[
-      open("Wie heißen die Brüder Grimm mit Vornamen?", [["jacob","jakob"],["wilhelm"]], "Jacob und Wilhelm."),
+    { type:"sort", id:"g1", title:"Jacob, Wilhelm oder beide?", prompt:"Zu wem passt die Aussage?", cats:[["j","Jacob"],["w","Wilhelm"],["b","beide"]], items:[["geboren 1785","j"],["geboren 1786","w"],["der ältere Bruder","j"],["der jüngere Bruder","w"],["gestorben 1859","w"],["gestorben 1863","j"],["geboren in Hanau","b"],["Sprachwissenschaftler","b"],["sammelte Märchen","b"],["überarbeitete die Märchen später fast allein","w"]] },
+    { type:"order", id:"g2", title:"Das Leben der Gebrüder Grimm", prompt:"Bringe die Stationen in die richtige Reihenfolge.", items:["Geburt in Hanau","Umzug nach Steinau","Tod des Vaters","Schule in Kassel","Studium in Marburg","Erster Band der Kinder- und Hausmärchen","Entlassung in Göttingen","Umzug nach Berlin","Tod in Berlin"] },
+    { type:"gap", id:"g8", title:"Steckbrief: Lebensdaten", prompt:"Schreibe die Daten mit Zahlen, zum Beispiel 3.10.1990. Auch „3. Oktober 1990“ wäre richtig geschrieben.", lines:["Jacob: geboren am ["+datum(4,1,1785)+"], gestorben am ["+datum(20,9,1863)+"]","Wilhelm: geboren am ["+datum(24,2,1786)+"], gestorben am ["+datum(16,12,1859)+"]"] },
+    { type:"gap", id:"g9", title:"Steckbrief: Kindheit, Beruf und Werke", prompt:"Fülle den Steckbrief aus.", lines:["Geburtsort: [Hanau]","Wohnort ab 1791: [Steinau|Steinau an der Straße]","Einschneidendes Erlebnis 1796: Tod ihres [Vaters]","Schule in: [Kassel]","Studium in Marburg: [Jura|Rechtswissenschaft]","Arbeit in einer Bibliothek: [Bibliothekare|Bibliothekar]","Lehrer an einer Universität: [Professoren|Professor]","Werke: Kinder- und [Hausmärchen], Deutsche [Sagen|Grammatik], Deutsches [Wörterbuch]"] },
+    { type:"sort", id:"g10", title:"Werk, Beruf, Ort oder Leistung?", prompt:"In welche Zeile des Steckbriefs gehört es?", cats:[["w","📚 Werk"],["b","💼 Beruf"],["o","📍 Ort"],["l","🏅 Leistung"]], items:[["Deutsche Sagen","w"],["Deutsche Grammatik","w"],["Deutsches Wörterbuch","w"],["Bibliothekar","b"],["Professor","b"],["Sprachwissenschaftler","b"],["Hanau","o"],["Steinau","o"],["Kassel","o"],["Märchen für die Nachwelt aufschreiben","l"],["die deutsche Sprache erforschen","l"]] },
+    { type:"quiz", id:"g3", title:"Fragen zu den Gebrüdern Grimm", questions:[
+      open("Wie heißen die Gebrüder Grimm mit Vornamen?", [["jacob","jakob"],["wilhelm"]], "Jacob und Wilhelm."),
       mc("In welcher Stadt wurden sie geboren?","Hanau","Berlin","Göttingen","Hamburg"),
       inn("In welchem Jahr erschien der erste Band ihrer Märchen?","1812","im jahr 1812"),
       open("Wie heißt ihre berühmte Märchensammlung?", [["kinder"],["hausmaerchen","maerchen"]], "Kinder- und Hausmärchen."),
-      mc("Haben die Brüder Grimm die Märchen erfunden?","Nein, sie haben sie gesammelt und bearbeitet","Ja, alle","Ja, aber nur die mit Königen","Nein, sie haben sie nur gemalt"),
+      mc("Haben die Gebrüder Grimm die Märchen erfunden?","Nein, sie haben sie gesammelt und bearbeitet","Ja, alle","Ja, aber nur die mit Königen","Nein, sie haben sie nur gemalt"),
       open("Welches große Nachschlagewerk haben sie begonnen?", [["woerterbuch"]], "Das Deutsche Wörterbuch."),
       mc("Wer waren die „Göttinger Sieben“?","Sieben Professoren, die protestierten und entlassen wurden","Sieben Märchenfiguren","Die sieben Kinder der Familie Grimm","Sieben Dichter aus Kassel"),
-      open("In welcher Stadt starben die Brüder Grimm?", [["berlin"]], "In Berlin."),
-      mc("Was haben sie in Marburg studiert?","Rechtswissenschaft","Medizin","Musik","Biologie"),
+      open("In welcher Stadt starben die Gebrüder Grimm?", [["berlin"]], "In Berlin."),
+      mc("Was haben sie in Marburg studiert?","Jura","Medizin","Musik","Biologie"),
       mc("Wer war Dorothea Viehmann?","Eine wichtige Märchenerzählerin","Die Mutter der Brüder","Eine Königin","Eine Malerin"),
-      open("Warum haben die Brüder Grimm Märchen aufgeschrieben?", [["verloren","vergess","erhalt","bewahr","aufheb","nicht verschwind"]], "Damit die alten Geschichten nicht verloren gehen."),
+      open("Warum haben die Gebrüder Grimm Märchen aufgeschrieben?", [["verloren","vergess","erhalt","bewahr","aufheb","nicht verschwind"]], "Damit die alten Geschichten nicht verloren gehen."),
       mc("Wer war Ludwig Emil Grimm?","Ihr Bruder, der Bilder zu den Märchen zeichnete","Ihr Vater","Ihr Verleger","Ein König") ]},
-    { type:"gap", id:"g4", title:"Steckbrief ausfüllen", prompt:"Ergänze den Steckbrief der Brüder Grimm.", lines:["Vornamen: [Jacob|Jakob] (der Ältere) und [Wilhelm] (der Jüngere)","Geburtsort: [Hanau]","Jacobs Geburtsjahr: [1785]","Wilhelms Geburtsjahr: [1786]","Erster Band der Märchen: [1812]","Zweites großes Werk: das Deutsche [Wörterbuch]","Letzter Wohnort: [Berlin]"] },
-    { type:"pick", id:"g5", title:"Stimmt das?", prompt:"Tippe das richtige Wort an.", lines:["Die Brüder Grimm haben die Märchen {erfunden|*gesammelt}.","Vorher wurden viele Märchen {*mündlich|im Fernsehen} erzählt.","Jacob war der {*ältere|jüngere} Bruder.","1837 verloren sie ihre Stelle in {*Göttingen|Hanau}.","Ihre Märchen wurden in über {16|*160} Sprachen übersetzt.","Das Wörterbuch wurde {zu ihren Lebzeiten|*erst lange nach ihrem Tod} fertig."] },
-    { type:"mark", id:"g6", extra:true, title:"Märchen der Brüder Grimm", prompt:"Tippe die sechs Figuren an, die aus der Sammlung der Brüder Grimm stammen. Vier gehören nicht dazu.", lines:["*Schneewittchen Pinocchio *Rumpelstilzchen *Rapunzel Aladdin","*Dornröschen Pippi *Aschenputtel Momo *Dummling"] },
-    { type:"write", id:"g7", extra:true, title:"Kurzvortrag", prompt:"Schreibe einen kleinen Vortrag über die Brüder Grimm (mindestens fünf Sätze).", keywords:["Jacob und Wilhelm","Hanau","gesammelt","Kinder- und Hausmärchen","1812","Wörterbuch","Berlin"], muster:"Jacob und Wilhelm Grimm wurden 1785 und 1786 in Hanau geboren. Sie waren Sprachforscher und haben Märchen gesammelt. 1812 erschien der erste Band ihrer „Kinder- und Hausmärchen“. Die Märchen haben sie nicht erfunden, sondern aufgeschrieben und überarbeitet. Außerdem begannen sie das Deutsche Wörterbuch. Beide starben in Berlin." } ],
-  cards:[["Jacob Grimm","1785–1863, der ältere Bruder"],["Wilhelm Grimm","1786–1859, der jüngere Bruder"],["Geburtsort","Hanau in Hessen"],["Kinder- und Hausmärchen","Ihre Märchensammlung. Der erste Band erschien 1812."],["Erfunden oder gesammelt?","Gesammelt, aufgeschrieben und überarbeitet"],["Deutsches Wörterbuch","1838 begonnen, erst rund 100 Jahre nach ihrem Tod fertig"],["Göttinger Sieben","Sieben Professoren, die 1837 protestierten und entlassen wurden"],["Dorothea Viehmann","Eine wichtige Märchenerzählerin aus der Nähe von Kassel"],["Letzte Station","Berlin – dort liegt auch ihr Grab."]],
+    { type:"gap", id:"g4", title:"Steckbrief ausfüllen", prompt:"Ergänze den Steckbrief der Gebrüder Grimm.", lines:["Vornamen: [Jacob|Jakob] (der Ältere) und [Wilhelm] (der Jüngere)","Geburtsort: [Hanau]","Jacobs Geburtsjahr: [1785]","Wilhelms Geburtsjahr: [1786]","Erster Band der Märchen: [1812]","Zweites großes Werk: das Deutsche [Wörterbuch]","Letzter Wohnort: [Berlin]"] },
+    { type:"pick", id:"g5", title:"Stimmt das?", prompt:"Tippe das richtige Wort an.", lines:["Die Gebrüder Grimm haben die Märchen {erfunden|*gesammelt}.","Vorher wurden viele Märchen {*mündlich|im Fernsehen} erzählt.","Jacob war der {*ältere|jüngere} Bruder.","1837 verloren sie ihre Stelle in {*Göttingen|Hanau}.","Ihre Märchen wurden in über {16|*160} Sprachen übersetzt.","Das Wörterbuch wurde {zu ihren Lebzeiten|*erst lange nach ihrem Tod} fertig."] },
+    { type:"mark", id:"g6", extra:true, title:"Märchen der Gebrüder Grimm", prompt:"Tippe die sechs Figuren an, die aus der Sammlung der Gebrüder Grimm stammen. Vier gehören nicht dazu.", lines:["*Schneewittchen Pinocchio *Rumpelstilzchen *Rapunzel Aladdin","*Dornröschen Pippi *Aschenputtel Momo *Dummling"] },
+    { type:"write", id:"g7", extra:true, title:"Kurzvortrag", prompt:"Schreibe einen kleinen Vortrag über die Gebrüder Grimm (mindestens fünf Sätze).", keywords:["Jacob und Wilhelm","Hanau","gesammelt","Kinder- und Hausmärchen","1812","Wörterbuch","Berlin"], muster:"Jacob und Wilhelm Grimm wurden 1785 und 1786 in Hanau geboren. Sie waren Sprachforscher und haben Märchen gesammelt. 1812 erschien der erste Band ihrer „Kinder- und Hausmärchen“. Die Märchen haben sie nicht erfunden, sondern aufgeschrieben und überarbeitet. Außerdem begannen sie das Deutsche Wörterbuch. Beide starben in Berlin." } ],
+  cards:[["Jacob: Geburtstag","4. Januar 1785"],["Wilhelm: Geburtstag","24. Februar 1786"],["Jacob: Todestag","20. September 1863 in Berlin"],["Wilhelm: Todestag","16. Dezember 1859 in Berlin"],["Einschneidendes Erlebnis","Tod des Vaters 1796"],["Ausbildung","Schule in Kassel, Jurastudium in Marburg"],["Berufe","Bibliothekare, Sprachwissenschaftler, Forscher, Professoren"],["Vier wichtige Werke","Kinder- und Hausmärchen, Deutsche Sagen, Deutsche Grammatik, Deutsches Wörterbuch"],["Bedeutende Leistung","Märchen für die Nachwelt gesammelt und die deutsche Sprache erforscht"],["Geburtsort","Hanau in Hessen"],["Kinder- und Hausmärchen","Ihre Märchensammlung. Der erste Band erschien 1812."],["Erfunden oder gesammelt?","Gesammelt, aufgeschrieben und überarbeitet"],["Deutsches Wörterbuch","1838 begonnen, erst rund 100 Jahre nach ihrem Tod fertig"],["Göttinger Sieben","Sieben Professoren, die 1837 protestierten und entlassen wurden"],["Dorothea Viehmann","Eine wichtige Märchenerzählerin aus der Nähe von Kassel"],["Letzte Station","Berlin – dort liegt auch ihr Grab."]],
   test:[
-    open("Nenne die Vornamen der beiden Brüder Grimm.", [["jacob","jakob"],["wilhelm"]], "Jacob und Wilhelm."),
+    open("Nenne die Vornamen der beiden Gebrüder Grimm.", [["jacob","jakob"],["wilhelm"]], "Jacob und Wilhelm."),
     inn("Wann erschien der erste Band der „Kinder- und Hausmärchen“?","1812","im jahr 1812"),
     mc("Welcher Bruder war älter?","Jacob","Wilhelm","Sie waren Zwillinge","Ludwig Emil"),
-    open("Wo wurden die Brüder Grimm geboren?", [["hanau"]], "In Hanau."),
-    mc("Was waren die Brüder Grimm von Beruf?","Sprachforscher","Könige","Ärzte","Schauspieler"),
-    open("Was haben sie außer den Märchen noch geschaffen?", [["woerterbuch","grammatik","sagen"]], "Das Deutsche Wörterbuch."),
-    mc("Woher kamen die Märchen?","Aus Erzählungen und alten Büchern","Aus Träumen der Brüder","Aus der Zeitung","Aus dem Radio"),
+    open("Wo wurden die Gebrüder Grimm geboren?", [["hanau"]], "In Hanau."),
+    mc("Was waren die Gebrüder Grimm von Beruf?","Sprachwissenschaftler","Könige","Ärzte","Schauspieler"),
+    open("Was haben sie außer den Märchen noch geschaffen?", [["woerterbuch","grammatik","sagen"]], "Deutsches Wörterbuch, Deutsche Grammatik oder Deutsche Sagen."),
+    { t:"in", q:"Wann wurde Jacob Grimm geboren? (Tag, Monat, Jahr)", a:datum(4,1,1785,true) },
     mc("Warum wurden sie 1837 entlassen?","Weil sie gegen den König protestierten","Weil sie zu alt waren","Weil sie Märchen erzählten","Weil sie umziehen wollten"),
-    mc("Welches Märchen gehört zu ihrer Sammlung?","Die Bienenkönigin","Pippi Langstrumpf","Das Dschungelbuch","Der kleine Prinz"),
+    mc("Welches Fach haben beide studiert?","Jura","Medizin","Musik","Mathematik"),
     open("In welcher Stadt liegt ihr Grab?", [["berlin","schoeneberg"]], "In Berlin.") ]
 },
 // ================================================================ 5
@@ -1147,26 +1246,26 @@ const FINAL_EXAM = {
     P_(3, open("Nenne drei Märchenmerkmale.", CHAPTERS[0].test[1].keys, CHAPTERS[0].test[1].muster, 3)),
     { t:"sort", pts:3, q:"Welches Märchenmerkmal zeigt das Beispiel?", cats:[["z","magische Zahl"],["w","Zauber"],["f","Formel"]], items:[["sieben Raben","z"],["drei Federn","z"],["Es war einmal …","f"],["Und wenn sie nicht gestorben sind …","f"],["Ein Frosch wird zum Prinzen.","w"],["Der Spiegel kann sprechen.","w"]] },
     P_(1, mc("Was ist typisch für Ort und Zeit im Märchen?","Sie sind unbestimmt","Sie werden genau angegeben","Es ist immer Winter in Berlin","Es ist immer heute")),
-    P_(1, open("Wie wurden Volksmärchen früher weitergegeben?", [["muendlich","erzaehl"]], "Mündlich, durch Weitererzählen.")),
+    { t:"sort", pts:3, q:"In welchen Handlungsbaustein gehört es?", cats:[["a","Anfang"],["h","Hauptteil"],["s","Schluss"]], items:[["Notlage der Hauptfigur","a"],["Streit in der Familie","a"],["Aufgaben und Prüfungen","h"],["Hilfe durch magische Wesen","h"],["Belohnung des Guten","s"],["Bestrafung des Bösen","s"]] },
     { t:"pick", pts:2, q:"Tippe das richtige Wort an.", lines:["Im Märchen siegt am Ende {*das Gute|das Böse}. Die Hauptfigur muss oft {Rechnungen|*Prüfungen} bestehen."] } ]},
   { title:"Die Bienenkönigin", emoji:"🐝", ch:"bienenkoenigin", tasks:[
     { t:"order", pts:3, q:"Bringe die Handlung in die richtige Reihenfolge.", items:["Der Dummling schützt Ameisen, Enten und Bienen.","Die Brüder finden das stille Schloss.","Die älteren Brüder werden zu Stein.","Die Ameisen finden die Perlen.","Die Enten holen den Schlüssel.","Die Bienenkönigin erkennt die Jüngste."] },
     P_(1, open("Warum helfen die Tiere dem Dummling bei den Aufgaben?", [["rett","schuetz","geholfen","half","hilf","dank","gut"]], "Weil er sie vorher vor seinen Brüdern geschützt hat.")),
     P_(1, mc("Woran erkennt die Bienenkönigin die jüngste Königstochter?","Am Honig auf ihrem Mund","An ihrer Krone","An ihrer Stimme","An einem Ring")),
     P_(1, open("Was geschieht mit dem, der eine Aufgabe nicht schafft?", [["stein"]], "Er wird zu Stein.")),
-    P_(1, open("Wie viele Perlen liegen unter dem Moos?", [["tausend","1000","1.000"]], "Tausend.")) ]},
-  { title:"Die Sterntaler und Vergleich", emoji:"✨", ch:"sterntaler", tasks:[
+    { t:"pick", pts:2, q:"Alte Sprache: Was bedeutet der Ausdruck heute?", lines:["„Er ward zu Stein“ heißt: Er {*wurde|warf} zu Stein.","„Er vermählte sich“ heißt: Er {verlief sich|*heiratete}."] } ]},
+  { title:"Sterntaler und Vergleich", emoji:"✨", ch:"sterntaler", tasks:[
     { t:"order", pts:2, q:"In welcher Reihenfolge verschenkt das Mädchen seine Sachen?", items:["Brot","Mütze","Leibchen","Röcklein","Hemdlein"] },
     { t:"sort", pts:3, q:"Zu welchem Märchen passt es?", cats:[["b","Bienenkönigin"],["s","Sterntaler"],["x","beide"]], items:[["Tiere helfen.","b"],["Es gibt drei Aufgaben.","b"],["Die Hauptfigur ist arm.","s"],["Es regnet Taler.","s"],["Das Gute wird belohnt.","x"],["Etwas Wunderbares geschieht.","x"]] },
     P_(1, open("Wie wird das Mädchen am Ende belohnt?", [["taler","reich","geld","muenz","hemd"]], "Sterne fallen als Taler vom Himmel. Es ist reich und hat ein neues Hemdlein.")),
     P_(1, open("Nenne eine Eigenschaft, die der Dummling und das Mädchen gemeinsam haben.", [["hilf","gut","freundlich","nett","mitfuehl","mitleid","selbstlos","lieb","grosszuegig"]], "Beide sind hilfsbereit (gut, mitfühlend).")),
-    P_(1, mc("Was fehlt in „Die Sterntaler“?","Ein Gegenspieler","Eine Hauptfigur","Ein gutes Ende","Ein Wunder")) ]},
-  { title:"Die Brüder Grimm", emoji:"🪶", ch:"grimm", tasks:[
-    P_(2, open("Wie hießen die Brüder Grimm mit Vornamen?", [["jacob","jakob"],["wilhelm"]], "Jacob und Wilhelm.")),
-    P_(2, open("Wie heißt die berühmte Märchensammlung der Brüder Grimm?", [["kinder"],["hausmaerchen","haus"]], "Kinder- und Hausmärchen.")),
-    P_(1, inn("In welchem Jahr erschien der erste Band dieser Sammlung?","1812","im jahr 1812")),
+    { t:"mark", pts:2, q:"Tippe die vier Eigenschaften an, die zum Mädchen in „Sterntaler“ passen.", lines:["*arm geizig *fromm gemein *hilfsbereit neidisch *großzügig"] } ]},
+  { title:"Die Gebrüder Grimm", emoji:"🪶", ch:"grimm", tasks:[
+    P_(2, open("Wie hießen die Gebrüder Grimm mit Vornamen?", [["jacob","jakob"],["wilhelm"]], "Jacob und Wilhelm.")),
+    P_(2, open("Wie heißt die berühmte Märchensammlung der Gebrüder Grimm?", [["kinder"],["hausmaerchen","haus"]], "Kinder- und Hausmärchen.")),
+    { t:"gap", pts:4, q:"Ergänze den Steckbrief der Gebrüder Grimm.", lines:["Jacobs Geburtsdatum: ["+datum(4,1,1785)+"]","Wilhelms Geburtsdatum: ["+datum(24,2,1786)+"]","Geburtsort: [Hanau]","Einschneidendes Erlebnis: Tod des [Vaters]","Studienfach: [Jura|Rechtswissenschaft]","Erster Band der Märchen: [1812]","Sterbeort: [Berlin]","Von beiden starb zuerst: [Wilhelm]"] },
     P_(1, mc("Was stimmt?","Sie haben die Märchen gesammelt und bearbeitet","Sie haben alle Märchen selbst erfunden","Sie haben die Märchen nur vorgelesen","Sie haben die Märchen verfilmt")),
-    P_(1, open("Welches große Werk über die deutsche Sprache haben sie begonnen?", [["woerterbuch","grammatik"]], "Das Deutsche Wörterbuch.")) ]},
+    P_(2, open("Nenne zwei weitere bedeutende Werke der Gebrüder Grimm (nicht die Märchen).", [["woerterbuch","grammatik","sagen"]], "Deutsches Wörterbuch, Deutsche Grammatik, Deutsche Sagen.", 2)) ]},
   { title:"Nomen und Artikel", emoji:"📦", ch:"nomen", tasks:[
     { t:"mark", pts:3, q:"Tippe alle sechs Nomen an.", lines:["Die *Königin fand im alten *Turm einen *Schlüssel.","Voller *Freude lief sie durch das *Tor in den *Garten."] },
     { t:"sort", pts:3, q:"Bestimme das Genus.", cats:[["m","maskulin"],["f","feminin"],["n","neutrum"]], items:[["Stern","m"],["Honig","m"],["Mütze","f"],["Prüfung","f"],["Schloss","n"],["Mädchen","n"]] },
@@ -1575,6 +1674,7 @@ function exShell(ch, ex, c){
   const top = el("div", { class:"exhead" }, `<button class="back2">← Alle Übungen</button><h2>${ex.title}</h2>`);
   top.querySelector("button").onclick = () => renderPracticeList(ch, (c.innerHTML="", c));
   c.appendChild(top);
+  if(ex.story) c.appendChild(el("div", {}, storyHtml(ex.story, "📖 Märchen lesen: " + STORIES[ex.story].title)));
   const body = el("div", { class:"exbody" }); c.appendChild(body);
   return body;
 }
@@ -1848,6 +1948,10 @@ function exWrite(ch, ex, body){
   const p = chP(ch.id);
   body.appendChild(el("p", { class:"note" }, esc(ex.prompt)));
   if(ex.keywords) body.appendChild(el("div", { class:"kw" }, ex.keywords.map(k=>`<span>${esc(k)}</span>`).join("")));
+  if(ex.deck){ const dk = el("div", { class:"deck" }), re = el("button", { class:"btn small ghost" }, "🎲 Neue Karten ziehen");
+    const saved = "karten-" + ex.id, show = () => { dk.innerHTML = BAUKASTEN.map(([k, l], i) => `<div class="tile"><small>${esc(k)}</small><b>${esc(l[(p.notes[saved] || [])[i] || 0])}</b></div>`).join(""); };
+    const pull = () => { p.notes[saved] = BAUKASTEN.map(x => Math.floor(Math.random() * x[1].length)); save(); show(); };
+    if(p.notes[saved]) show(); else pull(); re.onclick = pull; body.append(dk, re); }
   const ta = el("textarea", { rows:"8", class:"ans big", placeholder:"Schreibe hier deinen Text … oder sprich ihn mit 🎤 ein." }); ta.value = p.notes[ex.id] || "";
   ta.oninput = () => { p.notes[ex.id] = ta.value; save(); };
   const btn = el("button", { class:"btn" }, "Fertig – Musterlösung zeigen");
@@ -1924,7 +2028,7 @@ function renderTest(ch, c){
 }
 
 // ================= GROSSER ABSCHLUSSTEST =================
-const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v1";
+const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v2";
 var examTimer = null;
 const EXAM_TASKS = [];
 FINAL_EXAM.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => EXAM_TASKS.push(Object.assign({ sec: si, id: "s"+si+"t"+ti }, t))));
