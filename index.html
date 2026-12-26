@@ -1883,8 +1883,8 @@ function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""
 // ================= Plan bis zur Klassenarbeit =================
 // Tagesziel, Credits und das Spiel stehen in pong.js und werden von build.py hier eingesetzt.
 // ================= PONG =================
-// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder Kapiteltest einmalig 3 Credits, sobald mindestens CREDIT_AB Antworten richtig sind. Ein Spiel kostet 1 Credit.
-const CREDIT_STATION = .5, CREDIT_TEST = 3, CREDIT_AB = 8, PONG_SIEG = 7;
+// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen Viertel-Credit, jeder Kapiteltest einmalig 3 Credits, sobald mindestens CREDIT_AB Antworten richtig sind. Ein Spiel kostet 1 Credit.
+const CREDIT_STATION = .25, CREDIT_TEST = 3, CREDIT_AB = 8, PONG_SIEG = 7;
 const PONG = { B:600, H:400, SH:78, SB:12, R:8, RAND:22 };
 const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:150, tempo:310, max:560 }, schwer:{ name:"Schwer", cpu:195, tempo:350, max:640 } };
 
@@ -1898,7 +1898,7 @@ function planHeute(){ const tage = planTage(); if(!PROF.cur || tage < 0) return 
   if(P.plan && !P.plan.k){ P.plan.rest += KLASSENARBEIT.teile.flatMap(t => t[1]).reduce((s, id) => s + noetig(CHAPTERS.find(c => c.id === id), chP(id)).filter(e => e.type === "karten").length, 0); P.plan.k = 1; save(); }
   if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), k:1, rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
   const ziel = P.plan.ziel, heute = Math.max(0, P.plan.rest - rest); return { rest, tage, ziel, heute, fertig:heute >= ziel }; }
-function creditZahl(n){ const g = Math.floor(n); return n % 1 ? (g || "") + "½" : String(g); }
+function creditZahl(n){ const g = Math.floor(n); const b = ["", "¼", "½", "¾"][Math.round((n - g) * 4)]; return b ? (g || "") + b : String(g); }
 function creditText(n){ return creditZahl(n) + (n > 0 && n <= 1 ? " Credit" : " Credits"); }
 // Gutschreiben; gibt den Hinweis für die Ergebnisbox zurück
 function creditSumme(){ return P.creditSumme == null ? P.credits || 0 : P.creditSumme; } // insgesamt gesammelt, auch schon ausgegebene
