@@ -1,6 +1,6 @@
 // ================= PONG =================
-// Belohnung: Wer das Tagesziel erreicht, bekommt einmal am Tag 5 Credits. Ein Spiel kostet 1 Credit.
-const PONG_CREDITS = 5, PONG_SIEG = 7, WDH_ZIEL = 3; // WDH_ZIEL: Wiederholungen am Tag, wenn schon alles geschafft ist
+// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder erste Abschluss eines Kapiteltests 5 Credits. Ein Spiel kostet 1 Credit.
+const CREDIT_STATION = .5, CREDIT_TEST = 5, PONG_SIEG = 7;
 const PONG = { B:600, H:400, SH:78, SB:12, R:8, RAND:22 };
 const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:92, tempo:260, max:450 }, schwer:{ name:"Schwer", cpu:150, tempo:310, max:560 } };
 
@@ -10,18 +10,15 @@ function planOffen(){ return KLASSENARBEIT.teile.flatMap(t => t[1]).reduce((s, i
 function planTage(){ return dateNum(KLASSENARBEIT.datum) - today(); }
 // Stand von heute; am ersten Aufruf des Tages wird das Ziel festgelegt
 function planHeute(){ const tage = planTage(); if(!PROF.cur || tage < 0) return null; const rest = planOffen();
-  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))), n:0 }; save(); }
-  const wdh = P.plan.ziel === 0, ziel = wdh ? WDH_ZIEL : P.plan.ziel, heute = wdh ? P.plan.n || 0 : Math.max(0, P.plan.rest - rest);
-  return { rest, tage, wdh, ziel, heute, fertig:heute >= ziel }; }
-function zielPruefen(){ const h = planHeute(); if(!h || !h.fertig || P.creditTag === today()) return;
-  P.creditTag = today(); P.credits = (P.credits || 0) + PONG_CREDITS; save(); konfetti();
-  document.querySelectorAll(".zielbox").forEach(x => x.remove());
-  const b = el("div", { class:"zielbox", role:"status" }, `<div class="big">🎮</div><b>Tagesziel geschafft!</b><p>Du bekommst ${PONG_CREDITS} Credits für Pong.</p>`), r = el("div", { class:"row" });
-  r.append(el("button", { class:"btn ghost", onclick:() => b.remove() }, "Später"), el("button", { class:"btn", onclick:() => { b.remove(); location.hash = "pong"; } }, "Jetzt spielen")); b.appendChild(r); document.body.appendChild(b); }
-function uebungFertig(){ if(P.plan && P.plan.d === today()){ P.plan.n = (P.plan.n || 0) + 1; save(); } zielPruefen(); }
-function creditText(n){ return n === 1 ? "1 Credit" : n + " Credits"; }
-function pongKarte(){ const n = P.credits || 0, h = planHeute(); if(!n && !h) return "";
-  return `<section class="plan"><a class="pongkarte${n ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${n ? creditText(n) + " – los geht’s!" : h.fertig ? "Credits für heute verbraucht. Morgen gibt es neue!" : `Schaffe das Tagesziel und bekomme ${PONG_CREDITS} Credits.`}</small></span><i>${n ? "🪙 " + n : "🔒"}</i></a></section>`; }
+  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
+  const ziel = P.plan.ziel, heute = Math.max(0, P.plan.rest - rest); return { rest, tage, ziel, heute, fertig:heute >= ziel }; }
+function creditZahl(n){ const g = Math.floor(n); return n % 1 ? (g || "") + "½" : String(g); }
+function creditText(n){ return creditZahl(n) + (n > 0 && n <= 1 ? " Credit" : " Credits"); }
+// Gutschreiben; gibt den Hinweis für die Ergebnisbox zurück
+function creditPlus(n){ P.credits = (P.credits || 0) + n; save(); return `<p class="creditplus">🪙 +${creditText(n)} für Pong <small>(du hast ${creditZahl(P.credits)})</small></p>`; }
+const CREDIT_REGEL = `Jede neue Station bringt ${creditText(CREDIT_STATION)}, jeder neue Kapiteltest ${creditText(CREDIT_TEST)}.`;
+function pongKarte(){ const n = P.credits || 0, ok = n >= 1;
+  return `<section class="plan"><a class="pongkarte${ok ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${ok ? "Los geht’s! 1 Spiel kostet 1 Credit." : CREDIT_REGEL}</small></span><i>${ok ? "🪙" : "🔒"} ${creditZahl(n)}</i></a></section>`; }
 
 // ---------- Spielregeln (ohne Anzeige, damit man sie testen kann) ----------
 function pongNeu(stufe){ const z = { stufe, ich:PONG.H/2, cpu:PONG.H/2, punkte:[0, 0], ende:false }; pongAnstoss(z, Math.random() < .5 ? 1 : -1); return z; }
@@ -49,12 +46,12 @@ function renderPong(){
   pongMenue($("#pg"));
 }
 function pongMenue(c, z){
-  const n = P.credits || 0, h = planHeute(); c.innerHTML = "";
+  const n = P.credits || 0; c.innerHTML = "";
   const box = el("div", { class:"testintro" }, `${z ? `<div class="big">${z.punkte[0] > z.punkte[1] ? "🏆" : "💪"}</div><h2>${z.punkte[0] > z.punkte[1] ? "Gewonnen!" : "Der Computer gewinnt."} ${z.punkte[0]} : ${z.punkte[1]}</h2>` : `<div class="big">🏓</div><h2>Bereit für Pong?</h2><p>Du spielst links. Zieh deinen Schläger mit dem Finger oder der Maus hoch und runter. Auf der Tastatur gehen auch ↑ und ↓. Wer zuerst ${PONG_SIEG} Punkte hat, gewinnt.</p>`}
     <p class="credits">🪙 ${creditText(n)}</p>`);
-  if(n){ box.appendChild(el("p", {}, "Ein Spiel kostet 1 Credit. Wie stark soll der Computer sein?")); const r = el("div", { class:"row" });
-    Object.entries(PONG_STUFEN).forEach(([k, s]) => r.appendChild(el("button", { class:"btn", "data-stufe":k, onclick:() => { if(!(P.credits > 0)) return; P.credits--; save(); pongSpiel(c, k); } }, s.name))); box.appendChild(r); }
-  else { box.appendChild(el("p", {}, !h ? "Zurzeit gibt es keine neuen Credits." : h.fertig ? "Für heute sind deine Credits verbraucht. Morgen kannst du dir neue verdienen!" : `Schaffe dein Tagesziel und du bekommst ${PONG_CREDITS} Credits. Heute: ${h.heute} von ${h.ziel}.`)); box.appendChild(el("a", { class:"btn", href:"#" }, "Zur Übersicht")); }
+  if(n >= 1){ box.appendChild(el("p", {}, "Ein Spiel kostet 1 Credit. Wie stark soll der Computer sein?")); const r = el("div", { class:"row" });
+    Object.entries(PONG_STUFEN).forEach(([k, s]) => r.appendChild(el("button", { class:"btn", "data-stufe":k, onclick:() => { if(!(P.credits >= 1)) return; P.credits--; save(); pongSpiel(c, k); } }, s.name))); box.appendChild(r); }
+  else { box.appendChild(el("p", {}, `Für ein Spiel brauchst du 1 Credit. ${CREDIT_REGEL}`)); box.appendChild(el("a", { class:"btn", href:"#" }, "Zur Übersicht")); }
   c.appendChild(box);
 }
 function pongSpiel(c, stufe){

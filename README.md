@@ -11,7 +11,7 @@ Die Seite besteht aus einer Datei (`index.html`). Der Fortschritt wird nur im Br
 
 **Klassenarbeit:** Termin, Reihenfolge der Kapitel und der Plan auf der Startseite stehen in `quellcode/klassenarbeit.js`, die Pflichtstationen in `PFLICHT` in `quellcode/heft.js`.
 
-**Pong:** Wer das Tagesziel schafft, bekommt einmal am Tag 5 Credits für das Spiel (`quellcode/pong.js`). Ein Spiel kostet 1 Credit.
+**Pong:** Jede neu geschaffte Station bringt einen halben Credit, jeder neu abgeschlossene Kapiteltest 5 Credits (`quellcode/pong.js`). Ein Spiel kostet 1 Credit.
 
 **Lernweg:** Die Pflichtübungen eines Kapitels sind Stationen auf einem Weg (`quellcode/lernweg.js`), die sich nacheinander öffnen. Der Kapiteltest öffnet sich am Ziel. In der Elternansicht lässt sich für jedes Kind alles freischalten.
 
