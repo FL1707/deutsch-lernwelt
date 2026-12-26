@@ -11,6 +11,8 @@ Die Seite besteht aus einer Datei (`index.html`). Der Fortschritt wird nur im Br
 
 **Klassenarbeit:** Termin, Reihenfolge der Kapitel und der Plan auf der Startseite stehen in `quellcode/klassenarbeit.js`, die Pflichtstationen in `PFLICHT` in `quellcode/heft.js`.
 
+**Pong:** Wer das Tagesziel schafft, bekommt einmal am Tag 5 Credits für das Spiel (`quellcode/pong.js`). Ein Spiel kostet 1 Credit.
+
 **Lernweg:** Die Pflichtübungen eines Kapitels sind Stationen auf einem Weg (`quellcode/lernweg.js`), die sich nacheinander öffnen. Der Kapiteltest öffnet sich am Ziel. In der Elternansicht lässt sich für jedes Kind alles freischalten.
 
 **Ändern:** Inhalte in `quellcode/content.js`, Übungen zum Arbeitsheft in `quellcode/heft.js`, Wortlisten in `quellcode/drills.js`, Zeichnungen in `quellcode/diagrams.js`. Danach im Ordner `quellcode/` den Befehl `python3 build.py` ausführen.

@@ -66,7 +66,7 @@ function loadProg(id){ try { return JSON.parse(localStorage.getItem(progKey(id))
 let P = PROF.cur ? loadProg() : {};
 function save(){ if(!PROF.cur) return; try { localStorage.setItem(progKey(), JSON.stringify(P)); } catch(e) {} }
 function chP(id){ if(!P[id]) P[id] = { ex:{}, stars:0, notes:{} }; if(!P[id].notes) P[id].notes={}; return P[id]; }
-function markEx(ch, ex){ const p = chP(ch); if(!p.ex[ex]){ p.ex[ex] = true; save(); } }
+function markEx(ch, ex){ const p = chP(ch); planHeute(); if(!p.ex[ex]){ p.ex[ex] = true; save(); } uebungFertig(); }
 function curName(){ const p = PROF.list.find(x => x.id === PROF.cur); return p ? p.name : ""; }
 function addProfile(name){
   const id = "k" + Date.now().toString(36);
@@ -276,10 +276,12 @@ let current = null;
 function route(){
   const full = (location.hash || "").replace("#",""); const [h, tabWanted] = full.split(":");
   const ch = CHAPTERS.find(c => c.id === h);
-  window.scrollTo(0,0); stopSpeak();
+  window.scrollTo(0,0); stopSpeak(); if(pongStopp) pongStopp(); document.querySelectorAll(".zielbox").forEach(x => x.remove());
   if(examTimer){ clearInterval(examTimer); examTimer = null; }
   if(h === "eltern" && PROF.list.length) return renderParents();
   if(!PROF.cur || h === "profil") return renderProfiles();
+  zielPruefen();
+  if(h === "pong") return renderPong();
   if(h === "abschlusstest") renderExam();
   else if(ch) renderChapter(ch, tabWanted); else renderHome();
 }
@@ -288,14 +290,12 @@ window.addEventListener("hashchange", route);
 function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""}">★</span>`).join(""); }
 
 // ================= Plan bis zur Klassenarbeit =================
-function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), st = pflicht(c).filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pflicht(c).length + 1 }; }
+// Tagesziel, Credits und das Spiel stehen in pong.js und werden von build.py hier eingesetzt.
+/*PONG*/
 function planHtml(){
-  const tage = dateNum(KLASSENARBEIT.datum) - today(); if(tage < 0) return "";
-  const teile = KLASSENARBEIT.teile.map(([name, ids]) => [name, ids.map(planRest)]), alle = teile.flatMap(t => t[1]);
-  const rest = alle.reduce((s, x) => s + x.n, 0), ges = alle.reduce((s, x) => s + x.alle, 0);
-  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
-  const heute = Math.max(0, P.plan.rest - rest), ziel = P.plan.ziel, dran = alle.find(x => x.n > 0);
-  const satz = tage === 0 ? "Heute ist es so weit. Du hast geübt – viel Erfolg! 🍀" : !dran ? "Du hast alle Stationen und Kapiteltests geschafft! Prüfe dich jetzt mit dem großen Abschlusstest." : heute >= ziel ? `Tagesziel geschafft: ${heute} von ${ziel} ✅ Wenn du magst, mach noch weiter.` : `Tagesziel: <b>${heute} von ${ziel}</b> Stationen geschafft`;
+  const h = planHeute(); if(!h) return ""; const { tage, ziel, heute, rest } = h;
+  const teile = KLASSENARBEIT.teile.map(([name, ids]) => [name, ids.map(planRest)]), alle = teile.flatMap(t => t[1]), ges = alle.reduce((s, x) => s + x.alle, 0), dran = alle.find(x => x.n > 0);
+  const satz = tage === 0 ? "Heute ist es so weit. Du hast geübt – viel Erfolg! 🍀" : h.fertig ? `Tagesziel geschafft: ${heute} von ${ziel} ✅ Wenn du magst, mach noch weiter.` : h.wdh ? `Du hast alle Stationen und Kapiteltests geschafft! Tagesziel zum Wiederholen: <b>${heute} von ${ziel}</b> Übungen` : `Tagesziel: <b>${heute} von ${ziel}</b> Stationen geschafft`;
   return `<section class="plan"><div class="planin"><div class="plankopf"><div><b>📅 ${esc(KLASSENARBEIT.titel)}</b><small>am ${KLASSENARBEIT.datum.split("-").reverse().join(".")}</small></div><div class="plantage">${tage === 0 ? "heute!" : `noch <b>${tage}</b> ${tage === 1 ? "Tag" : "Tage"}`}</div></div>
     <p>${satz}</p><div class="planbar" role="img" aria-label="${ges - rest} von ${ges} geschafft"><i style="width:${Math.round((ges - rest) / ges * 100)}%"></i></div>
     <a class="btn" href="#${dran ? dran.c.id + (dran.st ? ":practice" : ":test") : "abschlusstest"}">${dran ? (dran.st ? "Weiter: " : "Kapiteltest: ") + esc(dran.c.title) : "Zum Abschlusstest"} →</a>
@@ -314,7 +314,7 @@ function renderHome(){
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
     </div>
   </header>
-  ${planHtml()}
+  ${planHtml()}${pongKarte()}
   <main class="grid" id="chapters"></main>
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
@@ -753,7 +753,7 @@ function renderTest(ch, c){
     const next = () => {
       if(i >= qs.length){
         const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
-        p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; save();
+        planHeute(); p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; save(); uebungFertig();
         prog.textContent = "";
         const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div><p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
         const row = el("div", { class:"row" });
