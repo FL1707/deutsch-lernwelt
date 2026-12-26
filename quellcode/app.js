@@ -247,6 +247,9 @@ function renderParents(){
       <h3>Kapitel</h3>
       <table class="tbl ptbl"><tr><th>Kapitel</th><th>Test & Übungen</th><th>Trefferquote</th><th>Gefestigt</th></tr>${rows}</table>
       <p class="small">„Sicher“ heißt: Die Frage wurde mindestens dreimal in Folge richtig beantwortet.</p>
+      <h3>Lernweg</h3>
+      <label class="offenwahl"><input type="checkbox" id="poffen"${D.offen ? " checked" : ""}> <span>Alle Stationen und Kapiteltests für ${esc(name)} öffnen</span></label>
+      <p class="small">Ohne Haken öffnet sich eine Station erst, wenn die davor geschafft ist. Mit Haken ist alles frei wählbar, zum Beispiel vor einer Klassenarbeit.</p>
       <h3>Häufigste Fehler</h3>
       ${worst.length ? `<div class="worst">${worst.map(([id,x]) => `<div class="revitem bad"><div class="revh"><span>${esc(CHAPTERS.find(c=>c.id===QMAP[id].ch).title)}</span><b>${x.w}× falsch · ${x.r}× richtig</b></div><div class="revq">${esc(QMAP[id].q.q)}</div><div class="revs"><small>Richtig ist:</small>${esc(solPlain(QMAP[id].q))}</div></div>`).join("")}</div>` : `<p class="small">Noch keine Fehler gespeichert.</p>`}
       <h3>Großer Abschlusstest</h3>
@@ -255,6 +258,7 @@ function renderParents(){
       ${READ_ALOUD ? `<h3>🔊 Vorlesestimme (für dieses Gerät)</h3><div class="voicebox" id="vbox"></div>` : ""}
       <details class="check"><summary>Profil verwalten</summary><div class="row"><button class="btn ghost small" id="pren">Umbenennen</button><button class="btn ghost small" id="pdel">Profil von ${esc(name)} löschen</button></div></details>`;
     if(READ_ALOUD) drawVoiceBox($("#vbox"));
+    $("#poffen").onchange = e => { D.offen = e.target.checked; if(sel === PROF.cur) save(); else try { localStorage.setItem(progKey(sel), JSON.stringify(D)); } catch(err) {} };
     $("#pren").onclick = () => { const n = prompt("Neuer Name:", name); if(n && n.trim()){ PROF.list.find(p => p.id === sel).name = n.trim(); saveProf(); draw(); } };
     $("#pdel").onclick = () => { const b = $("#pdel"); if(!b.dataset.sure){ b.dataset.sure = "1"; b.textContent = "Wirklich löschen? Alles von " + name + " geht verloren. Nochmal tippen."; return; }
       try { localStorage.removeItem(progKey(sel)); localStorage.removeItem(EXAM_KEY + ":" + sel); } catch(e) {}
@@ -305,7 +309,7 @@ function renderHome(){
     const a = el("a", { class:"chcard", href:"#"+c.id, style:`--c:${c.color}` }, `
       <div class="chnum">${i+1}</div><div class="chemoji">${c.emoji}</div>
       <div class="chtxt"><b>${c.title}</b><span>${c.short}</span>
-      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}</span></div></div>`);
+      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}</span>${p.truhe ? `<span class="sticker" title="Dein Sticker">${STICKER[c.id] || "🌟"}</span>` : ""}</div></div>`);
     g.appendChild(a);
   });
   const ex = examState(); const last = ex && ex.result;
@@ -352,22 +356,13 @@ function renderLearn(ch, c){
 }
 
 // ================= Üben =================
-function renderPracticeList(ch, c){
-  const p = chP(ch.id);
-  const item = (ex, i) => { const done = p.ex[ex.id];
-    return el("button", { class:"exitem" + (done?" done":"") + (ex.extra?" extra":""), onclick:()=>openExercise(ch, ex, c) },
-      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}${ex.heft ? ` · <span class="heft">📗 wie Arbeitsheft ${ex.heft}</span>` : ""}</small></span><span class="go">›</span>`); };
-  const pf = pflicht(ch), ex2 = ch.practice.filter(e => e.extra);
-  c.appendChild(el("h3", { class:"exsechead" }, `⭐ Pflichtübungen <span>${pf.filter(e=>p.ex[e.id]).length} von ${pf.length} geschafft</span>`));
-  const list = el("div", { class:"exlist" }); pf.forEach((ex, i) => list.appendChild(item(ex, i))); c.appendChild(list);
-  if(ex2.length){ c.appendChild(el("h3", { class:"exsechead" }, `➕ Zusatzübungen <span>freiwillig – für Profis und wenn noch Zeit ist</span>`));
-    const l2 = el("div", { class:"exlist" }); ex2.forEach((ex, i) => l2.appendChild(item(ex, i))); c.appendChild(l2); }
-}
+// Der Lernweg (renderPracticeList) steht in lernweg.js und wird von build.py hier eingesetzt.
+/*LERNWEG*/
 function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ quiz:"Fragen", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe", gap:"Lücken ausfüllen", mark:"Wörter im Text antippen", snake:"Wörter trennen", grid:"Wortgitter", drill:"♾️ Trainer – jedes Mal neue Aufgaben" })[ex.type] || ""; }
 
 function exShell(ch, ex, c){
   c.innerHTML = "";
-  const top = el("div", { class:"exhead" }, `<button class="back2">← Alle Übungen</button><h2>${ex.title}</h2>`);
+  const top = el("div", { class:"exhead" }, `<button class="back2">← Zum Lernweg</button><h2>${ex.title}</h2>`);
   top.querySelector("button").onclick = () => renderPracticeList(ch, (c.innerHTML="", c));
   c.appendChild(top);
   if(ex.story) c.appendChild(el("div", {}, storyHtml(ex.story, "📖 Märchen lesen: " + STORIES[ex.story].title)));
@@ -380,7 +375,7 @@ function finishBox(body, ch, ex, msg){
   markEx(ch.id, ex.id);
   const f = el("div", { class:"finish" }, `<div class="big">🎉</div><b>${msg||"Übung geschafft!"}</b>`);
   const again = el("button", { class:"btn ghost", onclick:()=>openExercise(ch, ex, $("#tabc")) }, "Nochmal");
-  const back = el("button", { class:"btn", onclick:()=>renderPracticeList(ch, ($("#tabc").innerHTML="", $("#tabc"))) }, "Zur nächsten Übung");
+  const back = el("button", { class:"btn", onclick:()=>renderPracticeList(ch, ($("#tabc").innerHTML="", $("#tabc"))) }, "Weiter auf dem Lernweg 🐝");
   const row = el("div", { class:"row" }); row.append(again, back); f.appendChild(row);
   body.appendChild(f); f.scrollIntoView({ behavior:"smooth", block:"center" });
 }
@@ -729,6 +724,9 @@ function renderCards(ch, c){
 // ================= Test =================
 function renderTest(ch, c){
   const p = chP(ch.id);
+  if(!testOffen(ch)){ const n = pflicht(ch).filter(e => !p.ex[e.id]).length;
+    const z = el("div", { class:"testintro" }, `<div class="big">🔒</div><h2>Der Test ist noch gesperrt</h2><p>Er öffnet sich, wenn du alle Stationen auf dem Lernweg geschafft hast. Es ${n === 1 ? "fehlt noch 1 Station" : `fehlen noch ${n} Stationen`}.</p>`);
+    z.appendChild(el("button", { class:"btn", onclick:() => app.querySelector('.tabs [data-tab="practice"]').click() }, "Zum Lernweg 🐝")); c.appendChild(z); return; }
   const intro = el("div", { class:"testintro" }, `<div class="big">🏆</div><h2>Abschlusstest: ${ch.title}</h2>
     <p>${ch.test.length} Fragen – einige beantwortest du durch Auswählen, bei anderen schreibst du die Antwort selbst. Ab ${Math.ceil(ch.test.length/2)+1} richtigen Antworten gibt es Sterne.</p>
     <div class="stars big">${starsHtml(p.stars||0)}</div><p class="small">${p.stars?"Dein bisher bestes Ergebnis.":"Noch kein Ergebnis."}</p>`);
@@ -746,7 +744,7 @@ function renderTest(ch, c){
         const row = el("div", { class:"row" });
         const again = el("button", { class:"btn ghost" }, "Test wiederholen"); again.onclick = () => { c.innerHTML=""; renderTest(ch, c); };
         const home = el("a", { class:"btn", href:"#" }, "Zur Übersicht");
-        row.append(again, home); r.appendChild(row); c.appendChild(r); r.scrollIntoView({ behavior:"smooth" });
+        row.append(again, home); r.appendChild(row); c.appendChild(r); r.scrollIntoView({ behavior:"smooth" }); if(stars) konfetti();
         return;
       }
       prog.textContent = `Frage ${i+1} von ${qs.length}`;

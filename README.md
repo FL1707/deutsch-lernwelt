@@ -9,6 +9,8 @@ Jedes Kapitel hat Lernteil, Übungen, Lernkarten und Kapiteltest. Dazu kommt ein
 
 Die Seite besteht aus einer Datei (`index.html`). Der Fortschritt wird nur im Browser des Geräts gespeichert.
 
+**Lernweg:** Die Pflichtübungen eines Kapitels sind Stationen auf einem Weg (`quellcode/lernweg.js`), die sich nacheinander öffnen. Der Kapiteltest öffnet sich am Ziel. In der Elternansicht lässt sich für jedes Kind alles freischalten.
+
 **Ändern:** Inhalte in `quellcode/content.js`, Übungen zum Arbeitsheft in `quellcode/heft.js`, Wortlisten in `quellcode/drills.js`, Zeichnungen in `quellcode/diagrams.js`. Danach im Ordner `quellcode/` den Befehl `python3 build.py` ausführen.
 
 Die Märchentexte (`quellcode/maerchen.js`) stammen von Jacob und Wilhelm Grimm (gemeinfrei) und stehen in heutiger Rechtschreibung. Alle Merksätze und Übungen sind selbst formuliert.
