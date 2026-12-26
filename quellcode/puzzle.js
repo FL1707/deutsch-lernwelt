@@ -2,7 +2,7 @@
 // 40 Teile: 2 bis 3 Überraschungen je Kapitel (zusammen 29) und ein Teil je abgeschlossenem Kapiteltest (11).
 // Gespeichert wird p.teile = { 0:true, … } je Kapitel; das Teil für den Test ergibt sich aus testDone.
 const UEBERRASCHUNGEN = { nomen:3, pronomen:3, adjektive:3, praepositionen:2, verben:3, tempora:3, grimm:2, maerchen:3, bienenkoenigin:3, sterntaler:2, grossklein:2 };
-const PZ = { sp:5, ze:8, g:100 }, PZ_ALLE = PZ.sp * PZ.ze;
+const PZ = { sp:8, ze:5, g:100 }, PZ_ALLE = PZ.sp * PZ.ze;
 const PZ_LISTE = CHAPTERS.flatMap(c => [...Array.from({ length:UEBERRASCHUNGEN[c.id] }, (_, k) => [c.id, k]), [c.id, "test"]]);
 const pzPlatz = i => (i * 17 + 6) % PZ_ALLE; // verteilt die Teile bunt über das Bild
 
@@ -33,7 +33,7 @@ function renderPuzzle(){
   const liste = CHAPTERS.map(c => { const [a, b] = kapitelTeile(c.id); return `<li><a href="#${c.id}:practice">${c.emoji} ${esc(c.title)}</a><span>${a === b ? "✅" : "🧩"} ${a} von ${b}</span></li>`; }).join("");
   app.innerHTML = pageHead("Dein Puzzle", "🧩", "#25232b", "Wer steckt dahinter?") + `<main class="content puzzle" style="--c:#7b2d5b">
     <p class="pz-stand"><b>${haben.length} von ${PZ_ALLE}</b> Teilen${neu.length ? ` · <span>${neu.length === 1 ? "1 neues Teil!" : neu.length + " neue Teile!"}</span>` : ""}</p>
-    <svg class="pz-bild${fertig ? " fertig" : ""}" viewBox="-4 -4 508 808" role="img" aria-label="Puzzle, ${haben.length} von ${PZ_ALLE} Teilen gefunden">${haben.length ? heldenbildSvg() : ""}${deckel}</svg>
+    <svg class="pz-bild${fertig ? " fertig" : ""}" viewBox="-4 -4 ${PZ.sp * PZ.g + 8} ${PZ.ze * PZ.g + 8}" role="img" aria-label="Puzzle, ${haben.length} von ${PZ_ALLE} Teilen gefunden">${haben.length ? `<svg width="${PZ.sp * PZ.g}" height="${PZ.ze * PZ.g}" overflow="hidden">${heldenbildSvg()}</svg>` : ""}${deckel}</svg>
     ${fertig ? `<div class="finish"><div class="big">🦸</div><b>Puzzle komplett!</b><p>Du hast den Superhelden der Deutsch-Lernwelt enthüllt. Er ist stolz auf dich!</p></div>` : `<div class="box tip">🎁 Teile findest du in den Überraschungen auf dem Lernweg. Für jeden abgeschlossenen Kapiteltest bekommst du noch eins dazu.</div>`}
     <h3>Hier findest du die Teile</h3><ul class="pz-liste">${liste}</ul></main>`;
   if(fertig && neu.length) setTimeout(konfetti, 700);
