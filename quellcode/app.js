@@ -288,7 +288,7 @@ function renderHome(){
   const total = CHAPTERS.reduce((s,c)=>s+3,0);
   const got = CHAPTERS.reduce((s,c)=>s+(chP(c.id).stars||0),0);
   app.innerHTML = `
-  <header class="hero">
+  <header class="hero home">
     <div class="hero-in">
       <div class="toprow"><div class="pill">Klasse 5 · Deutsch</div><a class="who" href="#profil">👤 ${esc(curName())} · wechseln</a></div>
       <h1>Deutsch-Lernwelt</h1><div class="topic">${TOPIC.emoji} Thema: ${esc(TOPIC.title)}</div>

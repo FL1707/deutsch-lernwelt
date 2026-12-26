@@ -346,7 +346,7 @@ textarea.ans.big{min-height:170px}
 .wgrid{display:grid;gap:2px;max-width:560px;margin:10px 0}.wgrid button{font-family:inherit;font-weight:700;font-size:17px;aspect-ratio:1;padding:0;border:1px solid #ddd3c4;border-radius:6px;background:#fff;color:inherit;cursor:pointer}.wgrid button.sel{outline:3px solid var(--c)}.wgrid button.hit,.chip.hit{background:#cdeed9;border-color:#2f9e6e}.wgrid button.rest,.chip.rest{background:#fff1b8}
 .deck{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:8px 0}.deck small{display:block;color:var(--muted);font-weight:700}.deck .tile{margin:0;border-color:var(--c)}.tile ul{margin:6px 0;padding-left:20px;font-size:15px}
 .d-w{font-family:Fredoka,Nunito,sans-serif;font-size:24px;font-weight:600;text-anchor:middle}
-.grp{grid-column:1/-1;margin:16px 4px 0;font-size:23px}.grid>.grp:first-child{color:#fff;margin-top:-14px;margin-bottom:6px;position:relative}
+.grp{grid-column:1/-1;margin:16px 4px 0;font-size:23px}.hero.home{padding-bottom:28px}#chapters{margin-top:6px}
 .ans.one{display:block;width:100%;font:inherit;font-size:19px;font-weight:700;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}.ans.one:focus,.gapin:focus{outline:none;border-color:var(--c)}
 .gapin{font:inherit;font-weight:800;font-size:17px;border:2px solid var(--line);border-radius:10px;padding:3px 8px;background:#fffdf8;max-width:100%;text-align:center;line-height:1.4}
 .gapin.ok{background:#e3f6ec;border-color:var(--ok)}.gapin.bad{background:#fde6e6;border-color:var(--bad)}.gapin.shown{background:#fff3dc;border-color:var(--maybe)}
@@ -1751,7 +1751,7 @@ function renderHome(){
   const total = CHAPTERS.reduce((s,c)=>s+3,0);
   const got = CHAPTERS.reduce((s,c)=>s+(chP(c.id).stars||0),0);
   app.innerHTML = `
-  <header class="hero">
+  <header class="hero home">
     <div class="hero-in">
       <div class="toprow"><div class="pill">Klasse 5 · Deutsch</div><a class="who" href="#profil">👤 ${esc(curName())} · wechseln</a></div>
       <h1>Deutsch-Lernwelt</h1><div class="topic">${TOPIC.emoji} Thema: ${esc(TOPIC.title)}</div>
