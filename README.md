@@ -13,6 +13,8 @@ Die Seite besteht aus einer Datei (`index.html`). Der Fortschritt wird nur im Br
 
 **Pong:** Jede neu geschaffte Station bringt einen halben Credit, jeder Kapiteltest einmalig 3 Credits ab 8 richtigen Antworten (`quellcode/pong.js`). Ein Spiel kostet 1 Credit.
 
+**Puzzle:** 40 Teile, 29 aus Überraschungen auf den Lernwegen und 11 aus den Kapiteltests (`quellcode/puzzle.js`). Das Bild steht in `quellcode/heldenbild.js`.
+
 **Lernweg:** Die Pflichtübungen eines Kapitels sind Stationen auf einem Weg (`quellcode/lernweg.js`), die sich nacheinander öffnen. Der Kapiteltest öffnet sich am Ziel. In der Elternansicht lässt sich für jedes Kind alles freischalten.
 
 **Ändern:** Inhalte in `quellcode/content.js`, Übungen zum Arbeitsheft in `quellcode/heft.js`, Wortlisten in `quellcode/drills.js`, Zeichnungen in `quellcode/diagrams.js`. Danach im Ordner `quellcode/` den Befehl `python3 build.py` ausführen.

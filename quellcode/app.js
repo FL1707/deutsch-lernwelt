@@ -281,6 +281,7 @@ function route(){
   if(h === "eltern" && PROF.list.length) return renderParents();
   if(!PROF.cur || h === "profil") return renderProfiles();
   if(h === "pong") return renderPong();
+  if(h === "puzzle") return renderPuzzle();
   if(h === "abschlusstest") renderExam();
   else if(ch) renderChapter(ch, tabWanted); else renderHome();
 }
@@ -291,6 +292,9 @@ function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""
 // ================= Plan bis zur Klassenarbeit =================
 // Tagesziel, Credits und das Spiel stehen in pong.js und werden von build.py hier eingesetzt.
 /*PONG*/
+// Bild und Puzzle: heldenbild.js und puzzle.js
+/*HELDENBILD*/
+/*PUZZLE*/
 function planHtml(){
   const h = planHeute(); if(!h) return ""; const { tage, ziel, heute, rest } = h;
   const teile = KLASSENARBEIT.teile.map(([name, ids]) => [name, ids.map(planRest)]), alle = teile.flatMap(t => t[1]), ges = alle.reduce((s, x) => s + x.alle, 0), dran = alle.find(x => x.n > 0);
@@ -313,7 +317,7 @@ function renderHome(){
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
     </div>
   </header>
-  ${planHtml()}${pongKarte()}
+  ${planHtml()}<section class="plan zwei">${pongKarte()}${puzzleKarte()}</section>
   <main class="grid" id="chapters"></main>
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
@@ -324,7 +328,7 @@ function renderHome(){
     const a = el("a", { class:"chcard" + (fertig ? " fertig" : ""), href:"#"+c.id, style:`--c:${c.color}` }, `
       ${fertig ? `<div class="band">Geschafft!</div>` : `<div class="chnum">${i+1}</div>`}<div class="chemoji">${c.emoji}</div>
       <div class="chtxt"><b>${c.title}</b><span>${c.short}</span>
-      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${fertig ? "Übungen + Test ✅" : `${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}`}</span>${p.truhe ? `<span class="sticker" title="Dein Sticker">${STICKER[c.id] || "🌟"}</span>` : ""}</div></div>`);
+      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${fertig ? "Übungen + Test ✅" : `${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}`}</span><span class="teile" title="Puzzleteile">🧩 ${kapitelTeile(c.id).join("/")}</span></div></div>`);
     g.appendChild(a);
   });
   const ex = examState(); const last = ex && ex.result;
@@ -754,9 +758,9 @@ function renderTest(ch, c){
     const next = () => {
       if(i >= qs.length){
         const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
-        planHeute(); const neu = right >= CREDIT_AB && !p.testCredit; if(neu) p.testCredit = true; p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : p.testCredit ? "" : `<p class="creditplus">🪙 Ab ${CREDIT_AB} richtigen Antworten gibt es ${creditText(CREDIT_TEST)} für Pong. Versuch es noch einmal!</p>`; save();
+        planHeute(); const teilNeu = !(p.testDone || p.stars), neu = right >= CREDIT_AB && !p.testCredit; if(neu) p.testCredit = true; p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : p.testCredit ? "" : `<p class="creditplus">🪙 Ab ${CREDIT_AB} richtigen Antworten gibt es ${creditText(CREDIT_TEST)} für Pong. Versuch es noch einmal!</p>`; save();
         prog.textContent = "";
-        const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
+        const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}${teilNeu ? `<p class="creditplus">🧩 Neues Puzzleteil! <a href="#puzzle">Zum Puzzle</a></p>` : ""}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
         const row = el("div", { class:"row" });
         const again = el("button", { class:"btn ghost" }, "Test wiederholen"); again.onclick = () => { c.innerHTML=""; renderTest(ch, c); };
         const home = el("a", { class:"btn", href:"#" }, "Zur Übersicht");

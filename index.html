@@ -345,7 +345,11 @@ textarea.ans.big{min-height:170px}
 .plan{max-width:900px;margin:16px auto 0;padding:0 14px}.planin{background:#fff;border:2px solid #f4b400;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(40,30,10,.08)}.plankopf{display:flex;justify-content:space-between;align-items:center;gap:12px}.plankopf b{font-size:19px}.plankopf small{display:block;color:var(--muted);font-weight:700}.plantage{background:#fff3cd;border-radius:14px;padding:6px 14px;font-weight:700;white-space:nowrap}.plantage b{font-size:24px}
 .plan p{margin:10px 0 8px}.planbar{height:12px;border-radius:8px;background:#efe7da;overflow:hidden;margin-bottom:12px}.planbar i{display:block;height:100%;background:#2f9e6e}.plan .btn{display:inline-block;text-decoration:none;--c:#7b2d5b}.plan details{margin-top:12px}.plan summary{font-weight:800;cursor:pointer}.plan h4{margin:12px 0 4px}.plan ul{list-style:none;margin:0;padding:0}.plan li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.plan li a{color:var(--ink);font-weight:700;text-decoration:none}.plan li span{color:var(--muted);font-weight:700;white-space:nowrap}
 /* Pong */
-.pongkarte{display:flex;align-items:center;gap:14px;background:#101014;color:#fff;border-radius:20px;padding:14px 16px;text-decoration:none}.pongkarte>span:nth-child(2){flex:1}.pongkarte b{display:block;font-size:19px}.pongkarte small{color:#cfcbd8;font-weight:700}.pongkarte i{font-style:normal;font-weight:800;font-size:20px;color:#ffd84a;white-space:nowrap}.pongicon{font-size:32px}.pongkarte.leer{background:#5d5866}.pongkarte.leer small{color:#fff}
+.pongkarte{display:flex;align-items:center;gap:14px;background:#101014;color:#fff;border-radius:20px;padding:14px 16px;text-decoration:none}.pongkarte>span:nth-child(2){flex:1}.pongkarte b{display:block;font-size:19px}.pongkarte small{color:#cfcbd8;font-weight:700}.pongkarte i{font-style:normal;font-weight:800;font-size:20px;color:#ffd84a;white-space:nowrap}.pongicon{font-size:32px}.plan.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}.puzzlekarte{background:linear-gradient(135deg,#2a2468,#7a2f86)}.puzzlekarte small{color:#eadcf3}@media(max-width:560px){.plan.zwei .pongkarte{flex-wrap:wrap;gap:4px 10px;padding:12px}.plan.zwei .pongicon{font-size:26px}.plan.zwei .pongkarte i{order:1;margin-left:auto;font-size:17px}.plan.zwei .pongkarte>span:nth-child(2){order:2;flex:1 0 100%}}
+.chmeta{flex-wrap:wrap}.chcard .chtxt{flex:1}
+.teile{font-weight:800;font-size:13px!important;white-space:nowrap}.pz-stand{text-align:center;font-size:19px;margin:0 0 10px}.pz-stand span{color:#23805a;font-weight:800}.pz-bild{display:block;width:100%;max-width:440px;margin:0 auto 18px;border-radius:14px;box-shadow:0 10px 30px rgba(40,30,60,.25);background:#d9d0e4}
+.pz-zu path{fill:#e9e2f0;stroke:#b9abc9;stroke-width:2.5}.pz-zu text{font:800 34px Nunito,sans-serif;fill:#c3b6d2;text-anchor:middle}.pz-da{fill:none;stroke:rgba(20,10,40,.45);stroke-width:2}.pz-neu{animation:pzweg .8s both;transform-box:fill-box;transform-origin:center}@keyframes pzweg{40%{transform:scale(1.12);opacity:1}100%{transform:scale(.3);opacity:0;visibility:hidden}}@media (prefers-reduced-motion:reduce){.pz-neu{display:none}}
+.pz-liste{list-style:none;padding:0;margin:0}.pz-liste li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}.pz-liste a{color:var(--ink);text-decoration:none}.pz-liste span{white-space:nowrap}.pongkarte.leer{background:#5d5866}.pongkarte.leer small{color:#fff}
 .pongfeld{display:block;width:100%;max-width:calc((100vh - 130px)*1.5);margin:0 auto;aspect-ratio:3/2;border-radius:12px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}.pongleiste{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px}.pongleiste .btn{margin-top:0}.creditstand{display:flex;justify-content:center;gap:12px;margin:12px 0}.creditstand div{background:#fff3cd;border-radius:16px;padding:8px 16px;min-width:130px}.creditstand b{display:block;font-size:24px}.creditstand span{font-size:13px;font-weight:700;color:var(--muted)}.pong .row{justify-content:center}
 .creditplus{display:inline-block;background:#fff3cd;border-radius:12px;padding:5px 12px;margin:8px 0 0;font-weight:800}.creditplus small{color:var(--muted);font-weight:700}
 /* Lernweg */
@@ -360,7 +364,7 @@ textarea.ans.big{min-height:170px}
 .wegheld{position:absolute;left:0;top:0;pointer-events:none;transition:transform 1.3s ease-in-out;z-index:2}.wegheld svg{display:block;overflow:visible;animation:weghuepf 1.7s ease-in-out infinite}
 .wegpop{position:absolute;left:20px;width:300px;background:var(--card);border:2.5px solid var(--c);border-radius:18px;padding:14px;z-index:5;box-shadow:0 8px 22px rgba(0,0,0,.18);text-align:center;animation:wegauf .18s}.wegpop::before{content:"";position:absolute;top:-9px;left:var(--pfeil);width:14px;height:14px;margin-left:-9px;background:var(--card);border:solid var(--c);border-width:2.5px 0 0 2.5px;transform:rotate(45deg)}.wegpop b{display:block;font-size:18px}.wegpop small{display:block;color:var(--muted);font-weight:700}.wegpop p{margin:8px 0 0;font-size:15px}.wegpop .btn{margin-top:10px;width:100%}.wegpop .ztag{color:var(--c)}
 .dreh{transition:transform .25s}.streif{opacity:0;transition:opacity .2s}.flug .streif{opacity:1}.cape{transform-origin:56px 32px;animation:wegcape .7s ease-in-out infinite}
-.sticker{font-size:20px;line-height:1}.offenwahl{display:flex;gap:10px;align-items:center;font-weight:700}.offenwahl input{width:22px;height:22px}
+.offenwahl{display:flex;gap:10px;align-items:center;font-weight:700}.offenwahl input{width:22px;height:22px}
 .konfetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:99}.konfetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:wegfall 2.4s linear forwards}
 @keyframes wegcape{50%{transform:scaleY(.82) skewY(5deg)}}@keyframes weghuepf{50%{translate:0 -6px}}@keyframes wegring{50%{transform:scale(1.09);opacity:.55}}@keyframes wegpop{0%{scale:.7}45%{scale:1.22}100%{scale:1}}@keyframes wegruettel{0%,70%,100%{rotate:0deg}76%,88%{rotate:-7deg}82%,94%{rotate:7deg}}@keyframes wegauf{from{opacity:0;scale:.92}}@keyframes wegfall{to{transform:translateY(108vh) rotate(720deg)}}
 @media (prefers-reduced-motion: reduce){.weg *,.weg *::before{animation:none!important;transition:none!important}}
@@ -1859,6 +1863,7 @@ function route(){
   if(h === "eltern" && PROF.list.length) return renderParents();
   if(!PROF.cur || h === "profil") return renderProfiles();
   if(h === "pong") return renderPong();
+  if(h === "puzzle") return renderPuzzle();
   if(h === "abschlusstest") renderExam();
   else if(ch) renderChapter(ch, tabWanted); else renderHome();
 }
@@ -1889,7 +1894,7 @@ function creditSumme(){ return P.creditSumme == null ? P.credits || 0 : P.credit
 function creditPlus(n){ P.creditSumme = creditSumme() + n; P.credits = (P.credits || 0) + n; save(); return `<p class="creditplus">🪙 +${creditText(n)} für Pong <small>(du hast ${creditZahl(P.credits)})</small></p>`; }
 const CREDIT_REGEL = `Jede neue Station bringt ${creditText(CREDIT_STATION)}, jeder Kapiteltest ab ${CREDIT_AB} richtigen Antworten ${creditText(CREDIT_TEST)}.`;
 function pongKarte(){ const n = P.credits || 0, ok = n >= 1;
-  return `<section class="plan"><a class="pongkarte${ok ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${ok ? "Los geht’s! 1 Spiel kostet 1 Credit." : CREDIT_REGEL}</small></span><i>${ok ? "🪙" : "🔒"} ${creditZahl(n)}</i></a></section>`; }
+  return `<a class="pongkarte${ok ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${ok ? "Los geht’s!" : "Sammle Credits!"}</small></span><i>${ok ? "🪙" : "🔒"} ${creditZahl(n)}</i></a>`; }
 
 // ---------- Spielregeln (ohne Anzeige, damit man sie testen kann) ----------
 function pongNeu(stufe){ const z = { stufe, ich:PONG.H/2, cpu:PONG.H/2, punkte:[0, 0], ende:false }; pongAnstoss(z, Math.random() < .5 ? 1 : -1); return z; }
@@ -1949,6 +1954,91 @@ function pongSpiel(c, stufe){
   malen(); lauf = requestAnimationFrame(bild); cv.scrollIntoView({ block:"center" });
 }
 
+// Bild und Puzzle: heldenbild.js und puzzle.js
+// ================= BILD FÜR DAS PUZZLE (selbst gezeichnet, 500 × 800) =================
+function heldenbildSvg(){
+  const strahlen = Array.from({ length:16 }, (_, i) => { const a = i * Math.PI/8, b = a + Math.PI/16, r = 900; return `<path d="M250,270 L${(250+r*Math.cos(a)).toFixed(0)},${(270+r*Math.sin(a)).toFixed(0)} L${(250+r*Math.cos(b)).toFixed(0)},${(270+r*Math.sin(b)).toFixed(0)} Z"/>`; }).join("");
+  const sterne = [[40,60,3],[95,130,2],[150,45,2.5],[330,35,2],[395,85,3],[455,40,2.5],[470,150,2],[30,215,2],[70,330,2.5],[478,275,3],[445,350,2],[210,25,2],[25,430,2]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("");
+  const haus = (x, y, w, f, l) => `<rect x="${x}" y="${y}" width="${w}" height="${800-y}" fill="${f}"/>` + Array.from({ length:Math.floor((740-y)/26) }, (_, r) => Array.from({ length:Math.floor((w-10)/18) }, (_, c) => (r*7+c*5+x) % l < 3 ? `<rect x="${x+9+c*18}" y="${y+14+r*26}" width="9" height="13" fill="#ffd76a"/>` : "").join("")).join("");
+  return `<defs><linearGradient id="hbH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b52"/><stop offset=".55" stop-color="#7a2f86"/><stop offset="1" stop-color="#f58b4c"/></linearGradient>
+    <linearGradient id="hbC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a5f"/><stop offset="1" stop-color="#a51232"/></linearGradient>
+    <linearGradient id="hbA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b9bff"/><stop offset=".6" stop-color="#2468d8"/><stop offset="1" stop-color="#174a9f"/></linearGradient></defs>
+  <rect width="500" height="800" fill="url(#hbH)"/><g fill="#fff" opacity=".07">${strahlen}</g><g fill="#fff">${sterne}</g>
+  <circle cx="250" cy="262" r="186" fill="#ffe9a0"/><circle cx="250" cy="262" r="168" fill="#fff3c4"/><g fill="#f3dd96"><circle cx="140" cy="225" r="17"/><circle cx="345" cy="165" r="21"/><circle cx="374" cy="292" r="12"/><circle cx="170" cy="365" r="13"/></g>
+  ${haus(0,470,78,"#3a2560",8)}${haus(84,540,62,"#4a2c6e",7)}${haus(340,520,70,"#4a2c6e",7)}${haus(416,440,84,"#3a2560",8)}${haus(150,600,60,"#3f2866",9)}${haus(280,590,58,"#3f2866",8)}
+  <path d="M440,440 V385 M436,400 h8" stroke="#3a2560" stroke-width="5"/>
+  <!-- Umhang -->
+  <path d="M192,300 C130,340 92,440 40,520 C70,522 74,545 62,580 C96,566 112,590 104,632 C140,606 160,625 168,664 L250,640 L330,668 C342,628 368,612 398,640 C396,596 420,575 456,590 C442,552 452,528 482,522 C420,450 372,344 308,300 Z" fill="url(#hbC)" stroke="#6e0b22" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M176,360 C150,440 120,510 104,560 M196,400 C186,490 172,560 168,630 M324,360 C352,440 384,510 404,575 M306,400 C316,490 328,560 332,630" fill="none" stroke="#7f1029" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <!-- Dach -->
+  <rect x="0" y="742" width="500" height="58" fill="#241640"/><rect x="0" y="732" width="500" height="16" fill="#5a3c86"/><path d="M20,770 h60 M110,784 h80 M230,768 h70 M330,784 h60 M420,770 h60" stroke="#3a2560" stroke-width="5"/>
+  <!-- Beine -->
+  <g stroke="#0f2f6b" stroke-width="5" stroke-linejoin="round"><path d="M200,478 L250,482 L246,560 L226,650 L176,650 L186,560 Z" fill="url(#hbA)"/><path d="M300,478 L250,482 L254,560 L274,650 L324,650 L314,560 Z" fill="url(#hbA)"/></g>
+  <g stroke="#a06a00" stroke-width="5" stroke-linejoin="round"><path d="M172,628 L232,628 L222,712 L222,734 L140,734 C140,716 156,708 168,704 Z" fill="#ffc62e"/><path d="M328,628 L268,628 L278,712 L278,734 L360,734 C360,716 344,708 332,704 Z" fill="#ffc62e"/><path d="M166,624 L236,624 L232,644 L170,644 Z M334,624 L264,624 L268,644 L330,644 Z" fill="#ffe07a"/></g>
+  <!-- Rumpf -->
+  <path d="M176,306 C200,290 300,290 324,306 C338,340 322,400 304,440 L304,486 L196,486 L196,440 C178,400 162,340 176,306 Z" fill="url(#hbA)" stroke="#0f2f6b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M196,392 C224,410 276,410 304,392 M250,406 V452 M218,430 h20 M262,430 h20" fill="none" stroke="#174a9f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M194,456 H306 V482 H194 Z" fill="#ffc62e" stroke="#a06a00" stroke-width="5"/><rect x="232" y="450" width="36" height="38" rx="8" fill="#ffe07a" stroke="#a06a00" stroke-width="5"/>
+  <!-- Stern auf der Brust -->
+  <path d="M250,312 l13,26 29,4 -21,20 5,29 -26,-14 -26,14 5,-29 -21,-20 29,-4 z" fill="#ffd84a" stroke="#a06a00" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Arme in die Hüfte gestemmt -->
+  <g stroke="#0f2f6b" stroke-width="5" stroke-linejoin="round"><path d="M180,302 C150,306 138,330 126,372 L112,412 C108,428 118,440 132,440 L150,410 L172,372 C184,350 190,322 180,302 Z" fill="url(#hbA)"/><path d="M320,302 C350,306 362,330 374,372 L388,412 C392,428 382,440 368,440 L350,410 L328,372 C316,350 310,322 320,302 Z" fill="url(#hbA)"/></g>
+  <g stroke="#a06a00" stroke-width="5" stroke-linejoin="round"><path d="M112,410 L138,394 L186,438 C202,446 206,466 194,476 C182,484 166,478 160,466 L118,440 C108,432 106,420 112,410 Z" fill="#ffc62e"/><path d="M388,410 L362,394 L314,438 C298,446 294,466 306,476 C318,484 334,478 340,466 L382,440 C392,432 394,420 388,410 Z" fill="#ffc62e"/></g>
+  <!-- Kragen des Umhangs -->
+  <path d="M182,306 C200,284 226,280 250,296 C274,280 300,284 318,306 C296,318 270,316 250,304 C230,316 204,318 182,306 Z" fill="#ff4a5f" stroke="#6e0b22" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Kopf -->
+  <path d="M230,262 H270 V292 C262,302 238,302 230,292 Z" fill="#e0a679" stroke="#8a5230" stroke-width="4"/>
+  <ellipse cx="186" cy="212" rx="11" ry="17" fill="#f3c39b" stroke="#8a5230" stroke-width="4"/><ellipse cx="314" cy="212" rx="11" ry="17" fill="#f3c39b" stroke="#8a5230" stroke-width="4"/>
+  <path d="M190,180 C190,130 310,130 310,180 C314,232 294,276 250,282 C206,276 186,232 190,180 Z" fill="#f3c39b" stroke="#8a5230" stroke-width="5"/>
+  <path d="M184,196 C170,120 220,88 262,100 C286,84 330,108 322,150 C324,168 318,186 314,196 C308,176 300,164 288,158 C262,172 226,166 208,160 C198,170 192,182 184,196 Z" fill="#5a3422" stroke="#2f180d" stroke-width="5" stroke-linejoin="round"/><path d="M226,118 C244,108 262,112 274,120 M212,140 C228,128 250,128 262,136" fill="none" stroke="#8a5a3c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M186,192 C210,180 236,186 250,194 C264,186 290,180 314,192 C316,218 300,234 280,230 C264,228 256,216 250,212 C244,216 236,228 220,230 C200,234 184,218 186,192 Z" fill="#e0364f" stroke="#6e0b22" stroke-width="5" stroke-linejoin="round"/>
+  <g><ellipse cx="221" cy="208" rx="16" ry="11" fill="#fff"/><ellipse cx="279" cy="208" rx="16" ry="11" fill="#fff"/><circle cx="224" cy="208" r="7" fill="#1d3f8a"/><circle cx="276" cy="208" r="7" fill="#1d3f8a"/><circle cx="226" cy="205" r="2.500" fill="#fff"/><circle cx="278" cy="205" r="2.500" fill="#fff"/></g>
+  <path d="M245,232 q5,5 10,0" fill="none" stroke="#b0744c" stroke-width="4" stroke-linecap="round"/><path d="M224,248 C240,264 264,264 280,246 C268,252 240,254 224,248 Z" fill="#fff" stroke="#7a3b22" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Blitze -->
+  <g fill="#ffe04a" stroke="#a06a00" stroke-width="4" stroke-linejoin="round"><path d="M66,96 L40,150 H60 L46,196 L92,134 H70 L86,96 Z"/><path d="M434,190 L460,240 H440 L456,284 L410,226 H432 L414,190 Z"/></g>`;
+}
+
+// ================= PUZZLE =================
+// 40 Teile: 2 bis 3 Überraschungen je Kapitel (zusammen 29) und ein Teil je abgeschlossenem Kapiteltest (11).
+// Gespeichert wird p.teile = { 0:true, … } je Kapitel; das Teil für den Test ergibt sich aus testDone.
+const UEBERRASCHUNGEN = { nomen:3, pronomen:3, adjektive:3, praepositionen:2, verben:3, tempora:3, grimm:2, maerchen:3, bienenkoenigin:3, sterntaler:2, grossklein:2 };
+const PZ = { sp:5, ze:8, g:100 }, PZ_ALLE = PZ.sp * PZ.ze;
+const PZ_LISTE = CHAPTERS.flatMap(c => [...Array.from({ length:UEBERRASCHUNGEN[c.id] }, (_, k) => [c.id, k]), [c.id, "test"]]);
+const pzPlatz = i => (i * 17 + 6) % PZ_ALLE; // verteilt die Teile bunt über das Bild
+
+// Früher gab es eine Überraschung je Kapitel (truhe): Wer sie geöffnet hat, behält dafür ein Teil.
+function teile(id){ const p = chP(id); if(!p.teile){ p.teile = {}; if(p.truhe) p.teile[Math.floor((UEBERRASCHUNGEN[id] - 1) / 2)] = true; } return p.teile; }
+function hatTeil([id, k]){ const p = chP(id); return k === "test" ? !!(p.testDone || p.stars) : !!teile(id)[k]; }
+function teileHaben(){ return PZ_LISTE.map((t, i) => [t, i]).filter(([t]) => hatTeil(t)).map(([, i]) => i); }
+function kapitelTeile(id){ const l = PZ_LISTE.filter(t => t[0] === id); return [l.filter(hatTeil).length, l.length]; }
+// Überraschung k steht nach dieser Station (gleichmäßig verteilt)
+function truheNach(ch, k){ return Math.round((k + 1) * pflicht(ch).length / (UEBERRASCHUNGEN[ch.id] + 1)) - 1; }
+
+// ---------- Teile zeichnen ----------
+const pzVorz = (a, b, c) => ((a * 7 + b * 13 + c * 5) % 3) % 2 ? 1 : -1;
+function pzKante(x0, y0, x1, y1, s){ const g = PZ.g, dx = x1 - x0, dy = y1 - y0, P2 = (t, n) => `${((x0 + dx*t + dy*n*s) * g).toFixed(1)},${((y0 + dy*t - dx*n*s) * g).toFixed(1)}`;
+  return s ? `L${P2(.36,0)} C${P2(.43,0)} ${P2(.42,.05)} ${P2(.37,.1)} C${P2(.28,.25)} ${P2(.72,.25)} ${P2(.63,.1)} C${P2(.58,.05)} ${P2(.57,0)} ${P2(.64,0)} L${P2(1,0)}` : `L${P2(1,0)}`; }
+function pzPfad(platz){ const c = platz % PZ.sp, r = Math.floor(platz / PZ.sp), h = z => z > 0 && z < PZ.ze ? pzVorz(z, c, 1) : 0, v = s => s > 0 && s < PZ.sp ? pzVorz(r, s, 2) : 0;
+  return `M${c*PZ.g},${r*PZ.g} ` + pzKante(c, r, c+1, r, h(r)) + pzKante(c+1, r, c+1, r+1, v(c+1)) + pzKante(c+1, r+1, c, r+1, -h(r+1)) + pzKante(c, r+1, c, r, -v(c)) + "Z"; }
+
+function puzzleKarte(){ const n = teileHaben().length, neu = n - (P.puzzleGesehen || []).length;
+  return `<a class="pongkarte puzzlekarte" href="#puzzle"><span class="pongicon">🧩</span><span><b>Puzzle</b><small>${n >= PZ_ALLE ? "Komplett! Schau es dir an." : neu > 0 ? (neu === 1 ? "1 neues Teil!" : neu + " neue Teile!") : "Sammle alle Teile!"}</small></span><i>${n}/${PZ_ALLE}</i></a>`; }
+
+function renderPuzzle(){
+  const haben = teileHaben(), alt = P.puzzleGesehen || [], neu = haben.filter(i => !alt.includes(i)), fertig = haben.length >= PZ_ALLE;
+  P.puzzleGesehen = haben; save();
+  const deckel = PZ_LISTE.map((t, i) => { const d = pzPfad(pzPlatz(i)), x = pzPlatz(i) % PZ.sp * 100 + 50, y = Math.floor(pzPlatz(i) / PZ.sp) * 100 + 50, n = neu.indexOf(i);
+    if(!haben.includes(i)) return `<g class="pz-zu"><path d="${d}"/><text x="${x}" y="${y + 12}">?</text></g>`;
+    return (fertig ? "" : `<path class="pz-da" d="${d}"/>`) + (n >= 0 ? `<g class="pz-zu pz-neu" style="animation-delay:${(.5 + Math.min(n, 12) * .25).toFixed(2)}s"><path d="${d}"/><text x="${x}" y="${y + 12}">?</text></g>` : ""); }).join("");
+  const liste = CHAPTERS.map(c => { const [a, b] = kapitelTeile(c.id); return `<li><a href="#${c.id}:practice">${c.emoji} ${esc(c.title)}</a><span>${a === b ? "✅" : "🧩"} ${a} von ${b}</span></li>`; }).join("");
+  app.innerHTML = pageHead("Dein Puzzle", "🧩", "#25232b", "Wer steckt dahinter?") + `<main class="content puzzle" style="--c:#7b2d5b">
+    <p class="pz-stand"><b>${haben.length} von ${PZ_ALLE}</b> Teilen${neu.length ? ` · <span>${neu.length === 1 ? "1 neues Teil!" : neu.length + " neue Teile!"}</span>` : ""}</p>
+    <svg class="pz-bild${fertig ? " fertig" : ""}" viewBox="-4 -4 508 808" role="img" aria-label="Puzzle, ${haben.length} von ${PZ_ALLE} Teilen gefunden">${haben.length ? heldenbildSvg() : ""}${deckel}</svg>
+    ${fertig ? `<div class="finish"><div class="big">🦸</div><b>Puzzle komplett!</b><p>Du hast den Superhelden der Deutsch-Lernwelt enthüllt. Er ist stolz auf dich!</p></div>` : `<div class="box tip">🎁 Teile findest du in den Überraschungen auf dem Lernweg. Für jeden abgeschlossenen Kapiteltest bekommst du noch eins dazu.</div>`}
+    <h3>Hier findest du die Teile</h3><ul class="pz-liste">${liste}</ul></main>`;
+  if(fertig && neu.length) setTimeout(konfetti, 700);
+}
+
 function planHtml(){
   const h = planHeute(); if(!h) return ""; const { tage, ziel, heute, rest } = h;
   const teile = KLASSENARBEIT.teile.map(([name, ids]) => [name, ids.map(planRest)]), alle = teile.flatMap(t => t[1]), ges = alle.reduce((s, x) => s + x.alle, 0), dran = alle.find(x => x.n > 0);
@@ -1971,7 +2061,7 @@ function renderHome(){
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
     </div>
   </header>
-  ${planHtml()}${pongKarte()}
+  ${planHtml()}<section class="plan zwei">${pongKarte()}${puzzleKarte()}</section>
   <main class="grid" id="chapters"></main>
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
@@ -1982,7 +2072,7 @@ function renderHome(){
     const a = el("a", { class:"chcard" + (fertig ? " fertig" : ""), href:"#"+c.id, style:`--c:${c.color}` }, `
       ${fertig ? `<div class="band">Geschafft!</div>` : `<div class="chnum">${i+1}</div>`}<div class="chemoji">${c.emoji}</div>
       <div class="chtxt"><b>${c.title}</b><span>${c.short}</span>
-      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${fertig ? "Übungen + Test ✅" : `${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}`}</span>${p.truhe ? `<span class="sticker" title="Dein Sticker">${STICKER[c.id] || "🌟"}</span>` : ""}</div></div>`);
+      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${fertig ? "Übungen + Test ✅" : `${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}`}</span><span class="teile" title="Puzzleteile">🧩 ${kapitelTeile(c.id).join("/")}</span></div></div>`);
     g.appendChild(a);
   });
   const ex = examState(); const last = ex && ex.result;
@@ -2032,13 +2122,12 @@ function renderLearn(ch, c){
 // Der Lernweg (renderPracticeList) steht in lernweg.js und wird von build.py hier eingesetzt.
 // ================= LERNWEG =================
 // Jede Pflichtübung ist eine Station. Eine Station öffnet sich, wenn die davor geschafft ist.
-// Zusatzübungen hängen als Abzweigung an einer Station, auf halber Strecke steht eine Truhe, am Ziel der Kapiteltest.
+// Zusatzübungen hängen als Abzweigung an einer Station, dazwischen stehen 2 bis 3 Überraschungen mit Puzzleteilen (puzzle.js), am Ziel der Kapiteltest.
 const WEG_ICON = { quiz:"❓", sort:"🗂️", order:"🔢", label:"🖼️", pick:"👆", write:"✍️", gap:"✏️", mark:"🔍", snake:"🐍", grid:"🔠", drill:"🎯" };
-const STICKER = { maerchen:"👑", heldnkoenigin:"🍯", sterntaler:"🌟", grimm:"📜", nomen:"💎", pronomen:"🎭", praepositionen:"⚓", adjektive:"🌈", verben:"🚀", tempora:"⏰", grossklein:"🦉" };
 const WEG_W = 340, WEG_H = 142; // Breite des Weges und Abstand der Stationen in Pixeln
 
-function wegPunkte(ch){ const pf = pflicht(ch), halb = Math.ceil(pf.length / 2), pts = [];
-  pf.forEach((ex, i) => { pts.push({ art:"station", ex, i }); if(i === halb - 1) pts.push({ art:"truhe", nach:i }); });
+function wegPunkte(ch){ const pf = pflicht(ch), pts = [];
+  pf.forEach((ex, i) => { pts.push({ art:"station", ex, i }); for(let k = 0; k < UEBERRASCHUNGEN[ch.id]; k++) if(truheNach(ch, k) === i) pts.push({ art:"truhe", nach:i, k }); });
   pts.push({ art:"ziel" });
   pts.forEach((p, k) => { p.x = Math.round(WEG_W/2 + Math.sin(k * 0.95) * 76); p.y = 78 + k * WEG_H; }); return pts; }
 function alleOffen(){ return !!P.offen; }
@@ -2102,13 +2191,13 @@ function renderPracticeList(ch, c){
         zb.onclick = () => zo ? auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z), zf ? "Nochmal üben" : "Los geht’s!", () => openExercise(ch, z, c))
           : (wackel(zb), auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z) + `<p>🔒 Schaffe zuerst die Station daneben.</p>`)); }
     } else if(q.art === "truhe"){
-      const bereit = pf.slice(0, q.nach + 1).every(e => p.ex[e.id]);
-      const b = knoten("truhe " + (p.truhe ? "fertig" : bereit ? "offen bereit" : "zu"), q.x, q.y, p.truhe ? STICKER[ch.id] || "🌟" : "🎁", p.truhe ? "Dein Sticker" : "Überraschung", p.truhe ? "Dein Sticker" : bereit ? "Überraschung öffnen" : "Überraschung, noch gesperrt");
-      b.dataset.truhe = "1";
-      b.onclick = () => { if(p.truhe) auf(key, q.x, `<b>${STICKER[ch.id] || "🌟"} Dein Sticker</b><small>Du findest ihn auch auf der Startseite.</small>`);
+      const bereit = alleOffen() || pf.slice(0, q.nach + 1).every(e => p.ex[e.id]), da = () => !!teile(ch.id)[q.k], zumPuzzle = () => { location.hash = "puzzle"; };
+      const b = knoten("truhe " + (da() ? "fertig" : bereit ? "offen bereit" : "zu"), q.x, q.y, da() ? "🧩" : "🎁", da() ? "Puzzleteil" : "Überraschung", da() ? "Puzzleteil, schon gefunden" : bereit ? "Überraschung öffnen" : "Überraschung, noch gesperrt");
+      b.dataset.truhe = q.k;
+      b.onclick = () => { if(da()) auf(key, q.x, `<b>🧩 Dein Puzzleteil</b><small>${teileHaben().length} von ${PZ_ALLE} Teilen gefunden</small>`, "Zum Puzzle", zumPuzzle);
         else if(!bereit){ wackel(b); auf(key, q.x, `<b>🎁 Überraschung</b><p>🔒 Schaffe zuerst alle Stationen davor.</p>`); }
-        else { p.truhe = true; save(); konfetti(); b.className = "wk truhe fertig pop"; b.querySelector(".wki").textContent = STICKER[ch.id] || "🌟"; b.nextSibling.textContent = "Dein Sticker";
-          auf(key, q.x, `<b>${STICKER[ch.id] || "🌟"} Neuer Sticker!</b><small>Halbzeit! Der Sticker klebt jetzt auf der Startseite.</small>`); } };
+        else { teile(ch.id)[q.k] = true; save(); konfetti(); b.className = "wk truhe fertig pop"; b.querySelector(".wki").textContent = "🧩"; b.nextSibling.textContent = "Puzzleteil"; b.setAttribute("aria-label", "Puzzleteil, schon gefunden");
+          auf(key, q.x, `<b>🧩 Neues Puzzleteil!</b><small>${teileHaben().length} von ${PZ_ALLE} Teilen gefunden</small>`, "Zum Puzzle", zumPuzzle); } };
     } else {
       const offen = testOffen(ch);
       const b = knoten("ziel " + (testDone ? "fertig" : offen ? "offen" : "zu") + (akt === pf.length && !testDone ? " jetzt" : ""), q.x, q.y, offen ? "🏆" : "🔒", `Ziel: Kapiteltest${testDone ? `<br><span class="stars">${starsHtml(p.stars||0)}</span>` : ""}`, "Ziel: Kapiteltest" + (offen ? "" : ", noch gesperrt")); b.dataset.ziel = "1";
@@ -2510,9 +2599,9 @@ function renderTest(ch, c){
     const next = () => {
       if(i >= qs.length){
         const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
-        planHeute(); const neu = right >= CREDIT_AB && !p.testCredit; if(neu) p.testCredit = true; p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : p.testCredit ? "" : `<p class="creditplus">🪙 Ab ${CREDIT_AB} richtigen Antworten gibt es ${creditText(CREDIT_TEST)} für Pong. Versuch es noch einmal!</p>`; save();
+        planHeute(); const teilNeu = !(p.testDone || p.stars), neu = right >= CREDIT_AB && !p.testCredit; if(neu) p.testCredit = true; p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : p.testCredit ? "" : `<p class="creditplus">🪙 Ab ${CREDIT_AB} richtigen Antworten gibt es ${creditText(CREDIT_TEST)} für Pong. Versuch es noch einmal!</p>`; save();
         prog.textContent = "";
-        const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
+        const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}${teilNeu ? `<p class="creditplus">🧩 Neues Puzzleteil! <a href="#puzzle">Zum Puzzle</a></p>` : ""}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
         const row = el("div", { class:"row" });
         const again = el("button", { class:"btn ghost" }, "Test wiederholen"); again.onclick = () => { c.innerHTML=""; renderTest(ch, c); };
         const home = el("a", { class:"btn", href:"#" }, "Zur Übersicht");

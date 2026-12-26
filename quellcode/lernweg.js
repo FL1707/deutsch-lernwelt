@@ -1,12 +1,11 @@
 // ================= LERNWEG =================
 // Jede Pflichtübung ist eine Station. Eine Station öffnet sich, wenn die davor geschafft ist.
-// Zusatzübungen hängen als Abzweigung an einer Station, auf halber Strecke steht eine Truhe, am Ziel der Kapiteltest.
+// Zusatzübungen hängen als Abzweigung an einer Station, dazwischen stehen 2 bis 3 Überraschungen mit Puzzleteilen (puzzle.js), am Ziel der Kapiteltest.
 const WEG_ICON = { quiz:"❓", sort:"🗂️", order:"🔢", label:"🖼️", pick:"👆", write:"✍️", gap:"✏️", mark:"🔍", snake:"🐍", grid:"🔠", drill:"🎯" };
-const STICKER = { maerchen:"👑", heldnkoenigin:"🍯", sterntaler:"🌟", grimm:"📜", nomen:"💎", pronomen:"🎭", praepositionen:"⚓", adjektive:"🌈", verben:"🚀", tempora:"⏰", grossklein:"🦉" };
 const WEG_W = 340, WEG_H = 142; // Breite des Weges und Abstand der Stationen in Pixeln
 
-function wegPunkte(ch){ const pf = pflicht(ch), halb = Math.ceil(pf.length / 2), pts = [];
-  pf.forEach((ex, i) => { pts.push({ art:"station", ex, i }); if(i === halb - 1) pts.push({ art:"truhe", nach:i }); });
+function wegPunkte(ch){ const pf = pflicht(ch), pts = [];
+  pf.forEach((ex, i) => { pts.push({ art:"station", ex, i }); for(let k = 0; k < UEBERRASCHUNGEN[ch.id]; k++) if(truheNach(ch, k) === i) pts.push({ art:"truhe", nach:i, k }); });
   pts.push({ art:"ziel" });
   pts.forEach((p, k) => { p.x = Math.round(WEG_W/2 + Math.sin(k * 0.95) * 76); p.y = 78 + k * WEG_H; }); return pts; }
 function alleOffen(){ return !!P.offen; }
@@ -70,13 +69,13 @@ function renderPracticeList(ch, c){
         zb.onclick = () => zo ? auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z), zf ? "Nochmal üben" : "Los geht’s!", () => openExercise(ch, z, c))
           : (wackel(zb), auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z) + `<p>🔒 Schaffe zuerst die Station daneben.</p>`)); }
     } else if(q.art === "truhe"){
-      const bereit = pf.slice(0, q.nach + 1).every(e => p.ex[e.id]);
-      const b = knoten("truhe " + (p.truhe ? "fertig" : bereit ? "offen bereit" : "zu"), q.x, q.y, p.truhe ? STICKER[ch.id] || "🌟" : "🎁", p.truhe ? "Dein Sticker" : "Überraschung", p.truhe ? "Dein Sticker" : bereit ? "Überraschung öffnen" : "Überraschung, noch gesperrt");
-      b.dataset.truhe = "1";
-      b.onclick = () => { if(p.truhe) auf(key, q.x, `<b>${STICKER[ch.id] || "🌟"} Dein Sticker</b><small>Du findest ihn auch auf der Startseite.</small>`);
+      const bereit = alleOffen() || pf.slice(0, q.nach + 1).every(e => p.ex[e.id]), da = () => !!teile(ch.id)[q.k], zumPuzzle = () => { location.hash = "puzzle"; };
+      const b = knoten("truhe " + (da() ? "fertig" : bereit ? "offen bereit" : "zu"), q.x, q.y, da() ? "🧩" : "🎁", da() ? "Puzzleteil" : "Überraschung", da() ? "Puzzleteil, schon gefunden" : bereit ? "Überraschung öffnen" : "Überraschung, noch gesperrt");
+      b.dataset.truhe = q.k;
+      b.onclick = () => { if(da()) auf(key, q.x, `<b>🧩 Dein Puzzleteil</b><small>${teileHaben().length} von ${PZ_ALLE} Teilen gefunden</small>`, "Zum Puzzle", zumPuzzle);
         else if(!bereit){ wackel(b); auf(key, q.x, `<b>🎁 Überraschung</b><p>🔒 Schaffe zuerst alle Stationen davor.</p>`); }
-        else { p.truhe = true; save(); konfetti(); b.className = "wk truhe fertig pop"; b.querySelector(".wki").textContent = STICKER[ch.id] || "🌟"; b.nextSibling.textContent = "Dein Sticker";
-          auf(key, q.x, `<b>${STICKER[ch.id] || "🌟"} Neuer Sticker!</b><small>Halbzeit! Der Sticker klebt jetzt auf der Startseite.</small>`); } };
+        else { teile(ch.id)[q.k] = true; save(); konfetti(); b.className = "wk truhe fertig pop"; b.querySelector(".wki").textContent = "🧩"; b.nextSibling.textContent = "Puzzleteil"; b.setAttribute("aria-label", "Puzzleteil, schon gefunden");
+          auf(key, q.x, `<b>🧩 Neues Puzzleteil!</b><small>${teileHaben().length} von ${PZ_ALLE} Teilen gefunden</small>`, "Zum Puzzle", zumPuzzle); } };
     } else {
       const offen = testOffen(ch);
       const b = knoten("ziel " + (testDone ? "fertig" : offen ? "offen" : "zu") + (akt === pf.length && !testDone ? " jetzt" : ""), q.x, q.y, offen ? "🏆" : "🔒", `Ziel: Kapiteltest${testDone ? `<br><span class="stars">${starsHtml(p.stars||0)}</span>` : ""}`, "Ziel: Kapiteltest" + (offen ? "" : ", noch gesperrt")); b.dataset.ziel = "1";

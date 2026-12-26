@@ -19,7 +19,7 @@ function creditSumme(){ return P.creditSumme == null ? P.credits || 0 : P.credit
 function creditPlus(n){ P.creditSumme = creditSumme() + n; P.credits = (P.credits || 0) + n; save(); return `<p class="creditplus">🪙 +${creditText(n)} für Pong <small>(du hast ${creditZahl(P.credits)})</small></p>`; }
 const CREDIT_REGEL = `Jede neue Station bringt ${creditText(CREDIT_STATION)}, jeder Kapiteltest ab ${CREDIT_AB} richtigen Antworten ${creditText(CREDIT_TEST)}.`;
 function pongKarte(){ const n = P.credits || 0, ok = n >= 1;
-  return `<section class="plan"><a class="pongkarte${ok ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${ok ? "Los geht’s! 1 Spiel kostet 1 Credit." : CREDIT_REGEL}</small></span><i>${ok ? "🪙" : "🔒"} ${creditZahl(n)}</i></a></section>`; }
+  return `<a class="pongkarte${ok ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${ok ? "Los geht’s!" : "Sammle Credits!"}</small></span><i>${ok ? "🪙" : "🔒"} ${creditZahl(n)}</i></a>`; }
 
 // ---------- Spielregeln (ohne Anzeige, damit man sie testen kann) ----------
 function pongNeu(stufe){ const z = { stufe, ich:PONG.H/2, cpu:PONG.H/2, punkte:[0, 0], ende:false }; pongAnstoss(z, Math.random() < .5 ? 1 : -1); return z; }
