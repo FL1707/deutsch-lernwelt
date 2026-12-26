@@ -375,7 +375,7 @@ function finishBox(body, ch, ex, msg){
   markEx(ch.id, ex.id);
   const f = el("div", { class:"finish" }, `<div class="big">🎉</div><b>${msg||"Übung geschafft!"}</b>`);
   const again = el("button", { class:"btn ghost", onclick:()=>openExercise(ch, ex, $("#tabc")) }, "Nochmal");
-  const back = el("button", { class:"btn", onclick:()=>renderPracticeList(ch, ($("#tabc").innerHTML="", $("#tabc"))) }, "Weiter auf dem Lernweg 🐝");
+  const back = el("button", { class:"btn", onclick:()=>renderPracticeList(ch, ($("#tabc").innerHTML="", $("#tabc"))) }, "Weiter auf dem Lernweg 🦸");
   const row = el("div", { class:"row" }); row.append(again, back); f.appendChild(row);
   body.appendChild(f); f.scrollIntoView({ behavior:"smooth", block:"center" });
 }
@@ -726,7 +726,7 @@ function renderTest(ch, c){
   const p = chP(ch.id);
   if(!testOffen(ch)){ const n = pflicht(ch).filter(e => !p.ex[e.id]).length;
     const z = el("div", { class:"testintro" }, `<div class="big">🔒</div><h2>Der Test ist noch gesperrt</h2><p>Er öffnet sich, wenn du alle Stationen auf dem Lernweg geschafft hast. Es ${n === 1 ? "fehlt noch 1 Station" : `fehlen noch ${n} Stationen`}.</p>`);
-    z.appendChild(el("button", { class:"btn", onclick:() => app.querySelector('.tabs [data-tab="practice"]').click() }, "Zum Lernweg 🐝")); c.appendChild(z); return; }
+    z.appendChild(el("button", { class:"btn", onclick:() => app.querySelector('.tabs [data-tab="practice"]').click() }, "Zum Lernweg 🦸")); c.appendChild(z); return; }
   const intro = el("div", { class:"testintro" }, `<div class="big">🏆</div><h2>Abschlusstest: ${ch.title}</h2>
     <p>${ch.test.length} Fragen – einige beantwortest du durch Auswählen, bei anderen schreibst du die Antwort selbst. Ab ${Math.ceil(ch.test.length/2)+1} richtigen Antworten gibt es Sterne.</p>
     <div class="stars big">${starsHtml(p.stars||0)}</div><p class="small">${p.stars?"Dein bisher bestes Ergebnis.":"Noch kein Ergebnis."}</p>`);
