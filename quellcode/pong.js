@@ -1,6 +1,6 @@
 // ================= PONG =================
-// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder erste Abschluss eines Kapiteltests 5 Credits. Ein Spiel kostet 1 Credit.
-const CREDIT_STATION = .5, CREDIT_TEST = 5, PONG_SIEG = 7;
+// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder Kapiteltest einmalig 5 Credits, sobald mindestens CREDIT_AB Antworten richtig sind. Ein Spiel kostet 1 Credit.
+const CREDIT_STATION = .5, CREDIT_TEST = 5, CREDIT_AB = 8, PONG_SIEG = 7;
 const PONG = { B:600, H:400, SH:78, SB:12, R:8, RAND:22 };
 const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:92, tempo:260, max:450 }, schwer:{ name:"Schwer", cpu:150, tempo:310, max:560 } };
 
@@ -15,8 +15,9 @@ function planHeute(){ const tage = planTage(); if(!PROF.cur || tage < 0) return 
 function creditZahl(n){ const g = Math.floor(n); return n % 1 ? (g || "") + "½" : String(g); }
 function creditText(n){ return creditZahl(n) + (n > 0 && n <= 1 ? " Credit" : " Credits"); }
 // Gutschreiben; gibt den Hinweis für die Ergebnisbox zurück
-function creditPlus(n){ P.credits = (P.credits || 0) + n; save(); return `<p class="creditplus">🪙 +${creditText(n)} für Pong <small>(du hast ${creditZahl(P.credits)})</small></p>`; }
-const CREDIT_REGEL = `Jede neue Station bringt ${creditText(CREDIT_STATION)}, jeder neue Kapiteltest ${creditText(CREDIT_TEST)}.`;
+function creditSumme(){ return P.creditSumme == null ? P.credits || 0 : P.creditSumme; } // insgesamt gesammelt, auch schon ausgegebene
+function creditPlus(n){ P.creditSumme = creditSumme() + n; P.credits = (P.credits || 0) + n; save(); return `<p class="creditplus">🪙 +${creditText(n)} für Pong <small>(du hast ${creditZahl(P.credits)})</small></p>`; }
+const CREDIT_REGEL = `Jede neue Station bringt ${creditText(CREDIT_STATION)}, jeder Kapiteltest ab ${CREDIT_AB} richtigen Antworten ${creditText(CREDIT_TEST)}.`;
 function pongKarte(){ const n = P.credits || 0, ok = n >= 1;
   return `<section class="plan"><a class="pongkarte${ok ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${ok ? "Los geht’s! 1 Spiel kostet 1 Credit." : CREDIT_REGEL}</small></span><i>${ok ? "🪙" : "🔒"} ${creditZahl(n)}</i></a></section>`; }
 
@@ -48,9 +49,9 @@ function renderPong(){
 function pongMenue(c, z){
   const n = P.credits || 0; c.innerHTML = "";
   const box = el("div", { class:"testintro" }, `${z ? `<div class="big">${z.punkte[0] > z.punkte[1] ? "🏆" : "💪"}</div><h2>${z.punkte[0] > z.punkte[1] ? "Gewonnen!" : "Der Computer gewinnt."} ${z.punkte[0]} : ${z.punkte[1]}</h2>` : `<div class="big">🏓</div><h2>Bereit für Pong?</h2><p>Du spielst links. Zieh deinen Schläger mit dem Finger oder der Maus hoch und runter. Auf der Tastatur gehen auch ↑ und ↓. Wer zuerst ${PONG_SIEG} Punkte hat, gewinnt.</p>`}
-    <p class="credits">🪙 ${creditText(n)}</p>`);
+    <div class="creditstand"><div><b>🪙 ${creditZahl(n)}</b><span>zum Spielen übrig</span></div><div><b>⭐ ${creditZahl(creditSumme())}</b><span>insgesamt gesammelt</span></div></div>`);
   if(n >= 1){ box.appendChild(el("p", {}, "Ein Spiel kostet 1 Credit. Wie stark soll der Computer sein?")); const r = el("div", { class:"row" });
-    Object.entries(PONG_STUFEN).forEach(([k, s]) => r.appendChild(el("button", { class:"btn", "data-stufe":k, onclick:() => { if(!(P.credits >= 1)) return; P.credits--; save(); pongSpiel(c, k); } }, s.name))); box.appendChild(r); }
+    Object.entries(PONG_STUFEN).forEach(([k, s]) => r.appendChild(el("button", { class:"btn", "data-stufe":k, onclick:() => { if(!(P.credits >= 1)) return; P.creditSumme = creditSumme(); P.credits--; save(); pongSpiel(c, k); } }, s.name))); box.appendChild(r); }
   else { box.appendChild(el("p", {}, `Für ein Spiel brauchst du 1 Credit. ${CREDIT_REGEL}`)); box.appendChild(el("a", { class:"btn", href:"#" }, "Zur Übersicht")); }
   c.appendChild(box);
 }

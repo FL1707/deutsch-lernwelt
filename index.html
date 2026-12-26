@@ -345,7 +345,7 @@ textarea.ans.big{min-height:170px}
 .plan p{margin:10px 0 8px}.planbar{height:12px;border-radius:8px;background:#efe7da;overflow:hidden;margin-bottom:12px}.planbar i{display:block;height:100%;background:#2f9e6e}.plan .btn{display:inline-block;text-decoration:none;--c:#7b2d5b}.plan details{margin-top:12px}.plan summary{font-weight:800;cursor:pointer}.plan h4{margin:12px 0 4px}.plan ul{list-style:none;margin:0;padding:0}.plan li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.plan li a{color:var(--ink);font-weight:700;text-decoration:none}.plan li span{color:var(--muted);font-weight:700;white-space:nowrap}
 /* Pong */
 .pongkarte{display:flex;align-items:center;gap:14px;background:#101014;color:#fff;border-radius:20px;padding:14px 16px;text-decoration:none}.pongkarte>span:nth-child(2){flex:1}.pongkarte b{display:block;font-size:19px}.pongkarte small{color:#cfcbd8;font-weight:700}.pongkarte i{font-style:normal;font-weight:800;font-size:20px;color:#ffd84a;white-space:nowrap}.pongicon{font-size:32px}.pongkarte.leer{background:#5d5866}.pongkarte.leer small{color:#fff}
-.pongfeld{display:block;width:100%;max-width:calc((100vh - 130px)*1.5);margin:0 auto;aspect-ratio:3/2;border-radius:12px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}.pongleiste{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px}.pongleiste .btn{margin-top:0}.credits{font-weight:800;font-size:22px;margin:8px 0}.pong .row{justify-content:center}
+.pongfeld{display:block;width:100%;max-width:calc((100vh - 130px)*1.5);margin:0 auto;aspect-ratio:3/2;border-radius:12px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}.pongleiste{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px}.pongleiste .btn{margin-top:0}.creditstand{display:flex;justify-content:center;gap:12px;margin:12px 0}.creditstand div{background:#fff3cd;border-radius:16px;padding:8px 16px;min-width:130px}.creditstand b{display:block;font-size:24px}.creditstand span{font-size:13px;font-weight:700;color:var(--muted)}.pong .row{justify-content:center}
 .creditplus{display:inline-block;background:#fff3cd;border-radius:12px;padding:5px 12px;margin:8px 0 0;font-weight:800}.creditplus small{color:var(--muted);font-weight:700}
 /* Lernweg */
 .weg{position:relative;width:340px;margin:6px auto 0}.wegsvg{position:absolute;inset:0}.wegsvg path{fill:none;stroke-linecap:round}.weg-grau{stroke:#e6dccd;stroke-width:16}.weg-gold{stroke:#f4b400;stroke-width:16;opacity:.75}.weg-ab{stroke:#dccfbb;stroke-width:4;stroke-dasharray:2 9}
@@ -1868,8 +1868,8 @@ function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""
 // ================= Plan bis zur Klassenarbeit =================
 // Tagesziel, Credits und das Spiel stehen in pong.js und werden von build.py hier eingesetzt.
 // ================= PONG =================
-// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder erste Abschluss eines Kapiteltests 5 Credits. Ein Spiel kostet 1 Credit.
-const CREDIT_STATION = .5, CREDIT_TEST = 5, PONG_SIEG = 7;
+// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder Kapiteltest einmalig 5 Credits, sobald mindestens CREDIT_AB Antworten richtig sind. Ein Spiel kostet 1 Credit.
+const CREDIT_STATION = .5, CREDIT_TEST = 5, CREDIT_AB = 8, PONG_SIEG = 7;
 const PONG = { B:600, H:400, SH:78, SB:12, R:8, RAND:22 };
 const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:92, tempo:260, max:450 }, schwer:{ name:"Schwer", cpu:150, tempo:310, max:560 } };
 
@@ -1884,8 +1884,9 @@ function planHeute(){ const tage = planTage(); if(!PROF.cur || tage < 0) return 
 function creditZahl(n){ const g = Math.floor(n); return n % 1 ? (g || "") + "½" : String(g); }
 function creditText(n){ return creditZahl(n) + (n > 0 && n <= 1 ? " Credit" : " Credits"); }
 // Gutschreiben; gibt den Hinweis für die Ergebnisbox zurück
-function creditPlus(n){ P.credits = (P.credits || 0) + n; save(); return `<p class="creditplus">🪙 +${creditText(n)} für Pong <small>(du hast ${creditZahl(P.credits)})</small></p>`; }
-const CREDIT_REGEL = `Jede neue Station bringt ${creditText(CREDIT_STATION)}, jeder neue Kapiteltest ${creditText(CREDIT_TEST)}.`;
+function creditSumme(){ return P.creditSumme == null ? P.credits || 0 : P.creditSumme; } // insgesamt gesammelt, auch schon ausgegebene
+function creditPlus(n){ P.creditSumme = creditSumme() + n; P.credits = (P.credits || 0) + n; save(); return `<p class="creditplus">🪙 +${creditText(n)} für Pong <small>(du hast ${creditZahl(P.credits)})</small></p>`; }
+const CREDIT_REGEL = `Jede neue Station bringt ${creditText(CREDIT_STATION)}, jeder Kapiteltest ab ${CREDIT_AB} richtigen Antworten ${creditText(CREDIT_TEST)}.`;
 function pongKarte(){ const n = P.credits || 0, ok = n >= 1;
   return `<section class="plan"><a class="pongkarte${ok ? "" : " leer"}" href="#pong"><span class="pongicon">🎮</span><span><b>Pong</b><small>${ok ? "Los geht’s! 1 Spiel kostet 1 Credit." : CREDIT_REGEL}</small></span><i>${ok ? "🪙" : "🔒"} ${creditZahl(n)}</i></a></section>`; }
 
@@ -1917,9 +1918,9 @@ function renderPong(){
 function pongMenue(c, z){
   const n = P.credits || 0; c.innerHTML = "";
   const box = el("div", { class:"testintro" }, `${z ? `<div class="big">${z.punkte[0] > z.punkte[1] ? "🏆" : "💪"}</div><h2>${z.punkte[0] > z.punkte[1] ? "Gewonnen!" : "Der Computer gewinnt."} ${z.punkte[0]} : ${z.punkte[1]}</h2>` : `<div class="big">🏓</div><h2>Bereit für Pong?</h2><p>Du spielst links. Zieh deinen Schläger mit dem Finger oder der Maus hoch und runter. Auf der Tastatur gehen auch ↑ und ↓. Wer zuerst ${PONG_SIEG} Punkte hat, gewinnt.</p>`}
-    <p class="credits">🪙 ${creditText(n)}</p>`);
+    <div class="creditstand"><div><b>🪙 ${creditZahl(n)}</b><span>zum Spielen übrig</span></div><div><b>⭐ ${creditZahl(creditSumme())}</b><span>insgesamt gesammelt</span></div></div>`);
   if(n >= 1){ box.appendChild(el("p", {}, "Ein Spiel kostet 1 Credit. Wie stark soll der Computer sein?")); const r = el("div", { class:"row" });
-    Object.entries(PONG_STUFEN).forEach(([k, s]) => r.appendChild(el("button", { class:"btn", "data-stufe":k, onclick:() => { if(!(P.credits >= 1)) return; P.credits--; save(); pongSpiel(c, k); } }, s.name))); box.appendChild(r); }
+    Object.entries(PONG_STUFEN).forEach(([k, s]) => r.appendChild(el("button", { class:"btn", "data-stufe":k, onclick:() => { if(!(P.credits >= 1)) return; P.creditSumme = creditSumme(); P.credits--; save(); pongSpiel(c, k); } }, s.name))); box.appendChild(r); }
   else { box.appendChild(el("p", {}, `Für ein Spiel brauchst du 1 Credit. ${CREDIT_REGEL}`)); box.appendChild(el("a", { class:"btn", href:"#" }, "Zur Übersicht")); }
   c.appendChild(box);
 }
@@ -2498,7 +2499,8 @@ function renderTest(ch, c){
   const intro = el("div", { class:"testintro" }, `<div class="big">🏆</div><h2>Abschlusstest: ${ch.title}</h2>
     <p>${ch.test.length} Fragen – einige beantwortest du durch Auswählen, bei anderen schreibst du die Antwort selbst. Ab ${Math.ceil(ch.test.length/2)+1} richtigen Antworten gibt es Sterne.</p>
     <div class="stars big">${starsHtml(p.stars||0)}</div><p class="small">${p.stars?"Dein bisher bestes Ergebnis.":"Noch kein Ergebnis."}</p>`);
-  const b = el("button", { class:"btn" }, "Test starten"); intro.appendChild(b); c.appendChild(intro);
+  intro.appendChild(el("p", { class:"creditplus creditinfo" }, p.testCredit ? `🪙 Die ${creditText(CREDIT_TEST)} für diesen Test hast du schon bekommen.` : `🪙 Schaffst du mindestens ${CREDIT_AB} von ${ch.test.length} richtigen Antworten, bekommst du ${creditText(CREDIT_TEST)} für Pong!`));
+  const b = el("button", { class:"btn" }, "Test starten"); intro.append(el("br"), b); c.appendChild(intro);
   b.onclick = () => {
     c.innerHTML = "";
     const qs = shuffle(ch.test); let i = 0, right = 0;
@@ -2506,7 +2508,7 @@ function renderTest(ch, c){
     const next = () => {
       if(i >= qs.length){
         const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
-        planHeute(); const neu = !(p.testDone || p.stars); p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : ""; save();
+        planHeute(); const neu = right >= CREDIT_AB && !p.testCredit; if(neu) p.testCredit = true; p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : p.testCredit ? "" : `<p class="creditplus">🪙 Ab ${CREDIT_AB} richtigen Antworten gibt es ${creditText(CREDIT_TEST)} für Pong. Versuch es noch einmal!</p>`; save();
         prog.textContent = "";
         const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
         const row = el("div", { class:"row" });

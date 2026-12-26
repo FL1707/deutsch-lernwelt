@@ -744,7 +744,8 @@ function renderTest(ch, c){
   const intro = el("div", { class:"testintro" }, `<div class="big">🏆</div><h2>Abschlusstest: ${ch.title}</h2>
     <p>${ch.test.length} Fragen – einige beantwortest du durch Auswählen, bei anderen schreibst du die Antwort selbst. Ab ${Math.ceil(ch.test.length/2)+1} richtigen Antworten gibt es Sterne.</p>
     <div class="stars big">${starsHtml(p.stars||0)}</div><p class="small">${p.stars?"Dein bisher bestes Ergebnis.":"Noch kein Ergebnis."}</p>`);
-  const b = el("button", { class:"btn" }, "Test starten"); intro.appendChild(b); c.appendChild(intro);
+  intro.appendChild(el("p", { class:"creditplus creditinfo" }, p.testCredit ? `🪙 Die ${creditText(CREDIT_TEST)} für diesen Test hast du schon bekommen.` : `🪙 Schaffst du mindestens ${CREDIT_AB} von ${ch.test.length} richtigen Antworten, bekommst du ${creditText(CREDIT_TEST)} für Pong!`));
+  const b = el("button", { class:"btn" }, "Test starten"); intro.append(el("br"), b); c.appendChild(intro);
   b.onclick = () => {
     c.innerHTML = "";
     const qs = shuffle(ch.test); let i = 0, right = 0;
@@ -752,7 +753,7 @@ function renderTest(ch, c){
     const next = () => {
       if(i >= qs.length){
         const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
-        planHeute(); const neu = !(p.testDone || p.stars); p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : ""; save();
+        planHeute(); const neu = right >= CREDIT_AB && !p.testCredit; if(neu) p.testCredit = true; p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : p.testCredit ? "" : `<p class="creditplus">🪙 Ab ${CREDIT_AB} richtigen Antworten gibt es ${creditText(CREDIT_TEST)} für Pong. Versuch es noch einmal!</p>`; save();
         prog.textContent = "";
         const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
         const row = el("div", { class:"row" });
