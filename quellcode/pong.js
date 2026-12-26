@@ -5,12 +5,14 @@ const PONG = { B:600, H:400, SH:78, SB:12, R:8, RAND:22 };
 const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:150, tempo:310, max:560 }, schwer:{ name:"Schwer", cpu:195, tempo:350, max:640 } };
 
 // ---------- Tagesziel und Credits ----------
-function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), st = pflicht(c).filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pflicht(c).length + 1 }; }
+function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), pf = noetig(c, p), st = pf.filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pf.length + 1 }; }
 function planOffen(){ return KLASSENARBEIT.teile.flatMap(t => t[1]).reduce((s, id) => s + planRest(id).n, 0); }
 function planTage(){ return dateNum(KLASSENARBEIT.datum) - today(); }
 // Stand von heute; am ersten Aufruf des Tages wird das Ziel festgelegt
 function planHeute(){ const tage = planTage(); if(!PROF.cur || tage < 0) return null; const rest = planOffen();
-  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
+  // Tagesziel aus der Zeit vor den Karten-Runden: neue Stationen dürfen den heutigen Fortschritt nicht löschen
+  if(P.plan && !P.plan.k){ P.plan.rest += KLASSENARBEIT.teile.flatMap(t => t[1]).reduce((s, id) => s + noetig(CHAPTERS.find(c => c.id === id), chP(id)).filter(e => e.type === "karten").length, 0); P.plan.k = 1; save(); }
+  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), k:1, rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
   const ziel = P.plan.ziel, heute = Math.max(0, P.plan.rest - rest); return { rest, tage, ziel, heute, fertig:heute >= ziel }; }
 function creditZahl(n){ const g = Math.floor(n); return n % 1 ? (g || "") + "½" : String(g); }
 function creditText(n){ return creditZahl(n) + (n > 0 && n <= 1 ? " Credit" : " Credits"); }

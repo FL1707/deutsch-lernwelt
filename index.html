@@ -1579,6 +1579,10 @@ const FINAL_EXAM = {
 // Reihenfolge wie in der Übersicht zur Klassenarbeit: erst Grammatikteil, dann Lesen
 { const reihe = KLASSENARBEIT.teile.flatMap(t => t[1]); FINAL_EXAM.sections.sort((a, b) => reihe.indexOf(a.ch) - reihe.indexOf(b.ch)); }
 kapitelOrdnen(CHAPTERS);
+// Zwei Karten-Runden je Kapitel als Stationen: etwa in der Mitte und direkt vor dem Kapiteltest
+CHAPTERS.forEach(c => { const n = c.practice.filter(e => !e.extra).length, h = Math.ceil(c.cards.length / 2);
+  c.practice.splice(n, 0, { type:"karten", id:"karten2", title:"Karten-Runde 2", cards:c.cards.slice(h) });
+  c.practice.splice(Math.floor(n / 2), 0, { type:"karten", id:"karten1", title:"Karten-Runde 1", cards:c.cards.slice(0, h) }); });
 </script>
 <script>(function(){
 "use strict";
@@ -1647,7 +1651,12 @@ function progKey(id){ return KEY + ":" + (id || PROF.cur); }
 function loadProg(id){ try { return JSON.parse(localStorage.getItem(progKey(id)) || "{}") || {}; } catch(e) { return {}; } }
 let P = PROF.cur ? loadProg() : {};
 function save(){ if(!PROF.cur) return; try { localStorage.setItem(progKey(), JSON.stringify(P)); } catch(e) {} }
-function chP(id){ if(!P[id]) P[id] = { ex:{}, stars:0, notes:{} }; if(!P[id].notes) P[id].notes={}; return P[id]; }
+function chP(id){ if(!P[id]) P[id] = { ex:{}, stars:0, notes:{}, ohneKarten:false }; const p = P[id]; if(!p.notes) p.notes={};
+  if(p.ohneKarten === undefined){ p.ohneKarten = altFertig(CHAPTERS.find(c => c.id === id), p); p.wegPos = null; } return p; }
+// Wer alle Stationen schon geschafft hatte, bevor es die Karten-Runden gab, muss sie nicht nachholen (ohneKarten).
+function altFertig(ch, p){ return pflicht(ch).every(e => e.type === "karten" || (p.ex||{})[e.id]); }
+function muss(ch, e, p){ return e.type !== "karten" || !!(p.ex||{})[e.id] || !(p.ohneKarten === undefined ? altFertig(ch, p) : p.ohneKarten); }
+function noetig(ch, p){ return pflicht(ch).filter(e => muss(ch, e, p)); }
 function markEx(ch, ex){ const p = chP(ch); planHeute(); if(p.ex[ex]) return ""; p.ex[ex] = true; return creditPlus(CREDIT_STATION); }
 function curName(){ const p = PROF.list.find(x => x.id === PROF.cur); return p ? p.name : ""; }
 function addProfile(name){
@@ -1812,7 +1821,7 @@ function renderParents(){
       const r = seen.reduce((s,x)=>s+qs[x.id].r,0), w = seen.reduce((s,x)=>s+qs[x.id].w,0);
       const firm = bank.filter(x => qs[x.id] && qs[x.id].box >= 3).length;
       const p = D[ch.id] || { ex:{}, stars:0 };
-      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${pflicht(ch).filter(e=>(p.ex||{})[e.id]).length}/${pflicht(ch).length} Pflicht · ${Object.keys(p.ex||{}).length}/${ch.practice.length} alle · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
+      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${noetig(ch, p).filter(e=>(p.ex||{})[e.id]).length}/${noetig(ch, p).length} Pflicht · ${Object.keys(p.ex||{}).length}/${ch.practice.length} alle · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
         <td>${r+w ? Math.round(r/(r+w)*100) + " %" : "–"}<br><span class="small">${r+w} Antworten</span></td>
         <td><div class="minibar" title="${firm} von ${bank.length}"><i style="width:${Math.round(firm/bank.length*100)}%"></i></div><span class="small">${firm} von ${bank.length} Fragen sicher</span></td></tr>`;
     }).join("");
@@ -1880,12 +1889,14 @@ const PONG = { B:600, H:400, SH:78, SB:12, R:8, RAND:22 };
 const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:150, tempo:310, max:560 }, schwer:{ name:"Schwer", cpu:195, tempo:350, max:640 } };
 
 // ---------- Tagesziel und Credits ----------
-function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), st = pflicht(c).filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pflicht(c).length + 1 }; }
+function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), pf = noetig(c, p), st = pf.filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pf.length + 1 }; }
 function planOffen(){ return KLASSENARBEIT.teile.flatMap(t => t[1]).reduce((s, id) => s + planRest(id).n, 0); }
 function planTage(){ return dateNum(KLASSENARBEIT.datum) - today(); }
 // Stand von heute; am ersten Aufruf des Tages wird das Ziel festgelegt
 function planHeute(){ const tage = planTage(); if(!PROF.cur || tage < 0) return null; const rest = planOffen();
-  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
+  // Tagesziel aus der Zeit vor den Karten-Runden: neue Stationen dürfen den heutigen Fortschritt nicht löschen
+  if(P.plan && !P.plan.k){ P.plan.rest += KLASSENARBEIT.teile.flatMap(t => t[1]).reduce((s, id) => s + noetig(CHAPTERS.find(c => c.id === id), chP(id)).filter(e => e.type === "karten").length, 0); P.plan.k = 1; save(); }
+  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), k:1, rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
   const ziel = P.plan.ziel, heute = Math.max(0, P.plan.rest - rest); return { rest, tage, ziel, heute, fertig:heute >= ziel }; }
 function creditZahl(n){ const g = Math.floor(n); return n % 1 ? (g || "") + "½" : String(g); }
 function creditText(n){ return creditZahl(n) + (n > 0 && n <= 1 ? " Credit" : " Credits"); }
@@ -2067,7 +2078,7 @@ function renderHome(){
   const g = $("#chapters");
   CHAPTERS.forEach((c, i) => {
     if(c.group) g.appendChild(el("h2", { class:"grp" }, esc(c.group)));
-    const p = chP(c.id); const pf = pflicht(c); const exDone = pf.filter(e => p.ex[e.id]).length; const exAll = pf.length;
+    const p = chP(c.id); const pf = noetig(c, p); const exDone = pf.filter(e => p.ex[e.id]).length; const exAll = pf.length;
     const fertig = chapterReady(c).ok;
     const a = el("a", { class:"chcard" + (fertig ? " fertig" : ""), href:"#"+c.id, style:`--c:${c.color}` }, `
       ${fertig ? `<div class="band">Geschafft!</div>` : `<div class="chnum">${i+1}</div>`}<div class="chemoji">${c.emoji}</div>
@@ -2090,14 +2101,14 @@ function renderChapter(ch, tab0){
     <a class="back" href="#">← Übersicht</a>
     <div class="chtitle"><span class="chemoji">${ch.emoji}</span><div><small>Kapitel ${idx+1}</small><h1>${ch.title}</h1></div></div>
     <nav class="tabs" role="tablist">
-      <button data-tab="learn" class="on">📖 Lernen</button><button data-tab="practice">✏️ Üben</button><button data-tab="cards">🃏 Karten</button><button data-tab="test">🏆 Test</button>
+      <button data-tab="learn" class="on">📖 Lernen</button><button data-tab="practice">✏️ Üben</button><button data-tab="test">🏆 Test</button>
     </nav>
   </div>
   <main class="content" id="tabc" style="--c:${ch.color}"></main>
   <div class="chnav">${idx>0?`<a href="#${CHAPTERS[idx-1].id}">← ${CHAPTERS[idx-1].title}</a>`:"<span></span>"}${idx<CHAPTERS.length-1?`<a href="#${CHAPTERS[idx+1].id}">${CHAPTERS[idx+1].title} →</a>`:""}</div>`;
   const tabs = app.querySelectorAll(".tabs button");
   tabs.forEach(b => b.onclick = () => { tabs.forEach(x=>x.classList.toggle("on", x===b)); showTab(ch, b.dataset.tab); });
-  const t0 = ["learn","practice","cards","test"].includes(tab0) ? tab0 : "learn";
+  const t0 = tab0 === "cards" ? "practice" : ["learn","practice","test"].includes(tab0) ? tab0 : "learn"; // „cards“: alter Link
   tabs.forEach(x => x.classList.toggle("on", x.dataset.tab === t0)); showTab(ch, t0);
 }
 
@@ -2105,7 +2116,6 @@ function showTab(ch, tab){
   const c = $("#tabc"); c.innerHTML = "";
   if(tab === "learn") renderLearn(ch, c);
   if(tab === "practice") renderPracticeList(ch, c);
-  if(tab === "cards") renderCards(ch, c);
   if(tab === "test") renderTest(ch, c);
 }
 
@@ -2123,7 +2133,7 @@ function renderLearn(ch, c){
 // ================= LERNWEG =================
 // Jede Pflichtübung ist eine Station. Eine Station öffnet sich, wenn die davor geschafft ist.
 // Zusatzübungen hängen als Abzweigung an einer Station, dazwischen stehen 2 bis 3 Überraschungen mit Puzzleteilen (puzzle.js), am Ziel der Kapiteltest.
-const WEG_ICON = { quiz:"❓", sort:"🗂️", order:"🔢", label:"🖼️", pick:"👆", write:"✍️", gap:"✏️", mark:"🔍", snake:"🐍", grid:"🔠", drill:"🎯" };
+const WEG_ICON = { quiz:"❓", sort:"🗂️", order:"🔢", label:"🖼️", pick:"👆", write:"✍️", gap:"✏️", mark:"🔍", snake:"🐍", grid:"🔠", drill:"🎯", karten:"🃏" };
 const WEG_W = 340, WEG_H = 142; // Breite des Weges und Abstand der Stationen in Pixeln
 
 function wegPunkte(ch){ const pf = pflicht(ch), pts = [];
@@ -2132,7 +2142,7 @@ function wegPunkte(ch){ const pf = pflicht(ch), pts = [];
   pts.forEach((p, k) => { p.x = Math.round(WEG_W/2 + Math.sin(k * 0.95) * 76); p.y = 78 + k * WEG_H; }); return pts; }
 function alleOffen(){ return !!P.offen; }
 function stationOffen(ch, i){ const p = chP(ch.id), pf = pflicht(ch); return alleOffen() || i === 0 || !!p.ex[pf[i].id] || !!p.ex[pf[i-1].id]; }
-function testOffen(ch){ const p = chP(ch.id); return alleOffen() || !!(p.testDone || p.stars) || pflicht(ch).every(e => p.ex[e.id]); }
+function testOffen(ch){ const p = chP(ch.id); return alleOffen() || !!(p.testDone || p.stars) || noetig(ch, p).every(e => p.ex[e.id]); }
 // Zusatzübungen gleichmäßig auf die Stationen verteilen
 function zusatzAn(ch){ const n = pflicht(ch).length, ex = ch.practice.filter(e => e.extra); const m = {}; ex.forEach((e, j) => { m[Math.floor(j * n / ex.length)] = e; }); return m; }
 
@@ -2156,7 +2166,7 @@ function konfetti(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) 
 
 function renderPracticeList(ch, c){
   const p = chP(ch.id), pf = pflicht(ch), pts = wegPunkte(ch), extra = zusatzAn(ch), done = pf.filter(e => p.ex[e.id]).length;
-  let akt = pf.findIndex(e => !p.ex[e.id]); if(akt < 0) akt = pf.length; // pf.length = Ziel
+  let akt = pf.findIndex(e => !p.ex[e.id] && muss(ch, e, p)); if(akt < 0) akt = pf.length; // pf.length = Ziel
   const ziel = pts[pts.length-1], aktP = akt === pf.length ? ziel : pts.find(q => q.i === akt), aktK = pts.indexOf(aktP);
   const testDone = !!(p.testDone || p.stars);
   c.appendChild(el("h3", { class:"exsechead" }, `🦸 Dein Lernweg <span>${done} von ${pf.length} Stationen geschafft</span>`));
@@ -2191,7 +2201,7 @@ function renderPracticeList(ch, c){
         zb.onclick = () => zo ? auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z), zf ? "Nochmal üben" : "Los geht’s!", () => openExercise(ch, z, c))
           : (wackel(zb), auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z) + `<p>🔒 Schaffe zuerst die Station daneben.</p>`)); }
     } else if(q.art === "truhe"){
-      const bereit = alleOffen() || pf.slice(0, q.nach + 1).every(e => p.ex[e.id]), da = () => !!teile(ch.id)[q.k], zumPuzzle = () => { location.hash = "puzzle"; };
+      const bereit = alleOffen() || pf.slice(0, q.nach + 1).every(e => p.ex[e.id] || !muss(ch, e, p)), da = () => !!teile(ch.id)[q.k], zumPuzzle = () => { location.hash = "puzzle"; };
       const b = knoten("truhe " + (da() ? "fertig" : bereit ? "offen bereit" : "zu"), q.x, q.y, da() ? "🧩" : "🎁", da() ? "Puzzleteil" : "Überraschung", da() ? "Puzzleteil, schon gefunden" : bereit ? "Überraschung öffnen" : "Überraschung, noch gesperrt");
       b.dataset.truhe = q.k;
       b.onclick = () => { if(da()) auf(key, q.x, `<b>🧩 Dein Puzzleteil</b><small>${teileHaben().length} von ${PZ_ALLE} Teilen gefunden</small>`, "Zum Puzzle", zumPuzzle);
@@ -2218,7 +2228,7 @@ function renderPracticeList(ch, c){
   if(aktK > 0) requestAnimationFrame(() => { const b = weg.querySelector(".jetzt") || weg.querySelector("[data-ziel]"); if(b) window.scrollTo({ top: b.getBoundingClientRect().top + scrollY - innerHeight * .45, behavior:"smooth" }); });
 }
 
-function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ quiz:"Fragen", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe", gap:"Lücken ausfüllen", mark:"Wörter im Text antippen", snake:"Wörter trennen", grid:"Wortgitter", drill:"♾️ Trainer – jedes Mal neue Aufgaben" })[ex.type] || ""; }
+function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ karten:"Lernkarten umdrehen", quiz:"Fragen", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe", gap:"Lücken ausfüllen", mark:"Wörter im Text antippen", snake:"Wörter trennen", grid:"Wortgitter", drill:"♾️ Trainer – jedes Mal neue Aufgaben" })[ex.type] || ""; }
 
 function exShell(ch, ex, c){
   c.innerHTML = "";
@@ -2242,7 +2252,7 @@ function finishBox(body, ch, ex, msg){
 
 function openExercise(ch, ex, c){
   const body = exShell(ch, ex, c);
-  ({ quiz:exQuiz, sort:exSort, order:exOrder, label:exLabel, pick:exPick, write:exWrite, gap:exGap, mark:exMark, snake:exSnake, grid:exGrid, drill:exQuiz })[ex.type](ch, ex, body);
+  ({ quiz:exQuiz, sort:exSort, order:exOrder, label:exLabel, pick:exPick, write:exWrite, gap:exGap, mark:exMark, snake:exSnake, grid:exGrid, drill:exQuiz, karten:exKarten })[ex.type](ch, ex, body);
 }
 
 // ---------- Fragen (offen + Auswahl) ----------
@@ -2556,19 +2566,17 @@ function exWrite(ch, ex, body){
 }
 
 // ================= Lernkarten =================
-function renderCards(ch, c){
-  let deck = shuffle(ch.cards.map((x,i)=>i)); let k = 0, known = 0;
+// Geschafft, wenn jede Karte einmal „Gewusst“ war; die anderen kommen am Ende noch einmal.
+function exKarten(ch, ex, c){
+  const deck = shuffle(ex.cards.map((x,i)=>i)); let k = 0, known = 0;
   const wrap = el("div", { class:"fcwrap" });
-  c.appendChild(el("p", { class:"note" }, "Lies den Begriff, überlege die Erklärung und tippe dann auf die Karte zum Umdrehen."));
+  c.appendChild(el("p", { class:"note" }, "Lies den Begriff, überlege die Erklärung und tippe dann auf die Karte. Die Runde ist geschafft, wenn du jede Karte einmal gewusst hast."));
   c.appendChild(wrap);
   function show(){
     wrap.innerHTML = "";
-    if(k >= deck.length){
-      wrap.appendChild(el("div", { class:"finish" }, `<div class="big">🃏</div><b>Runde fertig! ${known} von ${deck.length} gewusst.</b>`));
-      const b = el("button", { class:"btn" }, "Neue Runde"); b.onclick = () => { deck = shuffle(deck); k = 0; known = 0; show(); }; wrap.querySelector(".finish").appendChild(b); return;
-    }
-    const [front, back] = ch.cards[deck[k]];
-    wrap.appendChild(el("div", { class:"fcprog" }, `Karte ${k+1} von ${deck.length}`));
+    if(known >= ex.cards.length) return finishBox(c, ch, ex, `Karten-Runde geschafft! Alle ${known} Karten gewusst.`);
+    const [front, back] = ex.cards[deck[k]];
+    wrap.appendChild(el("div", { class:"fcprog" }, `${known} von ${ex.cards.length} Karten gewusst`));
     const card = el("button", { class:"fc" }, `<div class="fc-in"><div class="fc-f"><span>${esc(front)}</span><small>antippen zum Umdrehen</small></div><div class="fc-b"><b>${esc(front)}</b><span>${esc(back)}</span></div></div>`);
     const row = el("div", { class:"row hidden" });
     const no = el("button", { class:"btn ghost" }, "🔁 Nochmal üben"); const yes = el("button", { class:"btn" }, "✅ Gewusst");
@@ -2584,7 +2592,7 @@ function renderCards(ch, c){
 // ================= Test =================
 function renderTest(ch, c){
   const p = chP(ch.id);
-  if(!testOffen(ch)){ const n = pflicht(ch).filter(e => !p.ex[e.id]).length;
+  if(!testOffen(ch)){ const n = noetig(ch, p).filter(e => !p.ex[e.id]).length;
     const z = el("div", { class:"testintro" }, `<div class="big">🔒</div><h2>Der Test ist noch gesperrt</h2><p>Er öffnet sich, wenn du alle Stationen auf dem Lernweg geschafft hast. Es ${n === 1 ? "fehlt noch 1 Station" : `fehlen noch ${n} Stationen`}.</p>`);
     z.appendChild(el("button", { class:"btn", onclick:() => app.querySelector('.tabs [data-tab="practice"]').click() }, "Zum Lernweg 🦸")); c.appendChild(z); return; }
   const intro = el("div", { class:"testintro" }, `<div class="big">🏆</div><h2>Abschlusstest: ${ch.title}</h2>
@@ -2601,7 +2609,7 @@ function renderTest(ch, c){
         const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
         planHeute(); const teilNeu = !(p.testDone || p.stars), neu = right >= CREDIT_AB && !p.testCredit; if(neu) p.testCredit = true; p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; const plus = neu ? creditPlus(CREDIT_TEST) : p.testCredit ? "" : `<p class="creditplus">🪙 Ab ${CREDIT_AB} richtigen Antworten gibt es ${creditText(CREDIT_TEST)} für Pong. Versuch es noch einmal!</p>`; save();
         prog.textContent = "";
-        const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}${teilNeu ? `<p class="creditplus">🧩 Neues Puzzleteil! <a href="#puzzle">Zum Puzzle</a></p>` : ""}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
+        const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div>${plus}${teilNeu ? `<p class="creditplus">🧩 Neues Puzzleteil! <a href="#puzzle">Zum Puzzle</a></p>` : ""}<p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Karten-Runden auf dem Lernweg schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
         const row = el("div", { class:"row" });
         const again = el("button", { class:"btn ghost" }, "Test wiederholen"); again.onclick = () => { c.innerHTML=""; renderTest(ch, c); };
         const home = el("a", { class:"btn", href:"#" }, "Zur Übersicht");
@@ -2700,7 +2708,7 @@ function solutionText(t){
 // ---------- Ablauf ----------
 
 // ---------- Freischaltung des Abschlusstests ----------
-function chapterReady(ch, D){ const p = (D || P)[ch.id] || { ex:{} }; const exDone = pflicht(ch).filter(e => (p.ex||{})[e.id]).length; return { exDone, exAll: pflicht(ch).length, test: !!(p.testDone || p.stars), ok: exDone === pflicht(ch).length && !!(p.testDone || p.stars) }; }
+function chapterReady(ch, D){ const p = (D || P)[ch.id] || { ex:{} }; const pf = noetig(ch, p), exDone = pf.filter(e => (p.ex||{})[e.id]).length; return { exDone, exAll: pf.length, test: !!(p.testDone || p.stars), ok: exDone === pf.length && !!(p.testDone || p.stars) }; }
 const EXAM_LOCK = false; // true = Abschlusstest erst nach allen Pflichtübungen und Kapiteltests
 function examUnlocked(D){ return !EXAM_LOCK || CHAPTERS.every(ch => chapterReady(ch, D).ok); }
 function readyList(){

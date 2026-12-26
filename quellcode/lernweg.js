@@ -1,7 +1,7 @@
 // ================= LERNWEG =================
 // Jede Pflichtübung ist eine Station. Eine Station öffnet sich, wenn die davor geschafft ist.
 // Zusatzübungen hängen als Abzweigung an einer Station, dazwischen stehen 2 bis 3 Überraschungen mit Puzzleteilen (puzzle.js), am Ziel der Kapiteltest.
-const WEG_ICON = { quiz:"❓", sort:"🗂️", order:"🔢", label:"🖼️", pick:"👆", write:"✍️", gap:"✏️", mark:"🔍", snake:"🐍", grid:"🔠", drill:"🎯" };
+const WEG_ICON = { quiz:"❓", sort:"🗂️", order:"🔢", label:"🖼️", pick:"👆", write:"✍️", gap:"✏️", mark:"🔍", snake:"🐍", grid:"🔠", drill:"🎯", karten:"🃏" };
 const WEG_W = 340, WEG_H = 142; // Breite des Weges und Abstand der Stationen in Pixeln
 
 function wegPunkte(ch){ const pf = pflicht(ch), pts = [];
@@ -10,7 +10,7 @@ function wegPunkte(ch){ const pf = pflicht(ch), pts = [];
   pts.forEach((p, k) => { p.x = Math.round(WEG_W/2 + Math.sin(k * 0.95) * 76); p.y = 78 + k * WEG_H; }); return pts; }
 function alleOffen(){ return !!P.offen; }
 function stationOffen(ch, i){ const p = chP(ch.id), pf = pflicht(ch); return alleOffen() || i === 0 || !!p.ex[pf[i].id] || !!p.ex[pf[i-1].id]; }
-function testOffen(ch){ const p = chP(ch.id); return alleOffen() || !!(p.testDone || p.stars) || pflicht(ch).every(e => p.ex[e.id]); }
+function testOffen(ch){ const p = chP(ch.id); return alleOffen() || !!(p.testDone || p.stars) || noetig(ch, p).every(e => p.ex[e.id]); }
 // Zusatzübungen gleichmäßig auf die Stationen verteilen
 function zusatzAn(ch){ const n = pflicht(ch).length, ex = ch.practice.filter(e => e.extra); const m = {}; ex.forEach((e, j) => { m[Math.floor(j * n / ex.length)] = e; }); return m; }
 
@@ -34,7 +34,7 @@ function konfetti(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) 
 
 function renderPracticeList(ch, c){
   const p = chP(ch.id), pf = pflicht(ch), pts = wegPunkte(ch), extra = zusatzAn(ch), done = pf.filter(e => p.ex[e.id]).length;
-  let akt = pf.findIndex(e => !p.ex[e.id]); if(akt < 0) akt = pf.length; // pf.length = Ziel
+  let akt = pf.findIndex(e => !p.ex[e.id] && muss(ch, e, p)); if(akt < 0) akt = pf.length; // pf.length = Ziel
   const ziel = pts[pts.length-1], aktP = akt === pf.length ? ziel : pts.find(q => q.i === akt), aktK = pts.indexOf(aktP);
   const testDone = !!(p.testDone || p.stars);
   c.appendChild(el("h3", { class:"exsechead" }, `🦸 Dein Lernweg <span>${done} von ${pf.length} Stationen geschafft</span>`));
@@ -69,7 +69,7 @@ function renderPracticeList(ch, c){
         zb.onclick = () => zo ? auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z), zf ? "Nochmal üben" : "Los geht’s!", () => openExercise(ch, z, c))
           : (wackel(zb), auf("z" + key, zx, `<small class="ztag">➕ Zusatzübung – freiwillig</small>` + info(z) + `<p>🔒 Schaffe zuerst die Station daneben.</p>`)); }
     } else if(q.art === "truhe"){
-      const bereit = alleOffen() || pf.slice(0, q.nach + 1).every(e => p.ex[e.id]), da = () => !!teile(ch.id)[q.k], zumPuzzle = () => { location.hash = "puzzle"; };
+      const bereit = alleOffen() || pf.slice(0, q.nach + 1).every(e => p.ex[e.id] || !muss(ch, e, p)), da = () => !!teile(ch.id)[q.k], zumPuzzle = () => { location.hash = "puzzle"; };
       const b = knoten("truhe " + (da() ? "fertig" : bereit ? "offen bereit" : "zu"), q.x, q.y, da() ? "🧩" : "🎁", da() ? "Puzzleteil" : "Überraschung", da() ? "Puzzleteil, schon gefunden" : bereit ? "Überraschung öffnen" : "Überraschung, noch gesperrt");
       b.dataset.truhe = q.k;
       b.onclick = () => { if(da()) auf(key, q.x, `<b>🧩 Dein Puzzleteil</b><small>${teileHaben().length} von ${PZ_ALLE} Teilen gefunden</small>`, "Zum Puzzle", zumPuzzle);

@@ -5,7 +5,7 @@ Lernplattform für Deutsch (Klasse 5), aufgebaut wie die NaWi-Lernwelt.
 **Märchen:** Märchenmerkmale · Die Bienenkönigin · Die Sterntaler (mit Vergleich) · Die Brüder Grimm
 **Grammatik:** Nomen und Artikel · Pronomen · Präpositionen · Adjektive und Komparation · Verben konjugieren · Die Tempora
 
-Jedes Kapitel hat Lernteil, Übungen, Lernkarten und Kapiteltest. Dazu kommt ein großer Abschlusstest (53 Aufgaben, 40 Minuten, mit Note). Die Trainer (♾️) erzeugen jedes Mal neue Aufgaben.
+Jedes Kapitel hat Lernteil, Übungen und Kapiteltest. Die Lernkarten sind als zwei Karten-Runden Stationen auf dem Lernweg. Dazu kommt ein großer Abschlusstest (53 Aufgaben, 40 Minuten, mit Note). Die Trainer (♾️) erzeugen jedes Mal neue Aufgaben.
 
 Die Seite besteht aus einer Datei (`index.html`). Der Fortschritt wird nur im Browser des Geräts gespeichert.
 
