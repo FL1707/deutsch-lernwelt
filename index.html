@@ -340,6 +340,9 @@ textarea.ans.big{min-height:170px}
 .lungw .sac,.lungw .lung{transform-box:fill-box;transform-origin:center;transition:transform 1.4s ease-in-out}
 .lungw.in .sac{transform:scale(1.22)}.lungw.in .lung{transform:scale(1.1)}
 .lungw .diag{max-width:460px;margin:0 auto}
+/* Plan */
+.plan{max-width:900px;margin:16px auto 0;padding:0 14px}.planin{background:#fff;border:2px solid #f4b400;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(40,30,10,.08)}.plankopf{display:flex;justify-content:space-between;align-items:center;gap:12px}.plankopf b{font-size:19px}.plankopf small{display:block;color:var(--muted);font-weight:700}.plantage{background:#fff3cd;border-radius:14px;padding:6px 14px;font-weight:700;white-space:nowrap}.plantage b{font-size:24px}
+.plan p{margin:10px 0 8px}.planbar{height:12px;border-radius:8px;background:#efe7da;overflow:hidden;margin-bottom:12px}.planbar i{display:block;height:100%;background:#2f9e6e}.plan .btn{display:inline-block;text-decoration:none;--c:#7b2d5b}.plan details{margin-top:12px}.plan summary{font-weight:800;cursor:pointer}.plan h4{margin:12px 0 4px}.plan ul{list-style:none;margin:0;padding:0}.plan li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.plan li a{color:var(--ink);font-weight:700;text-decoration:none}.plan li span{color:var(--muted);font-weight:700;white-space:nowrap}
 /* Lernweg */
 .weg{position:relative;width:340px;margin:6px auto 0}.wegsvg{position:absolute;inset:0}.wegsvg path{fill:none;stroke-linecap:round}.weg-grau{stroke:#e6dccd;stroke-width:16}.weg-gold{stroke:#f4b400;stroke-width:16;opacity:.75}.weg-ab{stroke:#dccfbb;stroke-width:4;stroke-dasharray:2 9}
 .wk{position:absolute;width:72px;height:68px;margin:-34px 0 0 -36px;padding:0;border:0;border-radius:50%;font-size:29px;display:grid;place-items:center;cursor:pointer;background:var(--c);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--c) 68%,#000);transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent}
@@ -381,7 +384,7 @@ em{font-style:normal;font-weight:800;color:var(--c)}
 function markerSvg(items, mode){
   return items.map((it, i) => {
     const [mx,my] = it.m;
-    if(mode === "names") return `<text x="${mx}" y="${my}" class="d-lbl" text-anchor="middle">${it.name}</text>`;
+    if(mode === "names") return `<text x="${it.n || mx}" y="${my}" class="d-lbl" text-anchor="middle">${it.name}</text>`;
     return `<g class="d-mark" data-i="${i}" transform="translate(${mx},${my})"><circle r="19"/><text dy="0.36em">${i+1}</text><text class="d-name side" x="26" dy="0.36em" text-anchor="start"></text></g>`;
   }).join("");
 }
@@ -453,7 +456,15 @@ function karteSvg(){
     <g transform="translate(570,290)"><path d="M-66,34 Q-56,-44 0,-46 Q58,-42 66,34 Z" fill="#7d7a86"/><path d="M-30,34 Q-26,-14 0,-14 Q26,-14 30,34 Z" fill="#2b2833"/></g>${name(570,350,"Höhle")}
     <g transform="translate(715,130)"><path d="M-62,34 q62,-46 124,0 Z" fill="#f0d79a"/><path d="M2,16 q-4,-34 8,-58" stroke="#8a5a2b" stroke-width="8" fill="none"/><path d="M10,-42 q-34,-12 -42,12 q22,-12 42,-12 q30,-14 42,10 q-20,-10 -42,-10 q-4,-26 -28,-24 q20,6 28,24" fill="#2f9e6e"/></g>${name(715,192,"Insel")}`;
 }
+function zeitstrahlSvg(){
+  const z = (x, w, f, t) => `<rect x="${x}" y="14" width="${w}" height="196" rx="18" fill="${f}"/><text x="${x+w/2}" y="44" class="d-w" fill="#25232b">${t}</text>`;
+  const s = (x, a, b, c) => `<rect x="${x-90}" y="62" width="180" height="84" rx="14" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="97" text-anchor="middle" font-size="19" font-weight="800" fill="#25232b">${a}</text><text x="${x}" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#5d5866">${b}</text><path d="M${x},146 V178" stroke="${c}" stroke-width="4"/><circle cx="${x}" cy="180" r="9" fill="${c}"/>`;
+  return z(10, 392, "#f3e2cf", "Vergangenheit") + z(410, 186, "#dff0e6", "Gegenwart") + z(604, 186, "#dfe8f7", "Zukunft") +
+    '<path d="M18,180 H770" stroke="#6c6774" stroke-width="5" stroke-linecap="round"/><path d="M764,168 L786,180 L764,192 Z" fill="#6c6774"/>' +
+    s(108, "Ich spielte.", "schriftlich erzählt", "#c4502f") + s(304, "Ich habe gespielt.", "mündlich erzählt", "#b8730a") + s(503, "Ich spiele.", "jetzt oder immer", "#2f9e6e") + s(692, "Ich werde spielen.", "kommt noch", "#1f6fa8");
+}
 const DIAGRAMS = {
+  zeitstrahl: { vb:"0 0 800 270", draw:zeitstrahlSvg, items:[["praeteritum","Präteritum",108,["praeteritum","imperfekt"]],["perfekt","Perfekt",304,["=perfekt"]],["praesens","Präsens",503,["praesens"]],["futur","Futur I",692,["futur"]]].map(([id, name, x, keys]) => ({ id, name, keys, t:[0,0], m:[x - 40, 242], n:x })) },
   karte: { vb:"0 0 800 400", draw:karteSvg, items:[] },
   berg: { vb:"0 0 800 650", draw:bergSvg, items:[["anfang","Brüder spotten",105,524],["tiere","Tiere retten",455,528],["schloss","verwunschenes Schloss",590,494],["perlen","Perlen suchen",300,476],["schluessel","Schlüssel holen",352,364],["erkennen","Jüngste erkennen",470,256],["ende","glückliches Ende",600,72]].map(([id, name, x, y]) => ({ id, name, keys:[name], t:[0,0], m:[x,y] })) },
   prep: { vb:"0 0 800 456", draw:prepSvg, items:PREP.map(([n], i) => ({ id:n, name:n, keys:["=" + n], t:[0,0], m:[100 + (i%4)*200, 188 + Math.floor(i/4)*230] })) },
@@ -617,7 +628,7 @@ const DRILLS = {
   komp: () => { const a = rnd(ADJ);
     return Math.random() < .5 ? { t:"in", q:`Bilde den Komparativ zu „${a[0]}“.`, a:[a[1]] } : { t:"in", q:`Bilde den Superlativ mit „am“ zu „${a[0]}“.`, a:["am " + a[2], a[2]] }; },
   stufe: () => { const a = rnd(ADJ), k = Math.floor(Math.random()*3);
-    return { t:"mc", q:`Welche Komparationsstufe ist „${k === 2 ? "am " + a[2] : a[k]}“?`, opts:["Positiv","Komparativ","Superlativ"], a:k }; },
+    return { t:"mc", q:`Welche Komparationsstufe ist „${k === 2 ? "am " + a[2] : a[k]}“?`, opts:["Positiv (Grundform)","Komparativ (1. Steigerungsstufe)","Superlativ (2. Steigerungsstufe)"], a:k }; },
   genus: () => { const n = rnd(NOMEN), k = Math.floor(Math.random()*3), gs = ["m","f","n"];
     return k === 0 ? { t:"mc", q:`Welches Genus hat das Nomen „${n.w}“?`, opts:gs.map(g => GEN[g]), a:gs.indexOf(n.g) }
          : k === 1 ? { t:"in", q:`Setze den bestimmten Artikel (Singular) ein: … ${n.w}`, a:[ART[n.g], ART[n.g] + " " + n.w] }
@@ -732,17 +743,82 @@ tempora:[
   { type:"gap", id:"t26", heft:"S. 48, Aufgabe 1b bis 3 (Teste dich!)", title:"Teste dich: alle Tempora", prompt:"Setze die Infinitive in das angegebene Tempus.", lines:["„Unser Aquarium braucht neue Tierpfleger.“ Dieser Satz steht im [Präsens].","Ein Junge [sah] das Plakat. (sehen, Präteritum)","Er [schrieb] einen Brief: (schreiben, Präteritum)","„Ich [habe] schon drei Bücher über Haie [gelesen]. (lesen, Perfekt)","Ich [bin] elf Jahre alt und [kann] gut schwimmen.“ (sein und können, Präsens)","Der Direktor [antwortete] sofort: (antworten, Präteritum)","„Du [wirst] die Pinguine [füttern].“ (füttern, Futur I)","Am nächsten Tag [kam] der Junge pünktlich. (kommen, Präteritum)"] } ]
 };
 // Reihenfolge der Pflichtübungen. Alles andere steht bei den Zusatzübungen.
+// Pflichtstationen in dieser Reihenfolge – nach der Übersicht zur Klassenarbeit. Alles andere ist Zusatzübung.
 const PFLICHT = {
-  nomen:["n9","n10","n11","n12","n2","n3","n13","n14","n15","n4","n5"],
+  nomen:["n9","n10","n11","n12","n2","n3","n13","n14","n15","n16","n5","n4"],
   pronomen:["p1","p9","p10","p13","p11","p12","p5","p3"],
-  praepositionen:["r1","r9","r10","r11","r4","r5"],
-  adjektive:["a10","a11","a2","a13","a14","a15","a16","a3","a4"],
-  verben:["v11","v2","v3","v13","v5","v6","v4","v9"],
-  tempora:["t13","t14","t15","t16","t17","t20","t21","t22","t23","t24","t2","t8","t25","t26"]
+  adjektive:["a10","a11","a12","a2","a17","a13","a14","a15","a16","a3","a4"],
+  praepositionen:["r1","r9","r10","r13","r11","r4","r5"],
+  verben:["v11","v2","v3","v5","v6","v4","v17","v16","v8","v9"],
+  tempora:["t27","t13","t14","t15","t16","t17","t18","t19","t20","t21","t22","t23","t24","t28","t8","t2"],
+  maerchen:["m1","m8","m9","m2","m3","m4","m5","m13","m12","m10","m11"],
+  bienenkoenigin:["b1","b8","b2","b3","b4","b12","b13","b6","b5"],
+  sterntaler:["s1","s2","s9","s12","s8","s11","s3","s4"]
 };
 function heftEinbauen(chapters){ chapters.forEach(c => { const soll = PFLICHT[c.id]; if(!soll) return;
-  const alle = [...HEFT[c.id], ...c.practice]; alle.forEach(e => { e.extra = !soll.includes(e.id); });
+  const alle = [...(HEFT[c.id] || []), ...c.practice]; alle.forEach(e => { e.extra = !soll.includes(e.id); });
   c.practice = [...soll.map(id => alle.find(e => e.id === id)), ...alle.filter(e => e.extra)]; }); }
+</script>
+<script>// ================= VORBEREITUNG AUF DIE KLASSENARBEIT =================
+// Übungen und Reihenfolge nach der Übersicht der Schule. Nach dem Termin verschwindet der Plan von selbst.
+// Für die nächste Arbeit: Datum, Kapitel und PFLICHT (in heft.js) anpassen.
+const KLASSENARBEIT = { datum:"2027-01-13", titel:"2. Klassenarbeit Deutsch",
+  teile:[["Grammatikteil", ["nomen","pronomen","adjektive","praepositionen","verben","tempora"]], ["Lesen: Märchen", ["grimm","maerchen","bienenkoenigin","sterntaler"]]],
+  extra:["Extra – nicht in der Klassenarbeit", ["grossklein"]] };
+
+// Kapitel in die Reihenfolge der Übersicht bringen
+function kapitelOrdnen(chapters){ const neu = []; [...KLASSENARBEIT.teile, KLASSENARBEIT.extra].forEach(([name, ids]) => ids.forEach((id, i) => { const c = chapters.find(x => x.id === id); if(i) delete c.group; else c.group = name; neu.push(c); }));
+  chapters.splice(0, chapters.length, ...neu); }
+
+Object.assign(HEFT, {
+maerchen:[
+  { type:"sort", id:"m13", title:"Eigenschaft, Aussehen oder Handlung?", prompt:"Eine Eigenschaft sagt, wie eine Figur ist. Ordne zu.", cats:[["e","💛 Eigenschaft (Wie ist sie?)"],["a","👀 Aussehen (Wie sieht sie aus?)"],["h","🏃 Handlung (Was tut sie?)"]], items:[["hilfsbereit","e"],["mutig","e"],["habgierig","e"],["hochmütig","e"],["goldgelbe Haare","a"],["ein graues Bärtchen","a"],["eine krumme Nase","a"],["teilt ihr Brot","h"],["verspottet den Bruder","h"],["sucht den Schlüssel","h"]] },
+  { type:"quiz", id:"m12", title:"Eigenschaften von Figuren erkennen", questions:[
+    mc("„Ich habe keine Angst vor dem Drachen“, rief die Müllerstochter und ging allein in die Höhle. – Wie ist sie?","mutig","geizig","faul","neidisch"),
+    mc("Der reiche Kaufmann besaß drei Truhen voll Gold, aber dem Bettler gab er nicht einmal eine Brotrinde. – Wie ist der Kaufmann?","geizig","großzügig","ängstlich","bescheiden"),
+    mc("„Niemand im ganzen Land ist so klug und schön wie ich!“, sprach der Prinz. – Wie ist der Prinz?","hochmütig","bescheiden","hilfsbereit","traurig"),
+    mc("Die Schwester sah das neue Kleid und dachte: „Warum hat sie es und nicht ich?“ – Wie ist die Schwester?","neidisch","mitfühlend","mutig","fleißig"),
+    mc("Der Fuchs versprach dem Wolf einen Fisch und lockte ihn damit in die Falle. – Wie ist der Fuchs?","listig","ehrlich","dumm","ängstlich"),
+    mc("Das Mädchen fand den verletzten Vogel, verband seinen Flügel und pflegte ihn. – Wie ist das Mädchen?","mitfühlend","grausam","ungeduldig","hochmütig"),
+    mc("Der Diener verriet das Geheimnis nicht, auch als man ihm Gold dafür bot. – Wie ist der Diener?","treu","habgierig","faul","neidisch"),
+    mc("Woran erkennst du die Eigenschaften einer Figur im Text?","Daran, was sie tut, sagt und denkt","Nur an ihrem Namen","An der Länge des Märchens","Am Titel des Buches"),
+    open("Nenne zwei Eigenschaften, die oft zu einem Helden oder einer Heldin im Märchen passen.", [["mutig","tapfer","gut","hilfsbereit","freundlich","ehrlich","mitfuehl","fleissig","klug","treu","bescheiden","grosszuegig","geduldig","lieb","fromm","selbstlos","nett"]], "Zum Beispiel mutig und hilfsbereit.", 2),
+    open("Nenne eine Eigenschaft, die oft zu einem Gegenspieler passt.", [["boese","gemein","geizig","neidisch","habgierig","grausam","hochmuetig","listig","hinterlistig","eitel","gierig","gefaehrlich","herzlos"]], "Zum Beispiel böse, neidisch oder habgierig.") ]} ],
+bienenkoenigin:[
+  { type:"sort", id:"b12", story:"biene", title:"Wie sind die Figuren?", prompt:"Zu wem passt die Eigenschaft?", cats:[["d","🧑 der Dummling"],["b","👬 die älteren Brüder"]], items:[["mitfühlend","d"],["hilfsbereit","d"],["tierlieb","d"],["bescheiden","d"],["friedlich","d"],["grausam","b"],["hochmütig","b"],["spöttisch","b"],["rücksichtslos","b"]] },
+  { type:"quiz", id:"b13", story:"biene", title:"Eigenschaften mit Textstellen belegen", questions:[
+    mc("„Lasst die Tiere in Frieden, ich leid’s nicht, dass ihr sie stört.“ – Welche Eigenschaft zeigt diese Textstelle?","Der Dummling ist mitfühlend.","Der Dummling ist faul.","Der Dummling ist hochmütig.","Der Dummling ist habgierig."),
+    mc("„… verspotteten sie ihn, dass er mit seiner Einfalt sich durch die Welt schlagen wolle …“ – Wie sind die Brüder hier?","überheblich","hilfsbereit","schüchtern","dankbar"),
+    mc("„Die zwei wollten Feuer unter den Baum legen und die Bienen ersticken …“ – Wie sind die Brüder hier?","grausam","friedlich","vorsichtig","großzügig"),
+    mc("Welche Textstelle zeigt, dass die Tiere dankbar sind?","Die Enten, die er gerettet hatte, holten den Schlüssel.","Auf dem See schwammen viele, viele Enten.","Der Honig lief am Stamm herunter.","In den Ställen standen steinerne Pferde."),
+    open("Der Dummling sucht im Moos, findet aber zu wenige Perlen. Wie fühlt er sich? Achte darauf, was er tut.", [["traurig","verzweifel","hoffnungslos","mutlos","ratlos","ungluecklich","weint"]], "Er ist traurig und verzweifelt, denn er setzt sich auf einen Stein und weint."),
+    open("Nenne zwei Eigenschaften des Dummlings.", [["hilf","mitfuehl","gut","freundlich","lieb","friedlich","bescheiden","mutig","nett","mitleid","ruecksicht","geduldig"]], "Zum Beispiel hilfsbereit und mitfühlend.", 2) ]} ],
+sterntaler:[
+  { type:"quiz", id:"s11", story:"stern", title:"Eigenschaften mit Textstellen belegen", questions:[
+    mc("„Es reichte ihm das ganze Stückchen Brot …“ – Welche Eigenschaft zeigt diese Textstelle?","großzügig","geizig","ängstlich","faul"),
+    mc("„… ging es im Vertrauen auf den lieben Gott hinaus ins Feld.“ – Welche Eigenschaft passt?","fromm","habgierig","hochmütig","neidisch"),
+    mc("Welche Textstelle zeigt, dass das Mädchen arm ist?","… dass es kein Kämmerchen mehr hatte, darin zu wohnen","… und es war schon dunkel geworden","„Gott segne dir’s“","… fielen auf einmal die Sterne vom Himmel"),
+    mc("Das Mädchen gibt sogar sein Hemdlein weg. Welche Eigenschaft passt am besten?","selbstlos","eitel","listig","ungeduldig"),
+    mc("„… das ihm ein mitleidiges Herz geschenkt hatte.“ – Wer war mitleidig?","Der Mensch, der dem Mädchen das Brot gab","Das Mädchen","Der arme Mann","Der Wald"),
+    open("Nenne zwei Eigenschaften des Mädchens.", [["gut","fromm","hilf","grosszuegig","selbstlos","mitfuehl","freundlich","lieb","arm","nett","mitleid","bescheiden"]], "Zum Beispiel großzügig und fromm.", 2) ]},
+  { type:"sort", id:"s12", story:"stern", title:"Märchenmerkmale belegen", prompt:"Welches Märchenmerkmal zeigt das Beispiel aus „Sterntaler“?", cats:[["f","Anfangsformel"],["n","Notlage am Anfang"],["o","Ort und Zeit ungenau"],["w","Zauber und Wunder"],["g","glückliches Ende"]], items:[["Es war einmal …","f"],["Vater und Mutter sind gestorben.","n"],["Es hat kein Bettchen mehr.","n"],["irgendwo in einem Wald","o"],["hinaus ins Feld","o"],["Sterne werden zu Talern.","w"],["Plötzlich hat es ein neues Hemd an.","w"],["Es war reich für sein Lebtag.","g"]] } ]
+});
+HEFT.adjektive.push(
+  { type:"sort", id:"a17", title:"Zwei Namen für jede Stufe", prompt:"Jede Komparationsstufe hat einen lateinischen und einen deutschen Namen. Für die Klassenarbeit brauchst du beide. Ordne auch die Beispiele zu.", cats:[["p","Positiv"],["k","Komparativ"],["s","Superlativ"]], items:[["Grundform","p"],["1. Steigerungsstufe","k"],["2. Steigerungsstufe","s"],["mutig","p"],["mutiger","k"],["am mutigsten","s"],["so … wie","p"],["… als","k"],["am …sten","s"]] });
+HEFT.praepositionen.push(
+  { type:"pick", id:"r13", title:"Örtlich oder zeitlich?", prompt:"„Lokal“ heißt: Die Präposition beschreibt ein örtliches Verhältnis. „Temporal“ heißt: ein zeitliches Verhältnis. Tippe das Richtige an.", lines:[
+    "Lokale Präpositionen beschreiben ein {*örtliches|zeitliches} Verhältnis.","Temporale Präpositionen beschreiben ein {örtliches|*zeitliches} Verhältnis.","„Wo?“ und „Wohin?“ fragen nach dem {*örtlichen|zeitlichen} Verhältnis.","„Wann?“ fragt nach dem {örtlichen|*zeitlichen} Verhältnis.",
+    "Nach dem Essen: {lokal|*temporal}.","Nach Berlin: {*lokal|temporal}.","Vor der Tür: {*lokal|temporal}.","Vor den Ferien: {lokal|*temporal}."] });
+HEFT.verben.push(
+  { type:"sort", id:"v16", title:"Alle Wortarten bestimmen", info:'<div class="box def">Der Dummling findet unter einem alten Baum seine Brüder. Er hilft ihnen.</div>', prompt:"Bestimme die Wortart jedes Wortes aus diesem Text.", cats:[["b","bestimmter Artikel"],["u","unbestimmter Artikel"],["n","Nomen"],["v","Verb"],["a","Adjektiv"],["p","Personalpronomen"],["o","Possessivpronomen"],["r","Präposition"]],
+    items:[["Der","b"],["einem","u"],["Dummling","n"],["Baum","n"],["Brüder","n"],["findet","v"],["hilft","v"],["alten","a"],["Er","p"],["ihnen","p"],["seine","o"],["unter","r"]] },
+  { type:"pick", id:"v17", title:"Merksätze zu den Wortarten", prompt:"Tippe das Richtige an. Lies danach jeden Merksatz einmal laut.", lines:[
+    "{*Nomen|Verben} bezeichnen Lebewesen, Dinge, Gefühle und Ideen. Man schreibt sie {*groß|klein}.","Nomen haben ein {*Genus|Tempus}: maskulin, feminin oder neutrum.","{*Der, die, das|Ein, eine} sind bestimmte Artikel.","{*Verben|Adjektive} sagen, was jemand tut oder was geschieht.","{*Adjektive|Präpositionen} beschreiben, wie etwas ist.",
+    "{*Personalpronomen|Possessivpronomen} ersetzen ein Nomen: er, sie, es.","{Personalpronomen|*Possessivpronomen} zeigen, wem etwas gehört: mein, dein, sein.","{*Präpositionen|Artikel} zeigen, in welchem Verhältnis Dinge zueinander stehen: auf, neben, seit."] });
+HEFT.tempora.push(
+  { type:"label", id:"t27", title:"Der Zeitstrahl", prompt:"Welches Tempus gehört wohin? Tippe unten einen Begriff an und dann die passende Nummer im Bild.", diagram:"zeitstrahl" },
+  { type:"gap", id:"t28", title:"Merksätze zu den Tempora", prompt:"Ergänze die Merksätze. Tempora: Futur I, Perfekt, Präsens, Präteritum.", lines:[
+    "Was jetzt geschieht oder immer gilt, steht im [Präsens].","Vergangenes erzählt man schriftlich im [Präteritum].","Vergangenes erzählt man mündlich meist im [Perfekt].","Was noch geschehen wird, steht im [Futur I|Futur 1|Futur].","Das Perfekt bildet man mit haben oder [sein] und dem Partizip II.","Das Futur I bildet man mit [werden] und dem Infinitiv."] });
 </script>
 <script>// ================= INHALTE: Deutsch – Märchen und Grammatik =================
 // Märchentexte (gemeinfrei) stehen in maerchen.js. Alle Übungen und Merksätze sind selbst formuliert.
@@ -785,6 +861,11 @@ const CHAPTERS = [
     <tr><td>Verse</td><td>Spieglein, Spieglein an der Wand …</td></tr></table>
   <h3>4. Ort und Zeit</h3>
   <p>Du erfährst nie genau, wo und wann das Märchen spielt: „hinter den Bergen“, „in einem Wald“, „vor langer Zeit“.</p>
+  <h3>5. Eigenschaften von Figuren erkennen</h3>
+  <p>Eigenschaften sagen, <b>wie</b> eine Figur ist. Oft stehen sie nicht direkt im Text. Frage dich:</p>
+  <table class="tbl fintbl"><tr><td>Was <b>tut</b> sie?</td><td>Sie teilt ihr letztes Brot. → großzügig</td></tr><tr><td>Was <b>sagt</b> sie?</td><td>„Ich bin viel klüger als du!“ → hochmütig</td></tr><tr><td>Was <b>denkt</b> oder <b>fühlt</b> sie?</td><td>Das arme Tier tut ihm leid. → mitfühlend</td></tr></table>
+  <div class="box def"><b>So schreibst du es auf:</b> Der Dummling ist <em>mitfühlend</em> (Eigenschaft), <b>denn</b> er schützt die Ameisen vor seinen Brüdern (Beleg aus dem Text).</div>
+  <p><b>Nützliche Wörter:</b> mutig, hilfsbereit, großzügig, bescheiden, treu, klug, fromm – geizig, neidisch, habgierig, hochmütig, grausam, listig, faul.</p>
   <div class="box tip">💡 <b>Achtung:</b> Nicht jedes Märchen hat alle Merkmale! „Die Bienenkönigin“ beginnt zum Beispiel nicht mit „Es war einmal“. Prüfe jedes Merkmal und <b>belege es mit einer Textstelle</b>.</div>
   <h3>✍️ Ein Märchen schreiben</h3>
   <div class="split"><div class="tile"><b>Erst planen</b><ul><li>Welche Figuren kommen vor: gute Figuren und Gegenspieler?</li><li>Welche Prüfungen gibt es? Oft sind es drei.</li><li>Wer oder was hilft?</li><li>Wie geht es märchenhaft aus?</li></ul></div>
@@ -1162,8 +1243,8 @@ const CHAPTERS = [
   learn:`<h3>⭐ Das Wichtigste</h3>
   <div class="box sum"><ul>
     <li><b>Präpositionen</b> zeigen, in welchem Verhältnis Dinge zueinander stehen. Sie stehen meist <b>vor</b> einem Artikel, Nomen oder Pronomen.</li>
-    <li><b>Lokale Präpositionen</b> geben den Ort oder die Richtung an. Frage: <em>Wo? Wohin? Woher?</em></li>
-    <li><b>Temporale Präpositionen</b> geben die Zeit an. Frage: <em>Wann? Seit wann? Wie lange?</em></li>
+    <li><b>Lokale Präpositionen</b> beschreiben ein <b>örtliches Verhältnis</b>: Ort oder Richtung. Frage: <em>Wo? Wohin? Woher?</em></li>
+    <li><b>Temporale Präpositionen</b> beschreiben ein <b>zeitliches Verhältnis</b>. Frage: <em>Wann? Seit wann? Wie lange?</em></li>
     <li>Präpositionen <b>verändern ihre Form nicht</b>.</li>
   </ul></div>
   <h3>Lokale Präpositionen: Wo ist die Biene?</h3>
@@ -1211,11 +1292,11 @@ const CHAPTERS = [
     <li><b>Adjektive</b> beschreiben, <b>wie</b> etwas ist: der <em>kluge</em> Dummling. Man schreibt sie klein.</li>
     <li>Vor einem Nomen hat das Adjektiv den <b>gleichen Kasus</b> wie das Nomen: der grün<em>e</em> Fisch, mit dem grün<em>en</em> Fisch.</li>
     <li>Adjektive kann man vergleichen. Das heißt <b>Komparation</b>.</li>
-    <li>Es gibt drei Komparationsstufen: <b>Positiv</b>, <b>Komparativ</b> und <b>Superlativ</b>.</li>
+    <li>Es gibt drei Komparationsstufen: <b>Positiv</b> (Grundform), <b>Komparativ</b> (1. Steigerungsstufe) und <b>Superlativ</b> (2. Steigerungsstufe).</li>
   </ul></div>
   <div class="dg" data-d="stufen"></div>
   <table class="tbl fintbl"><tr><th>Stufe</th><th>Bildung</th><th>Beispiel</th></tr>
-    <tr><td>Positiv</td><td>einfache Form</td><td>klein</td></tr><tr><td>Komparativ</td><td>+ <em>er</em></td><td>klein<em>er</em></td></tr><tr><td>Superlativ</td><td>am … + <em>sten</em> / <em>esten</em></td><td><em>am</em> klein<em>sten</em></td></tr></table>
+    <tr><td>Positiv<br><small>Grundform</small></td><td>einfache Form</td><td>klein</td></tr><tr><td>Komparativ<br><small>1. Steigerungsstufe</small></td><td>+ <em>er</em></td><td>klein<em>er</em></td></tr><tr><td>Superlativ<br><small>2. Steigerungsstufe</small></td><td>am … + <em>sten</em> / <em>esten</em></td><td><em>am</em> klein<em>sten</em></td></tr></table>
   <h3>Wie oder als?</h3>
   <div class="box def"><b>Positiv + wie:</b> Tom ist so groß <em>wie</em> Lena. (gleich)<br><b>Komparativ + als:</b> Tom ist größer <em>als</em> Ben. (verschieden)</div>
   <h3>Besonderheiten</h3>
@@ -1240,9 +1321,9 @@ const CHAPTERS = [
       mc("Welches Adjektiv kann man nicht sinnvoll vergleichen?","tot","müde","reich","laut"),
       mc("Welche Form ist richtig?","am höchsten","am hochsten","am höhsten","am höhersten"),
       mc("„der jüngste Königssohn“ – Welche Stufe ist „jüngste“?","Superlativ","Komparativ","Positiv","Plural") ]} ],
-  cards:[["Adjektiv","Beschreibt, wie etwas ist. Wird kleingeschrieben."],["Komparation","Das Vergleichen von Adjektiven in drei Stufen"],["Positiv","Einfache Form: schön – „so schön wie“"],["Komparativ","Endung -er: schöner – „schöner als“"],["Superlativ","am … -sten: am schönsten"],["gut","besser – am besten"],["viel","mehr – am meisten"],["hoch","höher – am höchsten"],["nah","näher – am nächsten"],["als oder wie?","Komparativ + als, Positiv + wie"]],
+  cards:[["Adjektiv","Beschreibt, wie etwas ist. Wird kleingeschrieben."],["Komparation","Das Vergleichen von Adjektiven in drei Stufen"],["Positiv","Grundform: schön – „so schön wie“"],["Komparativ","1. Steigerungsstufe, Endung -er: schöner – „schöner als“"],["Superlativ","2. Steigerungsstufe, am … -sten: am schönsten"],["gut","besser – am besten"],["viel","mehr – am meisten"],["hoch","höher – am höchsten"],["nah","näher – am nächsten"],["als oder wie?","Komparativ + als, Positiv + wie"]],
   test:[
-    open("Nenne die drei Komparationsstufen.", [["positiv"],["komparativ"],["superlativ"]], "Positiv, Komparativ, Superlativ."),
+    open("Nenne die drei Komparationsstufen.", [["positiv","grundform"],["komparativ","1. steiger","1.steiger","1 steiger","erste steiger"],["superlativ","2. steiger","2.steiger","2 steiger","zweite steiger"]], "Positiv (Grundform), Komparativ (1. Steigerungsstufe), Superlativ (2. Steigerungsstufe)."),
     inn("Bilde den Komparativ zu „arm“.","ärmer"), inn("Bilde den Superlativ mit „am“ zu „gut“.","am besten","besten"), inn("Wie heißt der Positiv zu „höher“?","hoch"), inn("Ergänze: Der Bär ist stärker … der Fuchs.","als"),
     mc("Welche Stufe ist „am klügsten“?","Superlativ","Komparativ","Positiv","Singular"),
     mc("Welcher Satz ist richtig?","Lena ist so schnell wie Tom.","Lena ist so schnell als Tom.","Lena ist schneller wie Tom.","Lena ist am schneller als Tom."),
@@ -1258,7 +1339,7 @@ const CHAPTERS = [
     <li><b>Verben</b> sagen, was jemand tut oder was geschieht: laufen, schlafen, regnen.</li>
     <li>Der <b>Infinitiv</b> ist die Form im Wörterbuch. Er endet auf <em>-en</em> oder <em>-n</em>: geh<em>en</em>, zauber<em>n</em>.</li>
     <li>Im Satz steht das Verb in der <b>Personalform</b>: ich geh<em>e</em>, du geh<em>st</em>.</li>
-    <li>Das Bilden der Personalformen heißt <b>Konjugation</b>. Man <b>konjugiert</b> ein Verb.</li>
+    <li>Das Bilden der Personalformen heißt <b>Konjugation</b> (Beugung). Man <b>konjugiert</b> ein Verb.</li>
     <li>Die Personalform richtet sich nach <b>Person</b> (1., 2., 3.) und <b>Numerus</b> (Singular, Plural).</li>
   </ul></div>
   <h3>Stamm + Endung</h3>
@@ -1267,11 +1348,20 @@ const CHAPTERS = [
     <tr><td>1. Pers. Pl.: wir</td><td>lach<em>en</em></td><td>lauf<em>en</em></td><td>sind</td><td>haben</td></tr><tr><td>2. Pers. Pl.: ihr</td><td>lach<em>t</em></td><td>lauf<em>t</em></td><td>seid</td><td>habt</td></tr><tr><td>3. Pers. Pl.: sie</td><td>lach<em>en</em></td><td>lauf<em>en</em></td><td>sind</td><td>haben</td></tr></table></div>
   <div class="box def"><b>Regelmäßige Verben:</b> Der Stamm bleibt gleich: lachen – lachte – gelacht.<br><b>Unregelmäßige Verben:</b> Der Vokal im Stamm verändert sich: l<em>au</em>fen – l<em>ie</em>f – gel<em>au</em>fen, spr<em>e</em>chen – spr<em>a</em>ch – gespr<em>o</em>chen.</div>
   <div class="box def"><b>Achtung, Vokalwechsel im Präsens!</b> Bei einigen Verben wechselt der Stammvokal in der 2. und 3. Person Singular: ich spr<em>e</em>che → du spr<em>i</em>chst, er spr<em>i</em>cht; ich schl<em>a</em>fe → du schl<em>ä</em>fst, er schl<em>ä</em>ft.</div>
-  <h3>Der Imperativ</h3>
-  <p>Mit dem <b>Imperativ</b> forderst du jemanden auf oder bittest um etwas.</p>
-  <table class="tbl fintbl"><tr><td>Imperativ Singular</td><td>an eine Person, meist nur der Stamm: Lauf! Schreib!<br>Manchmal wird e zu i: geben → G<em>i</em>b! lesen → L<em>ie</em>s!</td></tr><tr><td>Imperativ Plural</td><td>an mehrere Personen, Stamm + <em>t</em>: Lauf<em>t</em>! Geb<em>t</em>!</td></tr></table>
   <div class="box tip">💡 <b>So bestimmst du eine Personalform:</b> Welches Personalpronomen passt? „Die Enten <em>tauchen</em>“ → <em>sie</em> tauchen → 3. Person Plural.</div>
-  <div class="box tip">💡 <b>seid oder seit?</b> Ihr sei<em>d</em> → Verb. Sei<em>t</em> gestern → temporale Präposition.</div>`,
+  <div class="box tip">💡 <b>seid oder seit?</b> Ihr sei<em>d</em> → Verb. Sei<em>t</em> gestern → temporale Präposition.</div>
+  <h3>Alle Wortarten auf einen Blick</h3>
+  <table class="tbl fintbl"><tr><th>Wortart</th><th>Merksatz</th><th>Beispiele</th></tr>
+    <tr><td>Artikel</td><td>begleitet ein Nomen und zeigt sein Genus: bestimmt oder unbestimmt</td><td>der, die, das · ein, eine</td></tr>
+    <tr><td>Nomen</td><td>bezeichnet Lebewesen, Dinge, Gefühle und Ideen; wird großgeschrieben</td><td>Biene, Schloss, Freude</td></tr>
+    <tr><td>Verb</td><td>sagt, was jemand tut oder was geschieht; man kann es konjugieren</td><td>suchen, regnen</td></tr>
+    <tr><td>Adjektiv</td><td>beschreibt, wie etwas ist; man kann es meist vergleichen</td><td>klug, klüger, am klügsten</td></tr>
+    <tr><td>Personalpronomen</td><td>ersetzt ein Nomen</td><td>ich, du, er, sie, es</td></tr>
+    <tr><td>Possessivpronomen</td><td>zeigt, wem etwas gehört</td><td>mein, dein, sein, ihr</td></tr>
+    <tr><td>Präposition</td><td>zeigt ein örtliches oder zeitliches Verhältnis</td><td>auf, neben, seit, um</td></tr></table>
+  <details class="check"><summary>Extra: Der Imperativ (steht nicht in der Übersicht zur Klassenarbeit)</summary>  <p>Mit dem <b>Imperativ</b> forderst du jemanden auf oder bittest um etwas.</p>
+  <table class="tbl fintbl"><tr><td>Imperativ Singular</td><td>an eine Person, meist nur der Stamm: Lauf! Schreib!<br>Manchmal wird e zu i: geben → G<em>i</em>b! lesen → L<em>ie</em>s!</td></tr><tr><td>Imperativ Plural</td><td>an mehrere Personen, Stamm + <em>t</em>: Lauf<em>t</em>! Geb<em>t</em>!</td></tr></table>
+</details>`,
   practice:[
     { type:"mark", id:"v1", title:"Verben finden", prompt:"Tippe alle Verben an.", lines:["Der Dummling *sucht seine Brüder.","Die Enten *tauchen und *holen den Schlüssel.","Das Mädchen *friert, aber es *teilt sein Brot.","Die Sterne *fallen vom Himmel und *glänzen."] },
     { type:"gap", id:"v2", title:"Konjugiere „helfen“ im Präsens", prompt:"Schreibe die passende Personalform in jede Lücke.", lines:["ich [helfe]","du [hilfst]","er / sie / es [hilft]","wir [helfen]","ihr [helft]","sie (Plural) [helfen]"] },
@@ -1291,7 +1381,7 @@ const CHAPTERS = [
       mc("„Wir freuen uns.“ – Welche Wortart ist „wir“?","Personalpronomen","Possessivpronomen","Artikel","Verb"),
       inn("Welche Wortart kann man konjugieren?","Verben","Verb","das Verb","die Verben") ]},
     { type:"gap", id:"v10", extra:true, title:"Personalform im Satz", prompt:"Setze das Verb im Präsens ein.", lines:["Die Hexe [liest] in einem Zauberbuch. (lesen)","Du [sprichst] mit dem Frosch. (sprechen)","Die Zwerge [tragen] Mützen. (tragen)","Ihr [fahrt] in der Kutsche. (fahren)","Der Riese [schläft] den ganzen Tag. (schlafen)","Ich [gebe] dir drei Wünsche. (geben)","Der König [isst] einen Apfel. (essen)","Du [nimmst] den Schlüssel. (nehmen)"] } ],
-  cards:[["Imperativ","Form für Aufforderungen und Bitten: Lauf! Lauft!"],["Imperativ Singular von „geben“","Gib!"],["Verb","Sagt, was jemand tut oder was geschieht."],["Infinitiv","Form im Wörterbuch, endet auf -en oder -n: gehen, zaubern"],["Personalform","Die veränderte Form im Satz: ich gehe, du gehst"],["Konjugation","Das Bilden der Personalformen eines Verbs"],["Personalform richtet sich nach …","Person (1., 2., 3.) und Numerus (Singular, Plural)"],["regelmäßiges Verb","Der Stamm bleibt gleich: lachen – lachte – gelacht"],["unregelmäßiges Verb","Der Vokal im Stamm verändert sich: laufen – lief – gelaufen"],["sein: ich, du, er","ich bin, du bist, er ist"],["seid oder seit?","ihr seid (Verb), seit gestern (Präposition)"]],
+  cards:[["Imperativ (extra)","Form für Aufforderungen und Bitten: Lauf! Lauft!"],["Imperativ Singular von „geben“ (extra)","Gib!"],["Verb","Sagt, was jemand tut oder was geschieht."],["Infinitiv","Form im Wörterbuch, endet auf -en oder -n: gehen, zaubern"],["Personalform","Die veränderte Form im Satz: ich gehe, du gehst"],["Konjugation","Das Bilden der Personalformen eines Verbs"],["Personalform richtet sich nach …","Person (1., 2., 3.) und Numerus (Singular, Plural)"],["regelmäßiges Verb","Der Stamm bleibt gleich: lachen – lachte – gelacht"],["unregelmäßiges Verb","Der Vokal im Stamm verändert sich: laufen – lief – gelaufen"],["sein: ich, du, er","ich bin, du bist, er ist"],["seid oder seit?","ihr seid (Verb), seit gestern (Präposition)"]],
   test:[
     inn("Konjugiere „vergessen“ im Präsens: du …","vergisst","du vergisst"), inn("Konjugiere „laufen“ im Präsens: er …","läuft","er läuft"), inn("Konjugiere „sein“ im Präsens: ihr …","seid","ihr seid"), inn("Konjugiere „geben“ im Präsens: du …","gibst","du gibst"), inn("Wie heißt der Fachbegriff für die Form „gehen“, die im Wörterbuch steht?","Infinitiv","der Infinitiv"),
     mc("Was heißt „ein Verb konjugieren“?","Die Personalformen bilden","Es großschreiben","Es mit einem Adjektiv vergleichen","Es durch ein Pronomen ersetzen"),
@@ -1311,6 +1401,8 @@ const CHAPTERS = [
     <li><b>Perfekt:</b> Es ist vorbei. So erzählt man meist <b>mündlich</b>. <em>Ich bin gegangen.</em></li>
     <li><b>Futur I:</b> Es wird noch geschehen. <em>Ich werde gehen.</em></li>
   </ul></div>
+  <h3>Der Zeitstrahl</h3>
+  <div class="dg" data-d="zeitstrahl"></div>
   <h3>So bildest du die Tempora</h3>
   <table class="tbl fintbl"><tr><th>Tempus</th><th>Bildung</th><th>Beispiele</th></tr>
     <tr><td>Präsens</td><td>Stamm + Endung</td><td>er sucht, sie geht</td></tr>
@@ -1413,6 +1505,7 @@ const FINAL_EXAM = {
   { title:"Märchenmerkmale", emoji:"🏰", ch:"maerchen", tasks:[
     P_(3, open("Nenne drei Märchenmerkmale.", CHAPTERS[0].test[1].keys, CHAPTERS[0].test[1].muster, 3)),
     { t:"sort", pts:3, q:"Welches Märchenmerkmal zeigt das Beispiel?", cats:[["z","magische Zahl"],["w","Zauber"],["f","Formel"]], items:[["sieben Raben","z"],["drei Federn","z"],["Es war einmal …","f"],["Und wenn sie nicht gestorben sind …","f"],["Ein Frosch wird zum Prinzen.","w"],["Der Spiegel kann sprechen.","w"]] },
+    P_(1, mc("Der König gab dem Bettler nichts, obwohl seine Kammern voll Gold waren. – Welche Eigenschaft hat der König?","geizig","großzügig","mutig","bescheiden")),
     P_(1, mc("Was ist typisch für Ort und Zeit im Märchen?","Sie sind unbestimmt","Sie werden genau angegeben","Es ist immer Winter in Berlin","Es ist immer heute")),
     { t:"sort", pts:3, q:"In welchen Handlungsbaustein gehört es?", cats:[["a","Anfang"],["h","Hauptteil"],["s","Schluss"]], items:[["Notlage der Hauptfigur","a"],["Streit in der Familie","a"],["Aufgaben und Prüfungen","h"],["Hilfe durch magische Wesen","h"],["Belohnung des Guten","s"],["Bestrafung des Bösen","s"]] },
     { t:"pick", pts:2, q:"Tippe das richtige Wort an.", lines:["Im Märchen siegt am Ende {*das Gute|das Böse}. Die Hauptfigur muss oft {Rechnungen|*Prüfungen} bestehen."] } ]},
@@ -1421,7 +1514,8 @@ const FINAL_EXAM = {
     P_(1, open("Warum helfen die Tiere dem Dummling bei den Aufgaben?", [["rett","schuetz","geholfen","half","hilf","dank","gut"]], "Weil er sie vorher vor seinen Brüdern geschützt hat.")),
     P_(1, mc("Woran erkennt die Bienenkönigin die jüngste Königstochter?","Am Honig auf ihrem Mund","An ihrer Krone","An ihrer Stimme","An einem Ring")),
     P_(1, open("Was geschieht mit dem, der eine Aufgabe nicht schafft?", [["stein"]], "Er wird zu Stein.")),
-    { t:"pick", pts:2, q:"Alte Sprache: Was bedeutet der Ausdruck heute?", lines:["„Er ward zu Stein“ heißt: Er {*wurde|warf} zu Stein.","„Er vermählte sich“ heißt: Er {verlief sich|*heiratete}."] } ]},
+    { t:"sort", pts:3, q:"Zu wem passt die Eigenschaft?", cats:[["d","Dummling"],["b","ältere Brüder"]], items:[["mitfühlend","d"],["bescheiden","d"],["hilfsbereit","d"],["hochmütig","b"],["grausam","b"],["spöttisch","b"]] },
+    P_(2, open("Nenne eine Eigenschaft des Dummlings und belege sie mit einer Stelle aus dem Märchen.", [["hilf","mitfuehl","gut","freundlich","lieb","friedlich","mutig","nett","mitleid","bescheiden"],["ameise","ente","biene","tier","brueder"]], "Der Dummling ist mitfühlend, denn er schützt die Ameisen, die Enten und die Bienen vor seinen Brüdern.")) ]},
   { title:"Sterntaler und Vergleich", emoji:"✨", ch:"sterntaler", tasks:[
     { t:"order", pts:2, q:"In welcher Reihenfolge verschenkt das Mädchen seine Sachen?", items:["Brot","Mütze","Leibchen","Röcklein","Hemdlein"] },
     { t:"sort", pts:3, q:"Zu welchem Märchen passt es?", cats:[["b","Bienenkönigin"],["s","Sterntaler"],["x","beide"]], items:[["Tiere helfen.","b"],["Es gibt drei Aufgaben.","b"],["Die Hauptfigur ist arm.","s"],["Es regnet Taler.","s"],["Das Gute wird belohnt.","x"],["Etwas Wunderbares geschieht.","x"]] },
@@ -1448,12 +1542,12 @@ const FINAL_EXAM = {
     P_(1, mc("„Ihr habt gewonnen.“ – Was ist „ihr“?","Personalpronomen","Possessivpronomen","Präposition","Artikel")) ]},
   { title:"Präpositionen", emoji:"🧭", ch:"praepositionen", tasks:[
     { t:"label", pts:4, q:"Schreibe zu jeder Nummer die passende Präposition.", diagram:"prep", items:["auf","unter","zwischen","hinter"] },
-    { t:"sort", pts:3, q:"Lokal oder temporal?", cats:[["l","lokal"],["t","temporal"]], items:[["im Wald","l"],["neben dem See","l"],["durch das Tor","l"],["um Mitternacht","t"],["seit gestern","t"],["nach dem Essen","t"]] },
+    { t:"sort", pts:3, q:"Lokal oder temporal?", cats:[["l","lokal (örtlich)"],["t","temporal (zeitlich)"]], items:[["im Wald","l"],["neben dem See","l"],["durch das Tor","l"],["um Mitternacht","t"],["seit gestern","t"],["nach dem Essen","t"]] },
     { t:"mark", pts:2, q:"Tippe die vier Präpositionen an.", lines:["*Nach dem Regen saß der Frosch *auf einem Stein *neben dem Brunnen *hinter dem Haus."] },
     P_(1, inn("Welche zwei Wörter stecken in „beim“?","bei dem")),
     P_(1, open("Mit welcher Frage prüfst du, ob eine Präposition temporal ist?", [["=wann","wie lange"]], "Wann?")) ]},
   { title:"Adjektive und Komparation", emoji:"🎨", ch:"adjektive", tasks:[
-    P_(3, open("Schreibe die Fachbegriffe für die drei Komparationsstufen auf.", [["positiv"],["komparativ"],["superlativ"]], "Positiv, Komparativ, Superlativ.")),
+    P_(3, open("Schreibe die Fachbegriffe für die drei Komparationsstufen auf.", [["positiv","grundform"],["komparativ","1. steiger","1.steiger","1 steiger","erste steiger"],["superlativ","2. steiger","2.steiger","2 steiger","zweite steiger"]], "Positiv (Grundform), Komparativ (1. Steigerungsstufe), Superlativ (2. Steigerungsstufe).")),
     { t:"gap", pts:3, q:"Setze die passenden Komparationsstufen ein.", lines:["Ein Hai ist [schwerer] als ein Hund, aber am [schwersten] ist der Wal. (schwer)","Mia ist [jünger] als Tom, aber am [jüngsten] ist Ben. (jung)","Tee ist [besser] als Saft, aber am [besten] ist Kakao. (gut)"] },
     { t:"sort", pts:3, q:"Bestimme die Komparationsstufe.", cats:[["p","Positiv"],["k","Komparativ"],["s","Superlativ"]], items:[["mehr","k"],["am kürzesten","s"],["dunkel","p"],["lieber","k"],["am meisten","s"],["reich","p"]] },
     { t:"pick", pts:2, q:"„Als“ oder „wie“?", lines:["Der Turm ist höher {*als|wie} das Haus. Das Haus ist so alt {als|*wie} der Turm."] },
@@ -1463,19 +1557,19 @@ const FINAL_EXAM = {
     P_(1, inn("Wie heißt der Infinitiv zu „er schläft“?","schlafen")),
     P_(1, mc("Bestimme die Personalform „du nimmst“.","2. Person Singular","3. Person Singular","2. Person Plural","1. Person Singular")),
     P_(1, mc("Wie nennt man das Bilden der Personalformen?","Konjugation","Komparation","Präposition","Numerus")),
-    { t:"sort", pts:3, q:"Bestimme die Wortart.", cats:[["n","Nomen"],["v","Verb"],["a","Adjektiv"],["p","Präposition"]], items:[["Freiheit","n"],["geholfen","v"],["klüger","a"],["zwischen","p"],["fliegt","v"],["mutig","a"]] } ]},
+    { t:"sort", pts:4, q:"Bestimme die Wortart: Die kluge Ente holt ihren Schlüssel aus dem See. Sie freut sich.", cats:[["r","Artikel"],["n","Nomen"],["v","Verb"],["a","Adjektiv"],["p","Personalpronomen"],["o","Possessivpronomen"],["x","Präposition"]], items:[["Die","r"],["Ente","n"],["holt","v"],["kluge","a"],["Sie","p"],["ihren","o"],["aus","x"],["See","n"]] } ]},
   { title:"Die Tempora", emoji:"⏳", ch:"tempora", tasks:[
     { t:"sort", pts:4, q:"Bestimme das Tempus.", cats:[["ps","Präsens"],["pt","Präteritum"],["pf","Perfekt"],["fu","Futur I"]], items:[["Sie liest.","ps"],["Ihr fahrt.","ps"],["Er kam.","pt"],["Wir lachten.","pt"],["Ich habe gesungen.","pf"],["Du bist gefallen.","pf"],["Es wird schneien.","fu"],["Sie werden siegen.","fu"]] },
     { t:"gap", pts:3, q:"Setze „Er geht“ in die anderen Tempora.", lines:["Präteritum: Er [ging].","Perfekt: Er [ist] [gegangen].","Futur I: Er [wird] [gehen]."] },
     { t:"gap", pts:5, q:"Setze die Infinitive in das angegebene Tempus.", lines:["Lena [liest] gern. (lesen, Präsens)","Gestern [fand] sie ein altes Buch. (finden, Präteritum)","Sie [erzählte] es Tom: (erzählen, Präteritum)","„Ich [habe] ein Geheimnis [entdeckt]. (entdecken, Perfekt)","Morgen [werde] ich dir alles [zeigen].“ (zeigen, Futur I)"] },
+    { t:"label", pts:4, q:"Der Zeitstrahl: Schreibe zu jeder Nummer das passende Tempus.", diagram:"zeitstrahl", items:["praeteritum","perfekt","praesens","futur"] },
     P_(1, mc("In welchem Tempus stehen Märchen?","Präteritum","Perfekt","Futur I","Präsens")),
-    { t:"pick", pts:2, q:"Merksätze: Tippe das Richtige an.", lines:["Das Perfekt bildet man mit haben oder sein und dem {Infinitiv|*Partizip II}. Das Futur I bildet man mit {*werden|haben} und dem Infinitiv."] } ]},
-  { title:"Groß- und Kleinschreibung", emoji:"🔠", ch:"grossklein", tasks:[
-    { t:"mark", pts:4, q:"Alles ist kleingeschrieben. Tippe die acht Wörter an, die man großschreiben muss.", lines:["*gestern sah *lena im *zoo einen *affen.","*er stahl ihr die *mütze und lachte vor *freude über seinen *streich."] },
-    { t:"gap", pts:3, gross:true, q:"Bilde Nomen mit einer passenden Endung. Schreibe sie mit Artikel auf.", lines:["dunkel → [die Dunkelheit]","ehrlich → [die Ehrlichkeit]","verletzen → [die Verletzung]"] },
-    { t:"sort", pts:2, q:"Welcher Begleiter steht vor dem Nomen?", cats:[["a","Artikel"],["p","Präposition"],["r","Pronomen"],["j","Adjektiv"]], items:[["dein Hund","r"],["bei Regen","p"],["die Maus","a"],["frisches Heu","j"]] } ]}
+    { t:"pick", pts:2, q:"Merksätze: Tippe das Richtige an.", lines:["Das Perfekt bildet man mit haben oder sein und dem {Infinitiv|*Partizip II}. Das Futur I bildet man mit {*werden|haben} und dem Infinitiv."] } ]}
   ]
 };
+// Reihenfolge wie in der Übersicht zur Klassenarbeit: erst Grammatikteil, dann Lesen
+{ const reihe = KLASSENARBEIT.teile.flatMap(t => t[1]); FINAL_EXAM.sections.sort((a, b) => reihe.indexOf(a.ch) - reihe.indexOf(b.ch)); }
+kapitelOrdnen(CHAPTERS);
 </script>
 <script>(function(){
 "use strict";
@@ -1766,6 +1860,20 @@ window.addEventListener("hashchange", route);
 
 function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""}">★</span>`).join(""); }
 
+// ================= Plan bis zur Klassenarbeit =================
+function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), st = pflicht(c).filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pflicht(c).length + 1 }; }
+function planHtml(){
+  const tage = dateNum(KLASSENARBEIT.datum) - today(); if(tage < 0) return "";
+  const teile = KLASSENARBEIT.teile.map(([name, ids]) => [name, ids.map(planRest)]), alle = teile.flatMap(t => t[1]);
+  const rest = alle.reduce((s, x) => s + x.n, 0), ges = alle.reduce((s, x) => s + x.alle, 0);
+  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
+  const heute = Math.max(0, P.plan.rest - rest), ziel = P.plan.ziel, dran = alle.find(x => x.n > 0);
+  const satz = tage === 0 ? "Heute ist es so weit. Du hast geübt – viel Erfolg! 🍀" : !dran ? "Du hast alle Stationen und Kapiteltests geschafft! Prüfe dich jetzt mit dem großen Abschlusstest." : heute >= ziel ? `Tagesziel geschafft: ${heute} von ${ziel} ✅ Wenn du magst, mach noch weiter.` : `Tagesziel: <b>${heute} von ${ziel}</b> Stationen geschafft`;
+  return `<section class="plan"><div class="planin"><div class="plankopf"><div><b>📅 ${esc(KLASSENARBEIT.titel)}</b><small>am ${KLASSENARBEIT.datum.split("-").reverse().join(".")}</small></div><div class="plantage">${tage === 0 ? "heute!" : `noch <b>${tage}</b> ${tage === 1 ? "Tag" : "Tage"}`}</div></div>
+    <p>${satz}</p><div class="planbar" role="img" aria-label="${ges - rest} von ${ges} geschafft"><i style="width:${Math.round((ges - rest) / ges * 100)}%"></i></div>
+    <a class="btn" href="#${dran ? dran.c.id + (dran.st ? ":practice" : ":test") : "abschlusstest"}">${dran ? (dran.st ? "Weiter: " : "Kapiteltest: ") + esc(dran.c.title) : "Zum Abschlusstest"} →</a>
+    <details><summary>Was kommt in der Klassenarbeit dran?</summary>${teile.map(([name, l]) => `<h4>${esc(name)}</h4><ul>${l.map(x => `<li><a href="#${x.c.id}">${x.n ? "⬜" : "✅"} ${esc(x.c.title)}</a><span>${x.n ? `noch ${x.n}` : "fertig"}</span></li>`).join("")}</ul>`).join("")}</details></div></section>`;
+}
 function renderHome(){
   current = null;
   const total = CHAPTERS.reduce((s,c)=>s+3,0);
@@ -1779,6 +1887,7 @@ function renderHome(){
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
     </div>
   </header>
+  ${planHtml()}
   <main class="grid" id="chapters"></main>
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
@@ -2338,7 +2447,7 @@ function renderTest(ch, c){
 }
 
 // ================= GROSSER ABSCHLUSSTEST =================
-const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v3";
+const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v4";
 var examTimer = null;
 const EXAM_TASKS = [];
 FINAL_EXAM.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => EXAM_TASKS.push(Object.assign({ sec: si, id: "s"+si+"t"+ti }, t))));

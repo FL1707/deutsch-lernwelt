@@ -39,6 +39,11 @@ const CHAPTERS = [
     <tr><td>Verse</td><td>Spieglein, Spieglein an der Wand …</td></tr></table>
   <h3>4. Ort und Zeit</h3>
   <p>Du erfährst nie genau, wo und wann das Märchen spielt: „hinter den Bergen“, „in einem Wald“, „vor langer Zeit“.</p>
+  <h3>5. Eigenschaften von Figuren erkennen</h3>
+  <p>Eigenschaften sagen, <b>wie</b> eine Figur ist. Oft stehen sie nicht direkt im Text. Frage dich:</p>
+  <table class="tbl fintbl"><tr><td>Was <b>tut</b> sie?</td><td>Sie teilt ihr letztes Brot. → großzügig</td></tr><tr><td>Was <b>sagt</b> sie?</td><td>„Ich bin viel klüger als du!“ → hochmütig</td></tr><tr><td>Was <b>denkt</b> oder <b>fühlt</b> sie?</td><td>Das arme Tier tut ihm leid. → mitfühlend</td></tr></table>
+  <div class="box def"><b>So schreibst du es auf:</b> Der Dummling ist <em>mitfühlend</em> (Eigenschaft), <b>denn</b> er schützt die Ameisen vor seinen Brüdern (Beleg aus dem Text).</div>
+  <p><b>Nützliche Wörter:</b> mutig, hilfsbereit, großzügig, bescheiden, treu, klug, fromm – geizig, neidisch, habgierig, hochmütig, grausam, listig, faul.</p>
   <div class="box tip">💡 <b>Achtung:</b> Nicht jedes Märchen hat alle Merkmale! „Die Bienenkönigin“ beginnt zum Beispiel nicht mit „Es war einmal“. Prüfe jedes Merkmal und <b>belege es mit einer Textstelle</b>.</div>
   <h3>✍️ Ein Märchen schreiben</h3>
   <div class="split"><div class="tile"><b>Erst planen</b><ul><li>Welche Figuren kommen vor: gute Figuren und Gegenspieler?</li><li>Welche Prüfungen gibt es? Oft sind es drei.</li><li>Wer oder was hilft?</li><li>Wie geht es märchenhaft aus?</li></ul></div>
@@ -416,8 +421,8 @@ const CHAPTERS = [
   learn:`<h3>⭐ Das Wichtigste</h3>
   <div class="box sum"><ul>
     <li><b>Präpositionen</b> zeigen, in welchem Verhältnis Dinge zueinander stehen. Sie stehen meist <b>vor</b> einem Artikel, Nomen oder Pronomen.</li>
-    <li><b>Lokale Präpositionen</b> geben den Ort oder die Richtung an. Frage: <em>Wo? Wohin? Woher?</em></li>
-    <li><b>Temporale Präpositionen</b> geben die Zeit an. Frage: <em>Wann? Seit wann? Wie lange?</em></li>
+    <li><b>Lokale Präpositionen</b> beschreiben ein <b>örtliches Verhältnis</b>: Ort oder Richtung. Frage: <em>Wo? Wohin? Woher?</em></li>
+    <li><b>Temporale Präpositionen</b> beschreiben ein <b>zeitliches Verhältnis</b>. Frage: <em>Wann? Seit wann? Wie lange?</em></li>
     <li>Präpositionen <b>verändern ihre Form nicht</b>.</li>
   </ul></div>
   <h3>Lokale Präpositionen: Wo ist die Biene?</h3>
@@ -465,11 +470,11 @@ const CHAPTERS = [
     <li><b>Adjektive</b> beschreiben, <b>wie</b> etwas ist: der <em>kluge</em> Dummling. Man schreibt sie klein.</li>
     <li>Vor einem Nomen hat das Adjektiv den <b>gleichen Kasus</b> wie das Nomen: der grün<em>e</em> Fisch, mit dem grün<em>en</em> Fisch.</li>
     <li>Adjektive kann man vergleichen. Das heißt <b>Komparation</b>.</li>
-    <li>Es gibt drei Komparationsstufen: <b>Positiv</b>, <b>Komparativ</b> und <b>Superlativ</b>.</li>
+    <li>Es gibt drei Komparationsstufen: <b>Positiv</b> (Grundform), <b>Komparativ</b> (1. Steigerungsstufe) und <b>Superlativ</b> (2. Steigerungsstufe).</li>
   </ul></div>
   <div class="dg" data-d="stufen"></div>
   <table class="tbl fintbl"><tr><th>Stufe</th><th>Bildung</th><th>Beispiel</th></tr>
-    <tr><td>Positiv</td><td>einfache Form</td><td>klein</td></tr><tr><td>Komparativ</td><td>+ <em>er</em></td><td>klein<em>er</em></td></tr><tr><td>Superlativ</td><td>am … + <em>sten</em> / <em>esten</em></td><td><em>am</em> klein<em>sten</em></td></tr></table>
+    <tr><td>Positiv<br><small>Grundform</small></td><td>einfache Form</td><td>klein</td></tr><tr><td>Komparativ<br><small>1. Steigerungsstufe</small></td><td>+ <em>er</em></td><td>klein<em>er</em></td></tr><tr><td>Superlativ<br><small>2. Steigerungsstufe</small></td><td>am … + <em>sten</em> / <em>esten</em></td><td><em>am</em> klein<em>sten</em></td></tr></table>
   <h3>Wie oder als?</h3>
   <div class="box def"><b>Positiv + wie:</b> Tom ist so groß <em>wie</em> Lena. (gleich)<br><b>Komparativ + als:</b> Tom ist größer <em>als</em> Ben. (verschieden)</div>
   <h3>Besonderheiten</h3>
@@ -494,9 +499,9 @@ const CHAPTERS = [
       mc("Welches Adjektiv kann man nicht sinnvoll vergleichen?","tot","müde","reich","laut"),
       mc("Welche Form ist richtig?","am höchsten","am hochsten","am höhsten","am höhersten"),
       mc("„der jüngste Königssohn“ – Welche Stufe ist „jüngste“?","Superlativ","Komparativ","Positiv","Plural") ]} ],
-  cards:[["Adjektiv","Beschreibt, wie etwas ist. Wird kleingeschrieben."],["Komparation","Das Vergleichen von Adjektiven in drei Stufen"],["Positiv","Einfache Form: schön – „so schön wie“"],["Komparativ","Endung -er: schöner – „schöner als“"],["Superlativ","am … -sten: am schönsten"],["gut","besser – am besten"],["viel","mehr – am meisten"],["hoch","höher – am höchsten"],["nah","näher – am nächsten"],["als oder wie?","Komparativ + als, Positiv + wie"]],
+  cards:[["Adjektiv","Beschreibt, wie etwas ist. Wird kleingeschrieben."],["Komparation","Das Vergleichen von Adjektiven in drei Stufen"],["Positiv","Grundform: schön – „so schön wie“"],["Komparativ","1. Steigerungsstufe, Endung -er: schöner – „schöner als“"],["Superlativ","2. Steigerungsstufe, am … -sten: am schönsten"],["gut","besser – am besten"],["viel","mehr – am meisten"],["hoch","höher – am höchsten"],["nah","näher – am nächsten"],["als oder wie?","Komparativ + als, Positiv + wie"]],
   test:[
-    open("Nenne die drei Komparationsstufen.", [["positiv"],["komparativ"],["superlativ"]], "Positiv, Komparativ, Superlativ."),
+    open("Nenne die drei Komparationsstufen.", [["positiv","grundform"],["komparativ","1. steiger","1.steiger","1 steiger","erste steiger"],["superlativ","2. steiger","2.steiger","2 steiger","zweite steiger"]], "Positiv (Grundform), Komparativ (1. Steigerungsstufe), Superlativ (2. Steigerungsstufe)."),
     inn("Bilde den Komparativ zu „arm“.","ärmer"), inn("Bilde den Superlativ mit „am“ zu „gut“.","am besten","besten"), inn("Wie heißt der Positiv zu „höher“?","hoch"), inn("Ergänze: Der Bär ist stärker … der Fuchs.","als"),
     mc("Welche Stufe ist „am klügsten“?","Superlativ","Komparativ","Positiv","Singular"),
     mc("Welcher Satz ist richtig?","Lena ist so schnell wie Tom.","Lena ist so schnell als Tom.","Lena ist schneller wie Tom.","Lena ist am schneller als Tom."),
@@ -512,7 +517,7 @@ const CHAPTERS = [
     <li><b>Verben</b> sagen, was jemand tut oder was geschieht: laufen, schlafen, regnen.</li>
     <li>Der <b>Infinitiv</b> ist die Form im Wörterbuch. Er endet auf <em>-en</em> oder <em>-n</em>: geh<em>en</em>, zauber<em>n</em>.</li>
     <li>Im Satz steht das Verb in der <b>Personalform</b>: ich geh<em>e</em>, du geh<em>st</em>.</li>
-    <li>Das Bilden der Personalformen heißt <b>Konjugation</b>. Man <b>konjugiert</b> ein Verb.</li>
+    <li>Das Bilden der Personalformen heißt <b>Konjugation</b> (Beugung). Man <b>konjugiert</b> ein Verb.</li>
     <li>Die Personalform richtet sich nach <b>Person</b> (1., 2., 3.) und <b>Numerus</b> (Singular, Plural).</li>
   </ul></div>
   <h3>Stamm + Endung</h3>
@@ -521,11 +526,20 @@ const CHAPTERS = [
     <tr><td>1. Pers. Pl.: wir</td><td>lach<em>en</em></td><td>lauf<em>en</em></td><td>sind</td><td>haben</td></tr><tr><td>2. Pers. Pl.: ihr</td><td>lach<em>t</em></td><td>lauf<em>t</em></td><td>seid</td><td>habt</td></tr><tr><td>3. Pers. Pl.: sie</td><td>lach<em>en</em></td><td>lauf<em>en</em></td><td>sind</td><td>haben</td></tr></table></div>
   <div class="box def"><b>Regelmäßige Verben:</b> Der Stamm bleibt gleich: lachen – lachte – gelacht.<br><b>Unregelmäßige Verben:</b> Der Vokal im Stamm verändert sich: l<em>au</em>fen – l<em>ie</em>f – gel<em>au</em>fen, spr<em>e</em>chen – spr<em>a</em>ch – gespr<em>o</em>chen.</div>
   <div class="box def"><b>Achtung, Vokalwechsel im Präsens!</b> Bei einigen Verben wechselt der Stammvokal in der 2. und 3. Person Singular: ich spr<em>e</em>che → du spr<em>i</em>chst, er spr<em>i</em>cht; ich schl<em>a</em>fe → du schl<em>ä</em>fst, er schl<em>ä</em>ft.</div>
-  <h3>Der Imperativ</h3>
-  <p>Mit dem <b>Imperativ</b> forderst du jemanden auf oder bittest um etwas.</p>
-  <table class="tbl fintbl"><tr><td>Imperativ Singular</td><td>an eine Person, meist nur der Stamm: Lauf! Schreib!<br>Manchmal wird e zu i: geben → G<em>i</em>b! lesen → L<em>ie</em>s!</td></tr><tr><td>Imperativ Plural</td><td>an mehrere Personen, Stamm + <em>t</em>: Lauf<em>t</em>! Geb<em>t</em>!</td></tr></table>
   <div class="box tip">💡 <b>So bestimmst du eine Personalform:</b> Welches Personalpronomen passt? „Die Enten <em>tauchen</em>“ → <em>sie</em> tauchen → 3. Person Plural.</div>
-  <div class="box tip">💡 <b>seid oder seit?</b> Ihr sei<em>d</em> → Verb. Sei<em>t</em> gestern → temporale Präposition.</div>`,
+  <div class="box tip">💡 <b>seid oder seit?</b> Ihr sei<em>d</em> → Verb. Sei<em>t</em> gestern → temporale Präposition.</div>
+  <h3>Alle Wortarten auf einen Blick</h3>
+  <table class="tbl fintbl"><tr><th>Wortart</th><th>Merksatz</th><th>Beispiele</th></tr>
+    <tr><td>Artikel</td><td>begleitet ein Nomen und zeigt sein Genus: bestimmt oder unbestimmt</td><td>der, die, das · ein, eine</td></tr>
+    <tr><td>Nomen</td><td>bezeichnet Lebewesen, Dinge, Gefühle und Ideen; wird großgeschrieben</td><td>Biene, Schloss, Freude</td></tr>
+    <tr><td>Verb</td><td>sagt, was jemand tut oder was geschieht; man kann es konjugieren</td><td>suchen, regnen</td></tr>
+    <tr><td>Adjektiv</td><td>beschreibt, wie etwas ist; man kann es meist vergleichen</td><td>klug, klüger, am klügsten</td></tr>
+    <tr><td>Personalpronomen</td><td>ersetzt ein Nomen</td><td>ich, du, er, sie, es</td></tr>
+    <tr><td>Possessivpronomen</td><td>zeigt, wem etwas gehört</td><td>mein, dein, sein, ihr</td></tr>
+    <tr><td>Präposition</td><td>zeigt ein örtliches oder zeitliches Verhältnis</td><td>auf, neben, seit, um</td></tr></table>
+  <details class="check"><summary>Extra: Der Imperativ (steht nicht in der Übersicht zur Klassenarbeit)</summary>  <p>Mit dem <b>Imperativ</b> forderst du jemanden auf oder bittest um etwas.</p>
+  <table class="tbl fintbl"><tr><td>Imperativ Singular</td><td>an eine Person, meist nur der Stamm: Lauf! Schreib!<br>Manchmal wird e zu i: geben → G<em>i</em>b! lesen → L<em>ie</em>s!</td></tr><tr><td>Imperativ Plural</td><td>an mehrere Personen, Stamm + <em>t</em>: Lauf<em>t</em>! Geb<em>t</em>!</td></tr></table>
+</details>`,
   practice:[
     { type:"mark", id:"v1", title:"Verben finden", prompt:"Tippe alle Verben an.", lines:["Der Dummling *sucht seine Brüder.","Die Enten *tauchen und *holen den Schlüssel.","Das Mädchen *friert, aber es *teilt sein Brot.","Die Sterne *fallen vom Himmel und *glänzen."] },
     { type:"gap", id:"v2", title:"Konjugiere „helfen“ im Präsens", prompt:"Schreibe die passende Personalform in jede Lücke.", lines:["ich [helfe]","du [hilfst]","er / sie / es [hilft]","wir [helfen]","ihr [helft]","sie (Plural) [helfen]"] },
@@ -545,7 +559,7 @@ const CHAPTERS = [
       mc("„Wir freuen uns.“ – Welche Wortart ist „wir“?","Personalpronomen","Possessivpronomen","Artikel","Verb"),
       inn("Welche Wortart kann man konjugieren?","Verben","Verb","das Verb","die Verben") ]},
     { type:"gap", id:"v10", extra:true, title:"Personalform im Satz", prompt:"Setze das Verb im Präsens ein.", lines:["Die Hexe [liest] in einem Zauberbuch. (lesen)","Du [sprichst] mit dem Frosch. (sprechen)","Die Zwerge [tragen] Mützen. (tragen)","Ihr [fahrt] in der Kutsche. (fahren)","Der Riese [schläft] den ganzen Tag. (schlafen)","Ich [gebe] dir drei Wünsche. (geben)","Der König [isst] einen Apfel. (essen)","Du [nimmst] den Schlüssel. (nehmen)"] } ],
-  cards:[["Imperativ","Form für Aufforderungen und Bitten: Lauf! Lauft!"],["Imperativ Singular von „geben“","Gib!"],["Verb","Sagt, was jemand tut oder was geschieht."],["Infinitiv","Form im Wörterbuch, endet auf -en oder -n: gehen, zaubern"],["Personalform","Die veränderte Form im Satz: ich gehe, du gehst"],["Konjugation","Das Bilden der Personalformen eines Verbs"],["Personalform richtet sich nach …","Person (1., 2., 3.) und Numerus (Singular, Plural)"],["regelmäßiges Verb","Der Stamm bleibt gleich: lachen – lachte – gelacht"],["unregelmäßiges Verb","Der Vokal im Stamm verändert sich: laufen – lief – gelaufen"],["sein: ich, du, er","ich bin, du bist, er ist"],["seid oder seit?","ihr seid (Verb), seit gestern (Präposition)"]],
+  cards:[["Imperativ (extra)","Form für Aufforderungen und Bitten: Lauf! Lauft!"],["Imperativ Singular von „geben“ (extra)","Gib!"],["Verb","Sagt, was jemand tut oder was geschieht."],["Infinitiv","Form im Wörterbuch, endet auf -en oder -n: gehen, zaubern"],["Personalform","Die veränderte Form im Satz: ich gehe, du gehst"],["Konjugation","Das Bilden der Personalformen eines Verbs"],["Personalform richtet sich nach …","Person (1., 2., 3.) und Numerus (Singular, Plural)"],["regelmäßiges Verb","Der Stamm bleibt gleich: lachen – lachte – gelacht"],["unregelmäßiges Verb","Der Vokal im Stamm verändert sich: laufen – lief – gelaufen"],["sein: ich, du, er","ich bin, du bist, er ist"],["seid oder seit?","ihr seid (Verb), seit gestern (Präposition)"]],
   test:[
     inn("Konjugiere „vergessen“ im Präsens: du …","vergisst","du vergisst"), inn("Konjugiere „laufen“ im Präsens: er …","läuft","er läuft"), inn("Konjugiere „sein“ im Präsens: ihr …","seid","ihr seid"), inn("Konjugiere „geben“ im Präsens: du …","gibst","du gibst"), inn("Wie heißt der Fachbegriff für die Form „gehen“, die im Wörterbuch steht?","Infinitiv","der Infinitiv"),
     mc("Was heißt „ein Verb konjugieren“?","Die Personalformen bilden","Es großschreiben","Es mit einem Adjektiv vergleichen","Es durch ein Pronomen ersetzen"),
@@ -565,6 +579,8 @@ const CHAPTERS = [
     <li><b>Perfekt:</b> Es ist vorbei. So erzählt man meist <b>mündlich</b>. <em>Ich bin gegangen.</em></li>
     <li><b>Futur I:</b> Es wird noch geschehen. <em>Ich werde gehen.</em></li>
   </ul></div>
+  <h3>Der Zeitstrahl</h3>
+  <div class="dg" data-d="zeitstrahl"></div>
   <h3>So bildest du die Tempora</h3>
   <table class="tbl fintbl"><tr><th>Tempus</th><th>Bildung</th><th>Beispiele</th></tr>
     <tr><td>Präsens</td><td>Stamm + Endung</td><td>er sucht, sie geht</td></tr>
@@ -667,6 +683,7 @@ const FINAL_EXAM = {
   { title:"Märchenmerkmale", emoji:"🏰", ch:"maerchen", tasks:[
     P_(3, open("Nenne drei Märchenmerkmale.", CHAPTERS[0].test[1].keys, CHAPTERS[0].test[1].muster, 3)),
     { t:"sort", pts:3, q:"Welches Märchenmerkmal zeigt das Beispiel?", cats:[["z","magische Zahl"],["w","Zauber"],["f","Formel"]], items:[["sieben Raben","z"],["drei Federn","z"],["Es war einmal …","f"],["Und wenn sie nicht gestorben sind …","f"],["Ein Frosch wird zum Prinzen.","w"],["Der Spiegel kann sprechen.","w"]] },
+    P_(1, mc("Der König gab dem Bettler nichts, obwohl seine Kammern voll Gold waren. – Welche Eigenschaft hat der König?","geizig","großzügig","mutig","bescheiden")),
     P_(1, mc("Was ist typisch für Ort und Zeit im Märchen?","Sie sind unbestimmt","Sie werden genau angegeben","Es ist immer Winter in Berlin","Es ist immer heute")),
     { t:"sort", pts:3, q:"In welchen Handlungsbaustein gehört es?", cats:[["a","Anfang"],["h","Hauptteil"],["s","Schluss"]], items:[["Notlage der Hauptfigur","a"],["Streit in der Familie","a"],["Aufgaben und Prüfungen","h"],["Hilfe durch magische Wesen","h"],["Belohnung des Guten","s"],["Bestrafung des Bösen","s"]] },
     { t:"pick", pts:2, q:"Tippe das richtige Wort an.", lines:["Im Märchen siegt am Ende {*das Gute|das Böse}. Die Hauptfigur muss oft {Rechnungen|*Prüfungen} bestehen."] } ]},
@@ -675,7 +692,8 @@ const FINAL_EXAM = {
     P_(1, open("Warum helfen die Tiere dem Dummling bei den Aufgaben?", [["rett","schuetz","geholfen","half","hilf","dank","gut"]], "Weil er sie vorher vor seinen Brüdern geschützt hat.")),
     P_(1, mc("Woran erkennt die Bienenkönigin die jüngste Königstochter?","Am Honig auf ihrem Mund","An ihrer Krone","An ihrer Stimme","An einem Ring")),
     P_(1, open("Was geschieht mit dem, der eine Aufgabe nicht schafft?", [["stein"]], "Er wird zu Stein.")),
-    { t:"pick", pts:2, q:"Alte Sprache: Was bedeutet der Ausdruck heute?", lines:["„Er ward zu Stein“ heißt: Er {*wurde|warf} zu Stein.","„Er vermählte sich“ heißt: Er {verlief sich|*heiratete}."] } ]},
+    { t:"sort", pts:3, q:"Zu wem passt die Eigenschaft?", cats:[["d","Dummling"],["b","ältere Brüder"]], items:[["mitfühlend","d"],["bescheiden","d"],["hilfsbereit","d"],["hochmütig","b"],["grausam","b"],["spöttisch","b"]] },
+    P_(2, open("Nenne eine Eigenschaft des Dummlings und belege sie mit einer Stelle aus dem Märchen.", [["hilf","mitfuehl","gut","freundlich","lieb","friedlich","mutig","nett","mitleid","bescheiden"],["ameise","ente","biene","tier","brueder"]], "Der Dummling ist mitfühlend, denn er schützt die Ameisen, die Enten und die Bienen vor seinen Brüdern.")) ]},
   { title:"Sterntaler und Vergleich", emoji:"✨", ch:"sterntaler", tasks:[
     { t:"order", pts:2, q:"In welcher Reihenfolge verschenkt das Mädchen seine Sachen?", items:["Brot","Mütze","Leibchen","Röcklein","Hemdlein"] },
     { t:"sort", pts:3, q:"Zu welchem Märchen passt es?", cats:[["b","Bienenkönigin"],["s","Sterntaler"],["x","beide"]], items:[["Tiere helfen.","b"],["Es gibt drei Aufgaben.","b"],["Die Hauptfigur ist arm.","s"],["Es regnet Taler.","s"],["Das Gute wird belohnt.","x"],["Etwas Wunderbares geschieht.","x"]] },
@@ -702,12 +720,12 @@ const FINAL_EXAM = {
     P_(1, mc("„Ihr habt gewonnen.“ – Was ist „ihr“?","Personalpronomen","Possessivpronomen","Präposition","Artikel")) ]},
   { title:"Präpositionen", emoji:"🧭", ch:"praepositionen", tasks:[
     { t:"label", pts:4, q:"Schreibe zu jeder Nummer die passende Präposition.", diagram:"prep", items:["auf","unter","zwischen","hinter"] },
-    { t:"sort", pts:3, q:"Lokal oder temporal?", cats:[["l","lokal"],["t","temporal"]], items:[["im Wald","l"],["neben dem See","l"],["durch das Tor","l"],["um Mitternacht","t"],["seit gestern","t"],["nach dem Essen","t"]] },
+    { t:"sort", pts:3, q:"Lokal oder temporal?", cats:[["l","lokal (örtlich)"],["t","temporal (zeitlich)"]], items:[["im Wald","l"],["neben dem See","l"],["durch das Tor","l"],["um Mitternacht","t"],["seit gestern","t"],["nach dem Essen","t"]] },
     { t:"mark", pts:2, q:"Tippe die vier Präpositionen an.", lines:["*Nach dem Regen saß der Frosch *auf einem Stein *neben dem Brunnen *hinter dem Haus."] },
     P_(1, inn("Welche zwei Wörter stecken in „beim“?","bei dem")),
     P_(1, open("Mit welcher Frage prüfst du, ob eine Präposition temporal ist?", [["=wann","wie lange"]], "Wann?")) ]},
   { title:"Adjektive und Komparation", emoji:"🎨", ch:"adjektive", tasks:[
-    P_(3, open("Schreibe die Fachbegriffe für die drei Komparationsstufen auf.", [["positiv"],["komparativ"],["superlativ"]], "Positiv, Komparativ, Superlativ.")),
+    P_(3, open("Schreibe die Fachbegriffe für die drei Komparationsstufen auf.", [["positiv","grundform"],["komparativ","1. steiger","1.steiger","1 steiger","erste steiger"],["superlativ","2. steiger","2.steiger","2 steiger","zweite steiger"]], "Positiv (Grundform), Komparativ (1. Steigerungsstufe), Superlativ (2. Steigerungsstufe).")),
     { t:"gap", pts:3, q:"Setze die passenden Komparationsstufen ein.", lines:["Ein Hai ist [schwerer] als ein Hund, aber am [schwersten] ist der Wal. (schwer)","Mia ist [jünger] als Tom, aber am [jüngsten] ist Ben. (jung)","Tee ist [besser] als Saft, aber am [besten] ist Kakao. (gut)"] },
     { t:"sort", pts:3, q:"Bestimme die Komparationsstufe.", cats:[["p","Positiv"],["k","Komparativ"],["s","Superlativ"]], items:[["mehr","k"],["am kürzesten","s"],["dunkel","p"],["lieber","k"],["am meisten","s"],["reich","p"]] },
     { t:"pick", pts:2, q:"„Als“ oder „wie“?", lines:["Der Turm ist höher {*als|wie} das Haus. Das Haus ist so alt {als|*wie} der Turm."] },
@@ -717,16 +735,16 @@ const FINAL_EXAM = {
     P_(1, inn("Wie heißt der Infinitiv zu „er schläft“?","schlafen")),
     P_(1, mc("Bestimme die Personalform „du nimmst“.","2. Person Singular","3. Person Singular","2. Person Plural","1. Person Singular")),
     P_(1, mc("Wie nennt man das Bilden der Personalformen?","Konjugation","Komparation","Präposition","Numerus")),
-    { t:"sort", pts:3, q:"Bestimme die Wortart.", cats:[["n","Nomen"],["v","Verb"],["a","Adjektiv"],["p","Präposition"]], items:[["Freiheit","n"],["geholfen","v"],["klüger","a"],["zwischen","p"],["fliegt","v"],["mutig","a"]] } ]},
+    { t:"sort", pts:4, q:"Bestimme die Wortart: Die kluge Ente holt ihren Schlüssel aus dem See. Sie freut sich.", cats:[["r","Artikel"],["n","Nomen"],["v","Verb"],["a","Adjektiv"],["p","Personalpronomen"],["o","Possessivpronomen"],["x","Präposition"]], items:[["Die","r"],["Ente","n"],["holt","v"],["kluge","a"],["Sie","p"],["ihren","o"],["aus","x"],["See","n"]] } ]},
   { title:"Die Tempora", emoji:"⏳", ch:"tempora", tasks:[
     { t:"sort", pts:4, q:"Bestimme das Tempus.", cats:[["ps","Präsens"],["pt","Präteritum"],["pf","Perfekt"],["fu","Futur I"]], items:[["Sie liest.","ps"],["Ihr fahrt.","ps"],["Er kam.","pt"],["Wir lachten.","pt"],["Ich habe gesungen.","pf"],["Du bist gefallen.","pf"],["Es wird schneien.","fu"],["Sie werden siegen.","fu"]] },
     { t:"gap", pts:3, q:"Setze „Er geht“ in die anderen Tempora.", lines:["Präteritum: Er [ging].","Perfekt: Er [ist] [gegangen].","Futur I: Er [wird] [gehen]."] },
     { t:"gap", pts:5, q:"Setze die Infinitive in das angegebene Tempus.", lines:["Lena [liest] gern. (lesen, Präsens)","Gestern [fand] sie ein altes Buch. (finden, Präteritum)","Sie [erzählte] es Tom: (erzählen, Präteritum)","„Ich [habe] ein Geheimnis [entdeckt]. (entdecken, Perfekt)","Morgen [werde] ich dir alles [zeigen].“ (zeigen, Futur I)"] },
+    { t:"label", pts:4, q:"Der Zeitstrahl: Schreibe zu jeder Nummer das passende Tempus.", diagram:"zeitstrahl", items:["praeteritum","perfekt","praesens","futur"] },
     P_(1, mc("In welchem Tempus stehen Märchen?","Präteritum","Perfekt","Futur I","Präsens")),
-    { t:"pick", pts:2, q:"Merksätze: Tippe das Richtige an.", lines:["Das Perfekt bildet man mit haben oder sein und dem {Infinitiv|*Partizip II}. Das Futur I bildet man mit {*werden|haben} und dem Infinitiv."] } ]},
-  { title:"Groß- und Kleinschreibung", emoji:"🔠", ch:"grossklein", tasks:[
-    { t:"mark", pts:4, q:"Alles ist kleingeschrieben. Tippe die acht Wörter an, die man großschreiben muss.", lines:["*gestern sah *lena im *zoo einen *affen.","*er stahl ihr die *mütze und lachte vor *freude über seinen *streich."] },
-    { t:"gap", pts:3, gross:true, q:"Bilde Nomen mit einer passenden Endung. Schreibe sie mit Artikel auf.", lines:["dunkel → [die Dunkelheit]","ehrlich → [die Ehrlichkeit]","verletzen → [die Verletzung]"] },
-    { t:"sort", pts:2, q:"Welcher Begleiter steht vor dem Nomen?", cats:[["a","Artikel"],["p","Präposition"],["r","Pronomen"],["j","Adjektiv"]], items:[["dein Hund","r"],["bei Regen","p"],["die Maus","a"],["frisches Heu","j"]] } ]}
+    { t:"pick", pts:2, q:"Merksätze: Tippe das Richtige an.", lines:["Das Perfekt bildet man mit haben oder sein und dem {Infinitiv|*Partizip II}. Das Futur I bildet man mit {*werden|haben} und dem Infinitiv."] } ]}
   ]
 };
+// Reihenfolge wie in der Übersicht zur Klassenarbeit: erst Grammatikteil, dann Lesen
+{ const reihe = KLASSENARBEIT.teile.flatMap(t => t[1]); FINAL_EXAM.sections.sort((a, b) => reihe.indexOf(a.ch) - reihe.indexOf(b.ch)); }
+kapitelOrdnen(CHAPTERS);

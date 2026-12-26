@@ -287,6 +287,20 @@ window.addEventListener("hashchange", route);
 
 function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""}">★</span>`).join(""); }
 
+// ================= Plan bis zur Klassenarbeit =================
+function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), st = pflicht(c).filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pflicht(c).length + 1 }; }
+function planHtml(){
+  const tage = dateNum(KLASSENARBEIT.datum) - today(); if(tage < 0) return "";
+  const teile = KLASSENARBEIT.teile.map(([name, ids]) => [name, ids.map(planRest)]), alle = teile.flatMap(t => t[1]);
+  const rest = alle.reduce((s, x) => s + x.n, 0), ges = alle.reduce((s, x) => s + x.alle, 0);
+  if(!P.plan || P.plan.d !== today()){ P.plan = { d:today(), rest, ziel:Math.min(15, Math.ceil(rest / Math.max(1, tage))) }; save(); }
+  const heute = Math.max(0, P.plan.rest - rest), ziel = P.plan.ziel, dran = alle.find(x => x.n > 0);
+  const satz = tage === 0 ? "Heute ist es so weit. Du hast geübt – viel Erfolg! 🍀" : !dran ? "Du hast alle Stationen und Kapiteltests geschafft! Prüfe dich jetzt mit dem großen Abschlusstest." : heute >= ziel ? `Tagesziel geschafft: ${heute} von ${ziel} ✅ Wenn du magst, mach noch weiter.` : `Tagesziel: <b>${heute} von ${ziel}</b> Stationen geschafft`;
+  return `<section class="plan"><div class="planin"><div class="plankopf"><div><b>📅 ${esc(KLASSENARBEIT.titel)}</b><small>am ${KLASSENARBEIT.datum.split("-").reverse().join(".")}</small></div><div class="plantage">${tage === 0 ? "heute!" : `noch <b>${tage}</b> ${tage === 1 ? "Tag" : "Tage"}`}</div></div>
+    <p>${satz}</p><div class="planbar" role="img" aria-label="${ges - rest} von ${ges} geschafft"><i style="width:${Math.round((ges - rest) / ges * 100)}%"></i></div>
+    <a class="btn" href="#${dran ? dran.c.id + (dran.st ? ":practice" : ":test") : "abschlusstest"}">${dran ? (dran.st ? "Weiter: " : "Kapiteltest: ") + esc(dran.c.title) : "Zum Abschlusstest"} →</a>
+    <details><summary>Was kommt in der Klassenarbeit dran?</summary>${teile.map(([name, l]) => `<h4>${esc(name)}</h4><ul>${l.map(x => `<li><a href="#${x.c.id}">${x.n ? "⬜" : "✅"} ${esc(x.c.title)}</a><span>${x.n ? `noch ${x.n}` : "fertig"}</span></li>`).join("")}</ul>`).join("")}</details></div></section>`;
+}
 function renderHome(){
   current = null;
   const total = CHAPTERS.reduce((s,c)=>s+3,0);
@@ -300,6 +314,7 @@ function renderHome(){
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
     </div>
   </header>
+  ${planHtml()}
   <main class="grid" id="chapters"></main>
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
@@ -761,7 +776,7 @@ function renderTest(ch, c){
 }
 
 // ================= GROSSER ABSCHLUSSTEST =================
-const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v3";
+const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v4";
 var examTimer = null;
 const EXAM_TASKS = [];
 FINAL_EXAM.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => EXAM_TASKS.push(Object.assign({ sec: si, id: "s"+si+"t"+ti }, t))));

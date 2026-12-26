@@ -147,7 +147,7 @@ const DRILLS = {
   komp: () => { const a = rnd(ADJ);
     return Math.random() < .5 ? { t:"in", q:`Bilde den Komparativ zu „${a[0]}“.`, a:[a[1]] } : { t:"in", q:`Bilde den Superlativ mit „am“ zu „${a[0]}“.`, a:["am " + a[2], a[2]] }; },
   stufe: () => { const a = rnd(ADJ), k = Math.floor(Math.random()*3);
-    return { t:"mc", q:`Welche Komparationsstufe ist „${k === 2 ? "am " + a[2] : a[k]}“?`, opts:["Positiv","Komparativ","Superlativ"], a:k }; },
+    return { t:"mc", q:`Welche Komparationsstufe ist „${k === 2 ? "am " + a[2] : a[k]}“?`, opts:["Positiv (Grundform)","Komparativ (1. Steigerungsstufe)","Superlativ (2. Steigerungsstufe)"], a:k }; },
   genus: () => { const n = rnd(NOMEN), k = Math.floor(Math.random()*3), gs = ["m","f","n"];
     return k === 0 ? { t:"mc", q:`Welches Genus hat das Nomen „${n.w}“?`, opts:gs.map(g => GEN[g]), a:gs.indexOf(n.g) }
          : k === 1 ? { t:"in", q:`Setze den bestimmten Artikel (Singular) ein: … ${n.w}`, a:[ART[n.g], ART[n.g] + " " + n.w] }

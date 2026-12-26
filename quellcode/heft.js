@@ -64,14 +64,18 @@ tempora:[
   { type:"gap", id:"t26", heft:"S. 48, Aufgabe 1b bis 3 (Teste dich!)", title:"Teste dich: alle Tempora", prompt:"Setze die Infinitive in das angegebene Tempus.", lines:["„Unser Aquarium braucht neue Tierpfleger.“ Dieser Satz steht im [Präsens].","Ein Junge [sah] das Plakat. (sehen, Präteritum)","Er [schrieb] einen Brief: (schreiben, Präteritum)","„Ich [habe] schon drei Bücher über Haie [gelesen]. (lesen, Perfekt)","Ich [bin] elf Jahre alt und [kann] gut schwimmen.“ (sein und können, Präsens)","Der Direktor [antwortete] sofort: (antworten, Präteritum)","„Du [wirst] die Pinguine [füttern].“ (füttern, Futur I)","Am nächsten Tag [kam] der Junge pünktlich. (kommen, Präteritum)"] } ]
 };
 // Reihenfolge der Pflichtübungen. Alles andere steht bei den Zusatzübungen.
+// Pflichtstationen in dieser Reihenfolge – nach der Übersicht zur Klassenarbeit. Alles andere ist Zusatzübung.
 const PFLICHT = {
-  nomen:["n9","n10","n11","n12","n2","n3","n13","n14","n15","n4","n5"],
+  nomen:["n9","n10","n11","n12","n2","n3","n13","n14","n15","n16","n5","n4"],
   pronomen:["p1","p9","p10","p13","p11","p12","p5","p3"],
-  praepositionen:["r1","r9","r10","r11","r4","r5"],
-  adjektive:["a10","a11","a2","a13","a14","a15","a16","a3","a4"],
-  verben:["v11","v2","v3","v13","v5","v6","v4","v9"],
-  tempora:["t13","t14","t15","t16","t17","t20","t21","t22","t23","t24","t2","t8","t25","t26"]
+  adjektive:["a10","a11","a12","a2","a17","a13","a14","a15","a16","a3","a4"],
+  praepositionen:["r1","r9","r10","r13","r11","r4","r5"],
+  verben:["v11","v2","v3","v5","v6","v4","v17","v16","v8","v9"],
+  tempora:["t27","t13","t14","t15","t16","t17","t18","t19","t20","t21","t22","t23","t24","t28","t8","t2"],
+  maerchen:["m1","m8","m9","m2","m3","m4","m5","m13","m12","m10","m11"],
+  bienenkoenigin:["b1","b8","b2","b3","b4","b12","b13","b6","b5"],
+  sterntaler:["s1","s2","s9","s12","s8","s11","s3","s4"]
 };
 function heftEinbauen(chapters){ chapters.forEach(c => { const soll = PFLICHT[c.id]; if(!soll) return;
-  const alle = [...HEFT[c.id], ...c.practice]; alle.forEach(e => { e.extra = !soll.includes(e.id); });
+  const alle = [...(HEFT[c.id] || []), ...c.practice]; alle.forEach(e => { e.extra = !soll.includes(e.id); });
   c.practice = [...soll.map(id => alle.find(e => e.id === id)), ...alle.filter(e => e.extra)]; }); }

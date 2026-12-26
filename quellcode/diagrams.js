@@ -3,7 +3,7 @@
 function markerSvg(items, mode){
   return items.map((it, i) => {
     const [mx,my] = it.m;
-    if(mode === "names") return `<text x="${mx}" y="${my}" class="d-lbl" text-anchor="middle">${it.name}</text>`;
+    if(mode === "names") return `<text x="${it.n || mx}" y="${my}" class="d-lbl" text-anchor="middle">${it.name}</text>`;
     return `<g class="d-mark" data-i="${i}" transform="translate(${mx},${my})"><circle r="19"/><text dy="0.36em">${i+1}</text><text class="d-name side" x="26" dy="0.36em" text-anchor="start"></text></g>`;
   }).join("");
 }
@@ -75,7 +75,15 @@ function karteSvg(){
     <g transform="translate(570,290)"><path d="M-66,34 Q-56,-44 0,-46 Q58,-42 66,34 Z" fill="#7d7a86"/><path d="M-30,34 Q-26,-14 0,-14 Q26,-14 30,34 Z" fill="#2b2833"/></g>${name(570,350,"Höhle")}
     <g transform="translate(715,130)"><path d="M-62,34 q62,-46 124,0 Z" fill="#f0d79a"/><path d="M2,16 q-4,-34 8,-58" stroke="#8a5a2b" stroke-width="8" fill="none"/><path d="M10,-42 q-34,-12 -42,12 q22,-12 42,-12 q30,-14 42,10 q-20,-10 -42,-10 q-4,-26 -28,-24 q20,6 28,24" fill="#2f9e6e"/></g>${name(715,192,"Insel")}`;
 }
+function zeitstrahlSvg(){
+  const z = (x, w, f, t) => `<rect x="${x}" y="14" width="${w}" height="196" rx="18" fill="${f}"/><text x="${x+w/2}" y="44" class="d-w" fill="#25232b">${t}</text>`;
+  const s = (x, a, b, c) => `<rect x="${x-90}" y="62" width="180" height="84" rx="14" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="97" text-anchor="middle" font-size="19" font-weight="800" fill="#25232b">${a}</text><text x="${x}" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#5d5866">${b}</text><path d="M${x},146 V178" stroke="${c}" stroke-width="4"/><circle cx="${x}" cy="180" r="9" fill="${c}"/>`;
+  return z(10, 392, "#f3e2cf", "Vergangenheit") + z(410, 186, "#dff0e6", "Gegenwart") + z(604, 186, "#dfe8f7", "Zukunft") +
+    '<path d="M18,180 H770" stroke="#6c6774" stroke-width="5" stroke-linecap="round"/><path d="M764,168 L786,180 L764,192 Z" fill="#6c6774"/>' +
+    s(108, "Ich spielte.", "schriftlich erzählt", "#c4502f") + s(304, "Ich habe gespielt.", "mündlich erzählt", "#b8730a") + s(503, "Ich spiele.", "jetzt oder immer", "#2f9e6e") + s(692, "Ich werde spielen.", "kommt noch", "#1f6fa8");
+}
 const DIAGRAMS = {
+  zeitstrahl: { vb:"0 0 800 270", draw:zeitstrahlSvg, items:[["praeteritum","Präteritum",108,["praeteritum","imperfekt"]],["perfekt","Perfekt",304,["=perfekt"]],["praesens","Präsens",503,["praesens"]],["futur","Futur I",692,["futur"]]].map(([id, name, x, keys]) => ({ id, name, keys, t:[0,0], m:[x - 40, 242], n:x })) },
   karte: { vb:"0 0 800 400", draw:karteSvg, items:[] },
   berg: { vb:"0 0 800 650", draw:bergSvg, items:[["anfang","Brüder spotten",105,524],["tiere","Tiere retten",455,528],["schloss","verwunschenes Schloss",590,494],["perlen","Perlen suchen",300,476],["schluessel","Schlüssel holen",352,364],["erkennen","Jüngste erkennen",470,256],["ende","glückliches Ende",600,72]].map(([id, name, x, y]) => ({ id, name, keys:[name], t:[0,0], m:[x,y] })) },
   prep: { vb:"0 0 800 456", draw:prepSvg, items:PREP.map(([n], i) => ({ id:n, name:n, keys:["=" + n], t:[0,0], m:[100 + (i%4)*200, 188 + Math.floor(i/4)*230] })) },
