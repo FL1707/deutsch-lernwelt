@@ -1869,10 +1869,10 @@ function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""
 // ================= Plan bis zur Klassenarbeit =================
 // Tagesziel, Credits und das Spiel stehen in pong.js und werden von build.py hier eingesetzt.
 // ================= PONG =================
-// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder Kapiteltest einmalig 5 Credits, sobald mindestens CREDIT_AB Antworten richtig sind. Ein Spiel kostet 1 Credit.
-const CREDIT_STATION = .5, CREDIT_TEST = 5, CREDIT_AB = 8, PONG_SIEG = 7;
+// Belohnung: Jede neu geschaffte Station (auch Zusatzübung) bringt einen halben Credit, jeder Kapiteltest einmalig 3 Credits, sobald mindestens CREDIT_AB Antworten richtig sind. Ein Spiel kostet 1 Credit.
+const CREDIT_STATION = .5, CREDIT_TEST = 3, CREDIT_AB = 8, PONG_SIEG = 7;
 const PONG = { B:600, H:400, SH:78, SB:12, R:8, RAND:22 };
-const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:92, tempo:260, max:450 }, schwer:{ name:"Schwer", cpu:150, tempo:310, max:560 } };
+const PONG_STUFEN = { leicht:{ name:"Leicht", cpu:50, tempo:210, max:350 }, mittel:{ name:"Mittel", cpu:150, tempo:310, max:560 }, schwer:{ name:"Schwer", cpu:195, tempo:350, max:640 } };
 
 // ---------- Tagesziel und Credits ----------
 function planRest(id){ const c = CHAPTERS.find(x => x.id === id), p = chP(id), st = pflicht(c).filter(e => !p.ex[e.id]).length, test = !(p.testDone || p.stars); return { c, st, test, n:st + (test ? 1 : 0), alle:pflicht(c).length + 1 }; }
