@@ -320,10 +320,11 @@ function renderHome(){
   CHAPTERS.forEach((c, i) => {
     if(c.group) g.appendChild(el("h2", { class:"grp" }, esc(c.group)));
     const p = chP(c.id); const pf = pflicht(c); const exDone = pf.filter(e => p.ex[e.id]).length; const exAll = pf.length;
-    const a = el("a", { class:"chcard", href:"#"+c.id, style:`--c:${c.color}` }, `
-      <div class="chnum">${i+1}</div><div class="chemoji">${c.emoji}</div>
+    const fertig = chapterReady(c).ok;
+    const a = el("a", { class:"chcard" + (fertig ? " fertig" : ""), href:"#"+c.id, style:`--c:${c.color}` }, `
+      ${fertig ? `<div class="band">Geschafft!</div>` : `<div class="chnum">${i+1}</div>`}<div class="chemoji">${c.emoji}</div>
       <div class="chtxt"><b>${c.title}</b><span>${c.short}</span>
-      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}</span>${p.truhe ? `<span class="sticker" title="Dein Sticker">${STICKER[c.id] || "🌟"}</span>` : ""}</div></div>`);
+      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${fertig ? "Übungen + Test ✅" : `${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}`}</span>${p.truhe ? `<span class="sticker" title="Dein Sticker">${STICKER[c.id] || "🌟"}</span>` : ""}</div></div>`);
     g.appendChild(a);
   });
   const ex = examState(); const last = ex && ex.result;
