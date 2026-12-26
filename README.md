@@ -1,5 +1,7 @@
 # Deutsch-Lernwelt – Märchen und Grammatik
 
+> **Umgezogen:** Die Seite gehört jetzt zur [Schul-Lernwelt](https://fl1707.github.io/schul-lernwelt/) (Repository [schul-lernwelt](https://github.com/FL1707/schul-lernwelt)). `index.html` leitet nur noch dorthin um. Bitte hier nichts mehr neu bauen, sonst überschreibt `build.py` die Umleitung.
+
 Lernplattform für Deutsch (Klasse 5), aufgebaut wie die NaWi-Lernwelt.
 
 **Märchen:** Märchenmerkmale · Die Bienenkönigin · Die Sterntaler (mit Vergleich) · Die Brüder Grimm
