@@ -65,7 +65,18 @@ function bergSvg(){
     <g stroke="#6d6a75" stroke-width="6" fill="none"><circle cx="425" cy="362" r="11"/><path d="M436,362 h46 v12 M468,362 v10"/></g>
     <g transform="translate(378,258)"><rect x="-17" y="-16" width="34" height="34" rx="6" fill="#f4a800" stroke="#8a5a00" stroke-width="2"/><rect x="-19" y="-22" width="38" height="8" rx="3" fill="#8a5a00"/></g>`;
 }
+function karteSvg(){
+  const name = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="22" font-weight="700" fill="#17323f" stroke="#e8f5fa" stroke-width="5" paint-order="stroke">${t}</text>`;
+  return `<rect width="800" height="400" rx="14" fill="#bfe3ee"/><path d="M0,0 H800 V60 q-50,16 -100,0 t-100,0 t-100,0 t-100,0 t-100,0 t-100,0 t-100,0 t-100,0 Z" fill="#e8f5fa"/>
+    <g transform="translate(80,270)"><rect x="-50" y="0" width="100" height="12" fill="#8a5a2b"/><rect x="-42" y="12" width="9" height="34" fill="#6b3f1e"/><rect x="33" y="12" width="9" height="34" fill="#6b3f1e"/><path d="M-30,-10 h56 l-12,-2 h-32 Z" fill="#6b3f1e"/><path d="M-32,-14 h64 l-12,14 h-40 Z" fill="#c4502f"/><rect x="-3" y="-52" width="5" height="38" fill="#6b3f1e"/><path d="M4,-50 l24,30 h-24 Z" fill="#fff"/></g>${name(80,342,"Hafen")}
+    <g transform="translate(230,130)"><path d="M-34,44 q34,-24 68,0 Z" fill="#8a8a94"/><path d="M-16,34 L-10,-34 H10 L16,34 Z" fill="#fff"/><path d="M-14,14 L-12,-8 H12 L14,14 Z" fill="#c4502f"/><rect x="-12" y="-50" width="24" height="16" fill="#ffd84d"/><path d="M-15,-50 L0,-66 L15,-50 Z" fill="#c4502f"/></g>${name(230,200,"Leuchtturm")}
+    <g transform="translate(340,290) rotate(-12)"><path d="M-60,-10 H60 L42,24 H-40 Z" fill="#6b3f1e"/><path d="M-10,-10 V-56 M20,-10 V-36" stroke="#6b3f1e" stroke-width="6"/><circle cx="-18" cy="6" r="6" fill="#bfe3ee"/><circle cx="8" cy="6" r="6" fill="#bfe3ee"/></g>${name(340,350,"Wrack")}
+    <g transform="translate(470,140)"><path d="M-40,36 V4 M-40,18 l-14,-14 M-40,14 l12,-14 M-8,36 V-14 M-8,8 l-14,-14 M-8,2 l14,-16 M26,36 V0 M26,16 l-12,-12 M26,12 l14,-14" stroke="#d6455d" stroke-width="9" stroke-linecap="round" fill="none"/></g>${name(470,206,"Riff")}
+    <g transform="translate(570,290)"><path d="M-66,34 Q-56,-44 0,-46 Q58,-42 66,34 Z" fill="#7d7a86"/><path d="M-30,34 Q-26,-14 0,-14 Q26,-14 30,34 Z" fill="#2b2833"/></g>${name(570,350,"Höhle")}
+    <g transform="translate(715,130)"><path d="M-62,34 q62,-46 124,0 Z" fill="#f0d79a"/><path d="M2,16 q-4,-34 8,-58" stroke="#8a5a2b" stroke-width="8" fill="none"/><path d="M10,-42 q-34,-12 -42,12 q22,-12 42,-12 q30,-14 42,10 q-20,-10 -42,-10 q-4,-26 -28,-24 q20,6 28,24" fill="#2f9e6e"/></g>${name(715,192,"Insel")}`;
+}
 const DIAGRAMS = {
+  karte: { vb:"0 0 800 400", draw:karteSvg, items:[] },
   berg: { vb:"0 0 800 650", draw:bergSvg, items:[["anfang","Brüder spotten",105,524],["tiere","Tiere retten",455,528],["schloss","verwunschenes Schloss",590,494],["perlen","Perlen suchen",300,476],["schluessel","Schlüssel holen",352,364],["erkennen","Jüngste erkennen",470,256],["ende","glückliches Ende",600,72]].map(([id, name, x, y]) => ({ id, name, keys:[name], t:[0,0], m:[x,y] })) },
   prep: { vb:"0 0 800 456", draw:prepSvg, items:PREP.map(([n], i) => ({ id:n, name:n, keys:["=" + n], t:[0,0], m:[100 + (i%4)*200, 188 + Math.floor(i/4)*230] })) },
   stufen: { vb:"0 0 640 350", draw:stufenSvg, items:[["positiv","Positiv",120],["komparativ","Komparativ",320],["superlativ","Superlativ",520]].map(([id, name, x]) => ({ id, name, keys:["=" + id], t:[0,0], m:[x,326] })) },

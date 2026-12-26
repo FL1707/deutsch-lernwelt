@@ -2,10 +2,6 @@
 // Märchentexte (gemeinfrei) stehen in maerchen.js. Alle Übungen und Merksätze sind selbst formuliert.
 // Fragetypen:  mc = Auswahl (die erste Antwort ist richtig, sie wird gemischt), open = freie Antwort mit Schlüsselwörtern, inn = genaue Antwort
 // Übungstypen: quiz, sort, order, label, pick {falsch|*richtig}, gap [Lösung|auch richtig], mark (*Wort antippen), write, drill (Trainer)
-const mc = (q, ...opts) => ({ t:"mc", q, opts, a:0 });
-const open = (q, keys, muster, min) => Object.assign({ t:"open", q, keys, muster }, min ? { min } : {});
-const inn = (q, ...a) => ({ t:"in", q, a });
-const P_ = (pts, task) => Object.assign({}, task, { pts });
 
 const TOPIC = { title:"Märchen und Grammatik", emoji:"👑", key:"maerchen-grammatik" };
 
@@ -323,11 +319,15 @@ const CHAPTERS = [
     <tr><td>maskulin</td><td><em>der</em> / <em>ein</em> König</td><td><em>die</em> Könige / Könige</td></tr>
     <tr><td>feminin</td><td><em>die</em> / <em>eine</em> Krone</td><td><em>die</em> Kronen / Kronen</td></tr>
     <tr><td>neutrum</td><td><em>das</em> / <em>ein</em> Schloss</td><td><em>die</em> Schlösser / Schlösser</td></tr></table>
-  <p>Im Plural heißt der bestimmte Artikel immer <b>die</b>. Einen unbestimmten Artikel gibt es im Plural <b>nicht</b>.</p>
+  <p>Im Plural heißt der bestimmte Artikel immer <b>die</b>. Einen unbestimmten Artikel gibt es im Plural <b>nicht</b>. Oft verändert sich im Plural der Vokal: das B<em>u</em>ch → die B<em>ü</em>cher.</p>
+  <div class="box def"><b>Achtung:</b> Das Genus passt nicht immer zur Person: <em>das</em> Mädchen ist <b>neutrum</b>.<br><b>Nur im Plural</b> gibt es zum Beispiel: die Ferien, die Leute, die Eltern.</div>
+  <h3>Zusammengesetzte Nomen</h3>
+  <p>die Zeit + <em>die Maschine</em> → <em>die</em> Zeitmaschine · das Haus + <em>der Schlüssel</em> → <em>der</em> Hausschlüssel</p>
+  <div class="box tip">💡 Der Artikel richtet sich nach dem <b>zweiten</b> Nomen, dem <b>Grundwort</b>.</div>
   <h3>Bestimmt oder unbestimmt?</h3>
   <div class="box def"><b>Unbestimmter Artikel:</b> Etwas ist neu oder unbekannt.<br><b>Bestimmter Artikel:</b> Etwas ist schon bekannt.<br><br>Es war einmal <em>ein</em> König. <em>Der</em> König hatte <em>eine</em> Tochter. <em>Die</em> Tochter war klug.</div>
   <h3>So erkennst du Nomen</h3>
-  <ul><li><b>Artikelprobe:</b> Kannst du einen Artikel davorsetzen? <em>das</em> Glück, <em>der</em> Mut</li>
+  <ul><li><b>Begleitwörter:</b> Vor Nomen stehen oft Artikel oder Adjektive: <em>der</em> Planet, <em>bunte</em> Fische.</li><li><b>Artikel-Adjektiv-Probe:</b> Kannst du in Gedanken einen Artikel und ein Adjektiv davorsetzen? Dann ist es ein Nomen: <em>das große</em> Glück.</li>
     <li><b>Endungen:</b> -ung, -heit, -keit, -nis, -schaft, -tum: Prüf<em>ung</em>, Frei<em>heit</em>, Dankbar<em>keit</em>, Geheim<em>nis</em>, Freund<em>schaft</em>, Reich<em>tum</em></li></ul>
   <div class="box tip">💡 Merke dir jedes Nomen gleich mit seinem Artikel. Dann kennst du auch das Genus.</div>`,
   practice:[
@@ -345,14 +345,14 @@ const CHAPTERS = [
       mc("Welche Reihe enthält nur unbestimmte Artikel?","ein, eine, ein","der, die, das","er, sie, es","mein, dein, sein"),
       mc("Welches Wort ist ein Nomen?","Dankbarkeit","dankbar","danken","dankend"),
       mc("Wann benutzt man den unbestimmten Artikel?","Wenn etwas neu oder unbekannt ist","Wenn etwas schon bekannt ist","Nur im Plural","Nur vor Verben") ]},
-    { type:"gap", id:"n8", extra:true, title:"Aus Adjektiven und Verben werden Nomen", prompt:"Bilde ein Nomen mit der Endung -heit, -keit, -ung oder -schaft. Schreibe es groß.", lines:["frei → die [Freiheit]","dankbar → die [Dankbarkeit]","prüfen → die [Prüfung]","schön → die [Schönheit]","einsam → die [Einsamkeit]","belohnen → die [Belohnung]","Freund → die [Freundschaft]","retten → die [Rettung]"] } ],
-  cards:[["Nomen","Bezeichnet Lebewesen, Dinge, Gefühle und Gedanken. Wird großgeschrieben."],["Genus","maskulin, feminin oder neutrum"],["Numerus","Singular oder Plural"],["maskulin","der / ein: der König"],["feminin","die / eine: die Krone"],["neutrum","das / ein: das Schloss"],["bestimmter Artikel","der, die, das – für Bekanntes"],["unbestimmter Artikel","ein, eine, ein – für Neues oder Unbekanntes"],["Typische Nomen-Endungen","-ung, -heit, -keit, -nis, -schaft, -tum"]],
+    { type:"gap", id:"n8", gross:true, extra:true, title:"Aus Adjektiven und Verben werden Nomen", prompt:"Bilde ein Nomen mit der Endung -heit, -keit, -ung oder -schaft. Schreibe es groß.", lines:["frei → die [Freiheit]","dankbar → die [Dankbarkeit]","prüfen → die [Prüfung]","schön → die [Schönheit]","einsam → die [Einsamkeit]","belohnen → die [Belohnung]","Freund → die [Freundschaft]","retten → die [Rettung]"] } ],
+  cards:[["Artikel-Adjektiv-Probe","Artikel und Adjektiv davorsetzen: das große Glück → Nomen"],["Artikel bei zusammengesetzten Nomen","Richtet sich nach dem Grundwort (zweites Nomen): das Haus + der Schlüssel → der Hausschlüssel"],["Nomen","Bezeichnet Lebewesen, Dinge, Gefühle und Gedanken. Wird großgeschrieben."],["Genus","maskulin, feminin oder neutrum"],["Numerus","Singular oder Plural"],["maskulin","der / ein: der König"],["feminin","die / eine: die Krone"],["neutrum","das / ein: das Schloss"],["bestimmter Artikel","der, die, das – für Bekanntes"],["unbestimmter Artikel","ein, eine, ein – für Neues oder Unbekanntes"],["Typische Nomen-Endungen","-ung, -heit, -keit, -nis, -schaft, -tum"]],
   test:[
     inn("Welches Genus hat „die Krone“?","feminin"), inn("Welches Genus hat „das Märchen“?","neutrum"), inn("Bilde den Plural: das Schloss → die …","die Schlösser","Schlösser"), inn("In welchem Numerus steht „die Könige“?","Plural","im Plural"),
     inn("Setze den unbestimmten Artikel ein: … Biene","eine","eine Biene"),
     mc("Welcher Artikel steht im Plural vor allen Nomen?","die","der","das","ein"),
     mc("Welcher Satz verwendet die Artikel richtig?","Es war einmal ein König. Der König war alt.","Es war einmal der König. Ein König war alt.","Es war einmal die König. Das König war alt.","Es war einmal eine König. Der König war alt."),
-    mc("Welche Endung ist typisch für Nomen?","-heit","-lich","-ig","-te"),
+    inn("Setze zusammen, mit bestimmtem Artikel: die Sonne + der Hut → …","der Sonnenhut"),
     mc("Welche drei Genera gibt es?","maskulin, feminin, neutrum","Singular, Plural, Genus","Positiv, Komparativ, Superlativ","Präsens, Perfekt, Futur I"),
     mc("Welches Wort ist KEIN Nomen?","mutig","Mut","Wald","Prüfung") ]
 },
@@ -370,11 +370,18 @@ const CHAPTERS = [
     <tr><td>1. Person Singular</td><td>ich</td><td>mein, meine</td></tr><tr><td>2. Person Singular</td><td>du</td><td>dein, deine</td></tr>
     <tr><td>3. Person Singular</td><td>er / sie / es</td><td>sein / ihr / sein</td></tr>
     <tr><td>1. Person Plural</td><td>wir</td><td>unser, unsere</td></tr><tr><td>2. Person Plural</td><td>ihr</td><td>euer, eure</td></tr><tr><td>3. Person Plural</td><td>sie</td><td>ihr, ihre</td></tr></table></div>
-  <p>Personalpronomen haben auch andere Formen: ich – <em>mir</em>, <em>mich</em>; du – <em>dir</em>, <em>dich</em>; er – <em>ihm</em>, <em>ihn</em>; sie – <em>ihr</em>, <em>sie</em>; wir – <em>uns</em>; ihr – <em>euch</em>; sie – <em>ihnen</em>, <em>sie</em>.</p>
+  <h3>Personalpronomen im richtigen Kasus</h3>
+  <p>Personalpronomen werden wie Nomen <b>dekliniert</b>. Das heißt: Sie stehen in einem <b>Kasus</b>.</p>
+  <div class="scroll"><table class="tbl"><tr><th>Kasus</th><th>1. Sg.</th><th>2. Sg.</th><th>3. Sg.</th><th>1. Pl.</th><th>2. Pl.</th><th>3. Pl.</th></tr>
+    <tr><td><b>Nominativ</b> (Wer?)</td><td>ich</td><td>du</td><td>er/sie/es</td><td>wir</td><td>ihr</td><td>sie</td></tr>
+    <tr><td><b>Genitiv</b> (Wessen?)</td><td>meiner</td><td>deiner</td><td>seiner/ihrer/seiner</td><td>unser</td><td>euer</td><td>ihrer</td></tr>
+    <tr><td><b>Dativ</b> (Wem?)</td><td>mir</td><td>dir</td><td>ihm/ihr/ihm</td><td>uns</td><td>euch</td><td>ihnen</td></tr>
+    <tr><td><b>Akkusativ</b> (Wen?)</td><td>mich</td><td>dich</td><td>ihn/sie/es</td><td>uns</td><td>euch</td><td>sie</td></tr></table></div>
+  <div class="box def">Ich sehe <b>den Kraken</b>. (Wen?) → Ich sehe <em>ihn</em>.<br>Ich helfe <b>dem Kraken</b>. (Wem?) → Ich helfe <em>ihm</em>.</div>
   <h3>Nomen ersetzen</h3>
   <div class="box def"><b>Der Dummling</b> weinte. <em>Er</em> fand die Perlen nicht.<br><b>Die Biene</b> flog los. <em>Sie</em> suchte den Honig.<br><b>Das Mädchen</b> fror. <em>Es</em> hatte alles verschenkt.<br><b>Die Enten</b> tauchten. <em>Sie</em> holten den Schlüssel.</div>
   <h3>Wem gehört es?</h3>
-  <div class="box def">Der Junge sucht <em>seinen</em> Bruder. Die Königin trägt <em>ihre</em> Krone. Die Brüder verlassen <em>ihr</em> Haus.</div>
+  <div class="box def">Der Junge sucht <em>seinen</em> Bruder. Die Königin trägt <em>ihre</em> Krone. Die Brüder verlassen <em>ihr</em> Haus.<br><br>Das Possessivpronomen steht im gleichen Kasus wie das Nomen: Ich helfe <em>meinem</em> Bruder. (Wem? → Dativ)</div>
   <div class="box tip">💡 <b>Achtung bei „ihr“!</b> „<em>Ihr</em> lacht.“ → Personalpronomen. „Sie nimmt <em>ihr</em> Brot.“ → Possessivpronomen: Hier folgt ein Nomen.</div>`,
   practice:[
     { type:"sort", id:"p1", title:"Personal- oder Possessivpronomen?", prompt:"Ordne die Pronomen zu.", cats:[["p","Personalpronomen"],["o","Possessivpronomen"]], items:[["ich","p"],["wir","p"],["er","p"],["es","p"],["mich","p"],["euch","p"],["mein","o"],["unser","o"],["dein","o"],["eure","o"],["sein","o"],["meine","o"]] },
@@ -394,12 +401,12 @@ const CHAPTERS = [
       mc("In welcher Person und welchem Numerus steht „ihr“ in „Ihr lacht“?","2. Person Plural","3. Person Singular","1. Person Plural","2. Person Singular"),
       open("Warum benutzt man Pronomen?", [["wiederhol","ersetz","abwechs","nicht immer","nochmal","doppelt"]], "Um Wiederholungen zu vermeiden.") ]},
     { type:"write", id:"p8", extra:true, title:"Text verbessern", prompt:"Ersetze die Wiederholungen durch Pronomen: „Der Dummling ging in den Wald. Der Dummling suchte die Perlen. Die Perlen lagen im Moos. Der Dummling rief die Ameisen. Die Ameisen halfen dem Dummling.“", muster:"Der Dummling ging in den Wald. Er suchte die Perlen. Sie lagen im Moos. Da rief er die Ameisen. Sie halfen ihm." } ],
-  cards:[["Personalpronomen","Ersetzen Nomen: ich, du, er, sie, es, wir, ihr, sie"],["Possessivpronomen","Zeigen, wem etwas gehört: mein, dein, sein, ihr, unser, euer, ihr"],["1. Person Singular","ich – mein"],["2. Person Singular","du – dein"],["3. Person Singular","er – sein, sie – ihr, es – sein"],["1. Person Plural","wir – unser"],["2. Person Plural","ihr – euer"],["3. Person Plural","sie – ihr"],["Wozu Pronomen?","Um Wiederholungen zu vermeiden"]],
+  cards:[["er: Dativ und Akkusativ","ihm (Wem?), ihn (Wen?)"],["ich: Dativ und Akkusativ","mir (Wem?), mich (Wen?)"],["Personalpronomen","Ersetzen Nomen: ich, du, er, sie, es, wir, ihr, sie"],["Possessivpronomen","Zeigen, wem etwas gehört: mein, dein, sein, ihr, unser, euer, ihr"],["1. Person Singular","ich – mein"],["2. Person Singular","du – dein"],["3. Person Singular","er – sein, sie – ihr, es – sein"],["1. Person Plural","wir – unser"],["2. Person Plural","ihr – euer"],["3. Person Plural","sie – ihr"],["Wozu Pronomen?","Um Wiederholungen zu vermeiden"]],
   test:[
     inn("Ersetze „die Hexe“ durch ein Personalpronomen.","sie"), inn("Ersetze „das Schloss“ durch ein Personalpronomen.","es"), inn("Welches Possessivpronomen gehört zu „ich“? Das ist … Buch.","mein","mein Buch"), inn("Welches Possessivpronomen gehört zu „wir“? Das ist … Haus.","unser","unser Haus"), inn("Setze ein: Der König sucht … Krone. (Sie gehört ihm.)","seine","seine Krone"),
     mc("Welches Wort ist ein Possessivpronomen?","dein","du","der","durch"),
     mc("Welches Wort ist ein Personalpronomen?","wir","unser","das","neben"),
-    mc("Welche Form gehört zur 3. Person Plural?","sie","wir","ihr","du"),
+    inn("Ersetze „den Schlüssel“ durch ein Personalpronomen: Ich suche …","ihn"),
     mc("„Ich helfe dir.“ – Welche Wortart ist „dir“?","Personalpronomen","Possessivpronomen","Artikel","Verb"),
     mc("Welcher Satz enthält ein Possessivpronomen?","Euer Hund bellt.","Er schläft lange.","Der Hund bellt.","Sie laufen weg.") ]
 },
@@ -456,6 +463,7 @@ const CHAPTERS = [
   learn:`<h3>⭐ Das Wichtigste</h3>
   <div class="box sum"><ul>
     <li><b>Adjektive</b> beschreiben, <b>wie</b> etwas ist: der <em>kluge</em> Dummling. Man schreibt sie klein.</li>
+    <li>Vor einem Nomen hat das Adjektiv den <b>gleichen Kasus</b> wie das Nomen: der grün<em>e</em> Fisch, mit dem grün<em>en</em> Fisch.</li>
     <li>Adjektive kann man vergleichen. Das heißt <b>Komparation</b>.</li>
     <li>Es gibt drei Komparationsstufen: <b>Positiv</b>, <b>Komparativ</b> und <b>Superlativ</b>.</li>
   </ul></div>
@@ -494,7 +502,7 @@ const CHAPTERS = [
     mc("Welcher Satz ist richtig?","Lena ist so schnell wie Tom.","Lena ist so schnell als Tom.","Lena ist schneller wie Tom.","Lena ist am schneller als Tom."),
     mc("Welche Reihe ist richtig?","viel – mehr – am meisten","viel – vieler – am vielsten","viel – mehrer – am mehrsten","viel – meist – am mehr"),
     mc("Welches Wort ist ein Adjektiv?","freundlich","Freund","anfreunden","Freundschaft"),
-    mc("Wozu dienen Adjektive?","Sie beschreiben, wie etwas ist","Sie zeigen, wem etwas gehört","Sie geben das Tempus an","Sie ersetzen Nomen") ]
+    inn("Setze „alt“ mit der richtigen Endung ein: Ich wohne in einem … Haus.","alten") ]
 },
 // ================================================================ 9
 {
@@ -512,6 +520,10 @@ const CHAPTERS = [
     <tr><td>1. Pers. Sg.: ich</td><td>lach<em>e</em></td><td>lauf<em>e</em></td><td>bin</td><td>habe</td></tr><tr><td>2. Pers. Sg.: du</td><td>lach<em>st</em></td><td>l<em>äu</em>f<em>st</em></td><td>bist</td><td>hast</td></tr><tr><td>3. Pers. Sg.: er/sie/es</td><td>lach<em>t</em></td><td>l<em>äu</em>f<em>t</em></td><td>ist</td><td>hat</td></tr>
     <tr><td>1. Pers. Pl.: wir</td><td>lach<em>en</em></td><td>lauf<em>en</em></td><td>sind</td><td>haben</td></tr><tr><td>2. Pers. Pl.: ihr</td><td>lach<em>t</em></td><td>lauf<em>t</em></td><td>seid</td><td>habt</td></tr><tr><td>3. Pers. Pl.: sie</td><td>lach<em>en</em></td><td>lauf<em>en</em></td><td>sind</td><td>haben</td></tr></table></div>
   <div class="box def"><b>Regelmäßige Verben:</b> Der Stamm bleibt gleich: lachen – lachte – gelacht.<br><b>Unregelmäßige Verben:</b> Der Vokal im Stamm verändert sich: l<em>au</em>fen – l<em>ie</em>f – gel<em>au</em>fen, spr<em>e</em>chen – spr<em>a</em>ch – gespr<em>o</em>chen.</div>
+  <div class="box def"><b>Achtung, Vokalwechsel im Präsens!</b> Bei einigen Verben wechselt der Stammvokal in der 2. und 3. Person Singular: ich spr<em>e</em>che → du spr<em>i</em>chst, er spr<em>i</em>cht; ich schl<em>a</em>fe → du schl<em>ä</em>fst, er schl<em>ä</em>ft.</div>
+  <h3>Der Imperativ</h3>
+  <p>Mit dem <b>Imperativ</b> forderst du jemanden auf oder bittest um etwas.</p>
+  <table class="tbl fintbl"><tr><td>Imperativ Singular</td><td>an eine Person, meist nur der Stamm: Lauf! Schreib!<br>Manchmal wird e zu i: geben → G<em>i</em>b! lesen → L<em>ie</em>s!</td></tr><tr><td>Imperativ Plural</td><td>an mehrere Personen, Stamm + <em>t</em>: Lauf<em>t</em>! Geb<em>t</em>!</td></tr></table>
   <div class="box tip">💡 <b>So bestimmst du eine Personalform:</b> Welches Personalpronomen passt? „Die Enten <em>tauchen</em>“ → <em>sie</em> tauchen → 3. Person Plural.</div>
   <div class="box tip">💡 <b>seid oder seit?</b> Ihr sei<em>d</em> → Verb. Sei<em>t</em> gestern → temporale Präposition.</div>`,
   practice:[
@@ -533,9 +545,9 @@ const CHAPTERS = [
       mc("„Wir freuen uns.“ – Welche Wortart ist „wir“?","Personalpronomen","Possessivpronomen","Artikel","Verb"),
       inn("Welche Wortart kann man konjugieren?","Verben","Verb","das Verb","die Verben") ]},
     { type:"gap", id:"v10", extra:true, title:"Personalform im Satz", prompt:"Setze das Verb im Präsens ein.", lines:["Die Hexe [liest] in einem Zauberbuch. (lesen)","Du [sprichst] mit dem Frosch. (sprechen)","Die Zwerge [tragen] Mützen. (tragen)","Ihr [fahrt] in der Kutsche. (fahren)","Der Riese [schläft] den ganzen Tag. (schlafen)","Ich [gebe] dir drei Wünsche. (geben)","Der König [isst] einen Apfel. (essen)","Du [nimmst] den Schlüssel. (nehmen)"] } ],
-  cards:[["Verb","Sagt, was jemand tut oder was geschieht."],["Infinitiv","Form im Wörterbuch, endet auf -en oder -n: gehen, zaubern"],["Personalform","Die veränderte Form im Satz: ich gehe, du gehst"],["Konjugation","Das Bilden der Personalformen eines Verbs"],["Personalform richtet sich nach …","Person (1., 2., 3.) und Numerus (Singular, Plural)"],["regelmäßiges Verb","Der Stamm bleibt gleich: lachen – lachte – gelacht"],["unregelmäßiges Verb","Der Vokal im Stamm verändert sich: laufen – lief – gelaufen"],["sein: ich, du, er","ich bin, du bist, er ist"],["seid oder seit?","ihr seid (Verb), seit gestern (Präposition)"]],
+  cards:[["Imperativ","Form für Aufforderungen und Bitten: Lauf! Lauft!"],["Imperativ Singular von „geben“","Gib!"],["Verb","Sagt, was jemand tut oder was geschieht."],["Infinitiv","Form im Wörterbuch, endet auf -en oder -n: gehen, zaubern"],["Personalform","Die veränderte Form im Satz: ich gehe, du gehst"],["Konjugation","Das Bilden der Personalformen eines Verbs"],["Personalform richtet sich nach …","Person (1., 2., 3.) und Numerus (Singular, Plural)"],["regelmäßiges Verb","Der Stamm bleibt gleich: lachen – lachte – gelacht"],["unregelmäßiges Verb","Der Vokal im Stamm verändert sich: laufen – lief – gelaufen"],["sein: ich, du, er","ich bin, du bist, er ist"],["seid oder seit?","ihr seid (Verb), seit gestern (Präposition)"]],
   test:[
-    inn("Wie heißt der Infinitiv zu „du hilfst“?","helfen"), inn("Konjugiere „laufen“ im Präsens: er …","läuft","er läuft"), inn("Konjugiere „sein“ im Präsens: ihr …","seid","ihr seid"), inn("Konjugiere „geben“ im Präsens: du …","gibst","du gibst"), inn("Wie heißt der Fachbegriff für die Form „gehen“, die im Wörterbuch steht?","Infinitiv","der Infinitiv"),
+    inn("Konjugiere „vergessen“ im Präsens: du …","vergisst","du vergisst"), inn("Konjugiere „laufen“ im Präsens: er …","läuft","er läuft"), inn("Konjugiere „sein“ im Präsens: ihr …","seid","ihr seid"), inn("Konjugiere „geben“ im Präsens: du …","gibst","du gibst"), inn("Wie heißt der Fachbegriff für die Form „gehen“, die im Wörterbuch steht?","Infinitiv","der Infinitiv"),
     mc("Was heißt „ein Verb konjugieren“?","Die Personalformen bilden","Es großschreiben","Es mit einem Adjektiv vergleichen","Es durch ein Pronomen ersetzen"),
     mc("Bestimme die Personalform „wir singen“.","1. Person Plural","3. Person Plural","2. Person Plural","1. Person Singular"),
     mc("Welches Verb ist unregelmäßig?","finden","lachen","suchen","spielen"),
@@ -560,10 +572,10 @@ const CHAPTERS = [
     <tr><td>Perfekt</td><td>Präsens von <em>haben</em> oder <em>sein</em> + Partizip II</td><td>er <em>hat gesucht</em>, sie <em>ist gegangen</em></td></tr>
     <tr><td>Futur I</td><td>Präsens von <em>werden</em> + Infinitiv</td><td>er <em>wird suchen</em>, sie <em>wird gehen</em></td></tr></table>
   <h3>Merksätze</h3>
-  <div class="box def"><b>Präsens</b> – für das, was gerade geschieht, was immer gilt oder was man regelmäßig tut: „Jeden Abend <em>lese</em> ich.“ Mit einer Zeitangabe kann es auch etwas Kommendes ausdrücken: „Morgen <em>fahre</em> ich nach Berlin.“</div>
-  <div class="box def"><b>Präteritum</b> – für schriftliches Erzählen und Berichten. Märchen stehen im Präteritum: „Es <em>war</em> einmal …“</div>
+  <div class="box def"><b>Präsens</b> – für das, was gerade geschieht, was immer gilt oder was man regelmäßig tut: „Jeden Abend <em>lese</em> ich.“ Mit einer Zeitangabe kann es auch etwas Kommendes ausdrücken: „Morgen <em>fahre</em> ich nach Berlin.“<br>Manche Verben haben zwei Teile: ansehen → Ich <em>sehe</em> mir den Film <em>an</em>.</div>
+  <div class="box def"><b>Präteritum</b> – für schriftliches Erzählen und Berichten. Märchen stehen im Präteritum: „Es <em>war</em> einmal …“<br><b>Regelmäßig</b> (schwach): Der Vokal bleibt gleich: ich bes<em>u</em>che – ich bes<em>u</em>chte.<br><b>Unregelmäßig</b> (stark): Der Vokal ändert sich: ich s<em>e</em>he – ich s<em>a</em>h.</div>
   <div class="box def"><b>Perfekt</b> – für mündliches Erzählen: „Gestern <em>habe</em> ich ein Märchen <em>gelesen</em>.“ Verben der Bewegung bilden das Perfekt meist mit <em>sein</em>: „Ich <em>bin gelaufen</em>.“</div>
-  <div class="box def"><b>Futur I</b> – für Kommendes, Pläne und Vermutungen: „Es <em>wird</em> bald <em>regnen</em>.“</div>
+  <div class="box def"><b>Futur I</b> – für Kommendes, Pläne und Vermutungen: „Es <em>wird</em> bald <em>regnen</em>.“ Das Futur I hat immer <b>zwei Teile</b>. „Er wird König“ ist kein Futur I: Hier fehlt der Infinitiv.</div>
   <div class="box tip">💡 <b>Tempus erkennen in zwei Schritten:</b><br>1. Besteht die Verbform aus <b>einem</b> Teil? → Präsens oder Präteritum.<br>2. Besteht sie aus <b>zwei</b> Teilen? → <em>haben/sein</em> + Partizip II = Perfekt, <em>werden</em> + Infinitiv = Futur I.</div>
   <h3>Wichtige unregelmäßige Verben</h3>
   <div class="scroll"><table class="tbl"><tr><th>Infinitiv</th><th>Präteritum</th><th>Perfekt</th></tr>${[["sein","er war","er ist gewesen"],["haben","er hatte","er hat gehabt"],["gehen","er ging","er ist gegangen"],["kommen","er kam","er ist gekommen"],["finden","er fand","er hat gefunden"],["sprechen","er sprach","er hat gesprochen"],["geben","er gab","er hat gegeben"],["helfen","er half","er hat geholfen"],["schwimmen","er schwamm","er ist geschwommen"],["schlafen","er schlief","er hat geschlafen"],["essen","er aß","er hat gegessen"],["fallen","er fiel","er ist gefallen"]].map(r => "<tr><td>" + r.join("</td><td>") + "</td></tr>").join("")}</table></div>`,
@@ -593,15 +605,63 @@ const CHAPTERS = [
   test:[
     mc("„Sie hat gelacht.“ – Welches Tempus?","Perfekt","Präteritum","Präsens","Futur I"), mc("„Wir werden lesen.“ – Welches Tempus?","Futur I","Präsens","Perfekt","Präteritum"), mc("„Der Dummling weinte.“ – Welches Tempus?","Präteritum","Präsens","Perfekt","Futur I"),
     inn("Setze ins Präteritum: ich gehe → ich …","ging","ich ging"), inn("Setze ins Perfekt: er findet → er …","hat gefunden","er hat gefunden"), inn("Setze ins Futur I: du kommst → du …","wirst kommen","du wirst kommen"), inn("Setze ins Präteritum: sie sprechen → sie …","sprachen","sie sprachen"),
-    mc("Welches Tempus passt zum schriftlichen Erzählen?","Präteritum","Perfekt","Futur I","Präsens"),
+    mc("„Morgen besuche ich Oma.“ – Warum steht hier das Präsens?","Es geht um etwas Zukünftiges","Es geschieht gerade","Es ist immer so","Es ist vorbei"),
     mc("Welcher Satz steht im Perfekt?","Die Enten sind getaucht.","Die Enten tauchten.","Die Enten werden tauchen.","Die Enten tauchen."),
     inn("Mit welchem Hilfsverb bildet man das Futur I? (Infinitiv)","werden") ]
+},
+// ================================================================ 11
+{
+  id:"grossklein", group:"Rechtschreibung", emoji:"🔠", color:"#2f6f4f", title:"Groß- und Kleinschreibung", short:"Nomen erkennen an Endungen und Begleitern",
+  learn:`<h3>⭐ Das Wichtigste</h3>
+  <div class="box sum"><ul>
+    <li><b>Groß</b> schreibt man: <b>Satzanfänge</b>, <b>Namen</b> und <b>Nomen</b>.</li>
+    <li><b>Klein</b> schreibt man zum Beispiel: Verben, Adjektive, Pronomen und Präpositionen.</li>
+    <li>Nomen erkennst du an ihren <b>Endungen</b> und an ihren <b>Begleitern</b>.</li>
+  </ul></div>
+  <h3>1. Auf die Endung achten</h3>
+  <p>Wörter mit diesen Endungen sind immer Nomen:</p>
+  <table class="tbl fintbl"><tr><td>-heit</td><td>die Krankheit</td></tr><tr><td>-keit</td><td>die Höflichkeit</td></tr><tr><td>-ung</td><td>die Erzählung</td></tr><tr><td>-schaft</td><td>die Feindschaft</td></tr><tr><td>-nis</td><td>das Zeugnis</td></tr><tr><td>-tum</td><td>der Reichtum, das Wachstum</td></tr><tr><td>-in</td><td>die Ärztin</td></tr></table>
+  <div class="box tip">💡 Nomen auf -heit, -keit, -ung, -schaft und -in sind <b>feminin</b>: die Freiheit, die Lehrerin.</div>
+  <h3>2. Auf Begleiter achten</h3>
+  <p>Begleiter stehen <b>vor</b> dem Nomen.</p>
+  <table class="tbl fintbl"><tr><td>Artikel</td><td><em>der</em> Hund, <em>eine</em> Katze</td></tr><tr><td>Adjektiv</td><td>die <em>alte</em> Ziege, <em>weiches</em> Fell</td></tr><tr><td>Pronomen</td><td><em>mein</em> Hamster, <em>unser</em> Pony</td></tr><tr><td>Präposition</td><td><em>bei</em> Nacht, <em>im</em> Garten (= in dem)</td></tr></table>
+  <h3>3. Kein Begleiter da?</h3>
+  <div class="box def">Mache die <b>Artikel-Adjektiv-Probe</b>: Setze in Gedanken einen Artikel und ein Adjektiv davor.<br>Luft → <em>die frische</em> Luft ✅ Nomen, also groß<br>lustig → <em>das schöne</em> lustig ❌ kein Nomen, also klein</div>`,
+  practice:[
+    { type:"gap", id:"k1", gross:true, heft:"S. 84, Aufgabe 1", title:"Nomen mit Endungen bilden", prompt:"Hänge die passende Endung an: -heit, -keit, -schaft, -in, -tum, -ung oder -nis. Schreibe das Nomen mit bestimmtem Artikel auf.", lines:["Sicher- → [die Sicherheit]","Geheim- → [das Geheimnis]","Wachs- → [das Wachstum]","Eitel- → [die Eitelkeit]","Versteiger- → [die Versteigerung]","Feind- → [die Feindschaft]","Lehrer- → [die Lehrerin|die Lehrerschaft]","Reich- → [der Reichtum]","Zeug- → [das Zeugnis]","Krank- → [die Krankheit]"] },
+    { type:"gap", id:"k2", gross:true, heft:"S. 84, Aufgabe 2", title:"Aus Verben und Adjektiven werden Nomen", prompt:"Bilde Nomen mit -heit, -keit, -ung oder -schaft. Schreibe sie mit Artikel und groß.", lines:["erfahren → [die Erfahrung]","schwierig → [die Schwierigkeit]","erzählen → [die Erzählung]","gesund → [die Gesundheit]","führen → [die Führung]","höflich → [die Höflichkeit]","bereit → [die Bereitschaft]","leisten → [die Leistung]"] },
+    { type:"sort", id:"k3", heft:"S. 85, Aufgabe 3", title:"Satzanfang, Nomen oder Name?", prompt:"Warum ist das Wort großgeschrieben? Ordne zu.", info:'<div class="box def">Unsere Nachbarin heißt Frau Blum. Sie besitzt eine alte Ziege. Jeden Samstag fährt Emma mit der Ziege nach Köln. Dort bekommt Lotte ein Eis.</div>', cats:[["s","Satzanfang"],["n","Nomen"],["e","Name"]], items:[["Unsere","s"],["Sie","s"],["Jeden","s"],["Dort","s"],["Nachbarin","n"],["Ziege","n"],["Samstag","n"],["Eis","n"],["Blum","e"],["Emma","e"],["Köln","e"],["Lotte","e"]] },
+    { type:"mark", id:"k4", heft:"S. 85, Aufgabe 3", title:"Was wird großgeschrieben?", prompt:"Hier ist alles kleingeschrieben. Tippe alle Wörter an, die man großschreiben muss: Satzanfänge, Namen und Nomen.", lines:["*mia wohnt mit ihrer *familie in *bremen.","*dort hat sie einen *papagei mit dem *namen *rocco.","*am *morgen singt er laut ein *lied.","*dann lachen alle *nachbarn im *haus.","*rocco liebt *nüsse und seine *freiheit."] },
+    { type:"sort", id:"k5", heft:"S. 85, Aufgabe 4", title:"Nomen und ihre Begleiter", prompt:"Welcher Begleiter steht vor dem Nomen?", cats:[["a","Artikel"],["p","Präposition"],["r","Pronomen"],["j","(Artikel +) Adjektiv"]], items:[["der Hund","a"],["eine Katze","a"],["das Futter","a"],["bei Nacht","p"],["im Garten","p"],["vor Sonnenaufgang","p"],["mein Hamster","r"],["unser Pony","r"],["ihre Leine","r"],["die alte Ziege","j"],["weiches Fell","j"],["ein kleiner Igel","j"]] },
+    { type:"write", id:"k6", heft:"S. 85, Aufgabe 5", title:"Begleiter ergänzen", prompt:"Diese Nomen haben keinen Begleiter: Hunde, Freundschaft, Luft, Musik. Schreibe jedes Nomen mit einem Artikel und einem Adjektiv auf. Beispiel: Eis – das leckere Eis.", muster:"die schnellen Hunde, die alte Freundschaft, die frische Luft, die laute Musik" },
+    { type:"pick", id:"k7", title:"Groß oder klein?", prompt:"Tippe die richtige Schreibweise an.", lines:["Zur {*Belohnung|belohnung} bekam der Hund ein {*Leckerli|leckerli}.","Wir {Belohnen|*belohnen} ihn, wenn er brav ist.","Seine {*Krankheit|krankheit} ist zum Glück vorbei.","Der {Kranke|*kranke} Hase schläft viel.","Im Garten {*spielen|Spielen} zwei {*Katzen|katzen}."] },
+    { type:"quiz", id:"k8", title:"Fragen zur Groß- und Kleinschreibung", questions:[
+      open("Welche drei Arten von Wörtern schreibt man groß?", [["satzanf","anfang","anfaeng"],["name"],["nomen","substantiv"]], "Satzanfänge, Namen und Nomen."),
+      open("Nenne drei typische Endungen von Nomen.", [["heit","keit","=ung","schaft","=nis","=tum","=in"]], "Zum Beispiel -heit, -keit und -schaft.", 3),
+      mc("Wo steht der Begleiter eines Nomens?","Vor dem Nomen","Hinter dem Nomen","Immer am Satzende","Zwischen zwei Sätzen"),
+      mc("Welche Reihe enthält nur Begleiter, die vor Nomen stehen können?","ein, mein, im","und, oder, aber","laufen, gehen, sein","ich, du, wir"),
+      mc("Welches Wort muss man großschreiben?","ereignis","ereignen","gefährlich","niemals"),
+      mc("Welche Wörter stecken in „am“?","an dem","in dem","an das","auf dem"),
+      mc("Welches Genus haben Nomen mit der Endung -keit?","feminin","maskulin","neutrum","Das ist immer verschieden") ]},
+    { type:"write", id:"k9", extra:true, title:"Text richtig abschreiben", prompt:"Schreibe den Text in der richtigen Groß- und Kleinschreibung auf: „gestern ging paul mit seinem hamster in den park. eine alte frau lachte vor freude. der hamster hatte eine rote leine.“", muster:"Gestern ging Paul mit seinem Hamster in den Park. Eine alte Frau lachte vor Freude. Der Hamster hatte eine rote Leine." } ],
+  cards:[["Was schreibt man groß?","Satzanfänge, Namen und Nomen"],["Nomen-Endungen","-heit, -keit, -ung, -nis, -schaft, -tum, -in"],["Vier Begleiter von Nomen","Artikel, Adjektiv, Pronomen, Präposition"],["Artikel-Adjektiv-Probe","Artikel und Adjektiv davorsetzen: Luft → die frische Luft"],["gesund (als Nomen)","die Gesundheit"],["geheim (als Nomen)","das Geheimnis"],["erzählen (als Nomen)","die Erzählung"],["bereit (als Nomen)","die Bereitschaft"]],
+  test:[
+    Object.assign(inn("Bilde ein Nomen mit Artikel: „frech“ → …","die Frechheit","Frechheit"), { gross:true }), Object.assign(inn("Bilde ein Nomen mit Artikel: „beleidigen“ → …","die Beleidigung","Beleidigung"), { gross:true }), Object.assign(inn("Bilde ein Nomen mit Artikel: „freundlich“ → …","die Freundlichkeit","Freundlichkeit"), { gross:true }),
+    mc("Welche Endung haben nur Nomen?","-schaft","-lich","-ig","-en"),
+    mc("Welcher Satz ist richtig geschrieben?","Der kleine Hund bellt.","Der Kleine hund bellt.","der kleine Hund bellt.","Der kleine Hund Bellt."),
+    mc("Welcher Begleiter steht in „unser Pony“?","ein Pronomen","ein Artikel","ein Adjektiv","eine Präposition"),
+    mc("Welcher Begleiter steht in „bei Nacht“?","eine Präposition","ein Artikel","ein Adjektiv","ein Pronomen"),
+    mc("Warum schreibt man „Köln“ groß?","Es ist ein Name","Es ist ein Verb","Es ist ein Adjektiv","Es ist eine Präposition"),
+    mc("Welche Wörter schreibt man klein?","Verben und Adjektive","Namen","Nomen","Satzanfänge"),
+    open("Wie prüfst du, ob ein Wort ohne Begleiter ein Nomen ist?", [["probe","artikel","adjektiv"]], "Mit der Artikel-Adjektiv-Probe: Ich setze einen Artikel und ein Adjektiv davor.") ]
 }
 ];
 
+heftEinbauen(CHAPTERS);
+
 // ================= GROSSER ABSCHLUSSTEST =================
 const FINAL_EXAM = {
-  minutes: 35,
+  minutes: 40,
   grades: [[96,1,"sehr gut"],[80,2,"gut"],[60,3,"befriedigend"],[45,4,"ausreichend"],[16,5,"mangelhaft"],[0,6,"ungenügend"]],
   sections: [
   { title:"Märchenmerkmale", emoji:"🏰", ch:"maerchen", tasks:[
@@ -632,12 +692,12 @@ const FINAL_EXAM = {
     { t:"mark", pts:3, q:"Tippe alle sechs Nomen an.", lines:["Die *Königin fand im alten *Turm einen *Schlüssel.","Voller *Freude lief sie durch das *Tor in den *Garten."] },
     { t:"sort", pts:3, q:"Bestimme das Genus.", cats:[["m","maskulin"],["f","feminin"],["n","neutrum"]], items:[["Stern","m"],["Honig","m"],["Mütze","f"],["Prüfung","f"],["Schloss","n"],["Mädchen","n"]] },
     { t:"gap", pts:2, q:"Setze bestimmte oder unbestimmte Artikel ein.", lines:["Es war einmal [ein] König. [Der] König hatte [eine] Tochter. [Die] Tochter war klug."] },
-    P_(1, inn("Bilde den Plural: der Wald → die …","die Wälder","Wälder")),
+    { t:"gap", pts:3, gross:true, q:"Setze die Nomen zusammen und bilde den Plural. Schreibe immer den bestimmten Artikel dazu.", lines:["die Sonne + der Schirm → [der Sonnenschirm]","der Fisch + das Netz → [das Fischnetz]","Plural: der Wald → [die Wälder]"] },
     P_(1, inn("In welchem Numerus steht „die Perlen“?","Plural","im Plural")) ]},
   { title:"Pronomen", emoji:"🙋", ch:"pronomen", tasks:[
     { t:"sort", pts:3, q:"Personal- oder Possessivpronomen?", cats:[["p","Personalpronomen"],["o","Possessivpronomen"]], items:[["wir","p"],["es","p"],["du","p"],["mein","o"],["unser","o"],["deine","o"]] },
-    P_(1, inn("Ersetze „die Enten“ durch ein Personalpronomen.","sie")),
-    P_(1, inn("Setze ein Possessivpronomen ein: Ich suche … Heft.","mein","mein Heft")),
+    { t:"gap", pts:2, q:"Ersetze die Nomen in Klammern durch Personalpronomen.", lines:["Der Hund ist müde. [Er] (der Hund) schläft.","Ich suche [ihn] (den Hund) und gebe [ihm] (dem Hund) Futter.","Meine Freunde helfen mir. Ich danke [ihnen] (den Freunden)."] },
+    { t:"gap", pts:2, q:"Setze die Possessivpronomen im richtigen Kasus ein.", lines:["Ich helfe [meinem] Bruder. (mein)","Wir fahren mit [unserer|unsrer] Oma weg. (unser)"] },
     P_(1, inn("Setze ein Possessivpronomen ein: Die Königin trägt … Krone.","ihre","ihre Krone")),
     P_(1, mc("„Ihr habt gewonnen.“ – Was ist „ihr“?","Personalpronomen","Possessivpronomen","Präposition","Artikel")) ]},
   { title:"Präpositionen", emoji:"🧭", ch:"praepositionen", tasks:[
@@ -648,7 +708,7 @@ const FINAL_EXAM = {
     P_(1, open("Mit welcher Frage prüfst du, ob eine Präposition temporal ist?", [["=wann","wie lange"]], "Wann?")) ]},
   { title:"Adjektive und Komparation", emoji:"🎨", ch:"adjektive", tasks:[
     P_(3, open("Schreibe die Fachbegriffe für die drei Komparationsstufen auf.", [["positiv"],["komparativ"],["superlativ"]], "Positiv, Komparativ, Superlativ.")),
-    { t:"gap", pts:3, q:"Ergänze die Komparationsstufen.", lines:["jung – [jünger] – am [jüngsten]","gut – [besser] – am [besten]","hoch – [höher] – am [höchsten]"] },
+    { t:"gap", pts:3, q:"Setze die passenden Komparationsstufen ein.", lines:["Ein Hai ist [schwerer] als ein Hund, aber am [schwersten] ist der Wal. (schwer)","Mia ist [jünger] als Tom, aber am [jüngsten] ist Ben. (jung)","Tee ist [besser] als Saft, aber am [besten] ist Kakao. (gut)"] },
     { t:"sort", pts:3, q:"Bestimme die Komparationsstufe.", cats:[["p","Positiv"],["k","Komparativ"],["s","Superlativ"]], items:[["mehr","k"],["am kürzesten","s"],["dunkel","p"],["lieber","k"],["am meisten","s"],["reich","p"]] },
     { t:"pick", pts:2, q:"„Als“ oder „wie“?", lines:["Der Turm ist höher {*als|wie} das Haus. Das Haus ist so alt {als|*wie} der Turm."] },
     { t:"mark", pts:2, q:"Tippe die vier Adjektive an.", lines:["Der *freundliche Junge half den *kleinen Ameisen.","Im *dunklen Schloss war es *still."] } ]},
@@ -661,8 +721,12 @@ const FINAL_EXAM = {
   { title:"Die Tempora", emoji:"⏳", ch:"tempora", tasks:[
     { t:"sort", pts:4, q:"Bestimme das Tempus.", cats:[["ps","Präsens"],["pt","Präteritum"],["pf","Perfekt"],["fu","Futur I"]], items:[["Sie liest.","ps"],["Ihr fahrt.","ps"],["Er kam.","pt"],["Wir lachten.","pt"],["Ich habe gesungen.","pf"],["Du bist gefallen.","pf"],["Es wird schneien.","fu"],["Sie werden siegen.","fu"]] },
     { t:"gap", pts:3, q:"Setze „Er geht“ in die anderen Tempora.", lines:["Präteritum: Er [ging].","Perfekt: Er [ist] [gegangen].","Futur I: Er [wird] [gehen]."] },
-    { t:"gap", pts:3, q:"Setze die Verben im Präteritum ein.", lines:["Die Brüder [kamen] an einen See. (kommen)","Der Dummling [rettete] die Enten. (retten)","Die Enten [schwammen] davon. (schwimmen)"] },
+    { t:"gap", pts:5, q:"Setze die Infinitive in das angegebene Tempus.", lines:["Lena [liest] gern. (lesen, Präsens)","Gestern [fand] sie ein altes Buch. (finden, Präteritum)","Sie [erzählte] es Tom: (erzählen, Präteritum)","„Ich [habe] ein Geheimnis [entdeckt]. (entdecken, Perfekt)","Morgen [werde] ich dir alles [zeigen].“ (zeigen, Futur I)"] },
     P_(1, mc("In welchem Tempus stehen Märchen?","Präteritum","Perfekt","Futur I","Präsens")),
-    { t:"pick", pts:2, q:"Merksätze: Tippe das Richtige an.", lines:["Das Perfekt bildet man mit haben oder sein und dem {Infinitiv|*Partizip II}. Das Futur I bildet man mit {*werden|haben} und dem Infinitiv."] } ]}
+    { t:"pick", pts:2, q:"Merksätze: Tippe das Richtige an.", lines:["Das Perfekt bildet man mit haben oder sein und dem {Infinitiv|*Partizip II}. Das Futur I bildet man mit {*werden|haben} und dem Infinitiv."] } ]},
+  { title:"Groß- und Kleinschreibung", emoji:"🔠", ch:"grossklein", tasks:[
+    { t:"mark", pts:4, q:"Alles ist kleingeschrieben. Tippe die acht Wörter an, die man großschreiben muss.", lines:["*gestern sah *lena im *zoo einen *affen.","*er stahl ihr die *mütze und lachte vor *freude über seinen *streich."] },
+    { t:"gap", pts:3, gross:true, q:"Bilde Nomen mit einer passenden Endung. Schreibe sie mit Artikel auf.", lines:["dunkel → [die Dunkelheit]","ehrlich → [die Ehrlichkeit]","verletzen → [die Verletzung]"] },
+    { t:"sort", pts:2, q:"Welcher Begleiter steht vor dem Nomen?", cats:[["a","Artikel"],["p","Präposition"],["r","Pronomen"],["j","Adjektiv"]], items:[["dein Hund","r"],["bei Regen","p"],["die Maus","a"],["frisches Heu","j"]] } ]}
   ]
 };

@@ -31,7 +31,10 @@ function findAlt(ans, alt){
 }
 // Genaue Antwort (Wortformen, Fachbegriffe): nur Groß-/Kleinschreibung, Leerzeichen und Satzzeichen am Ende sind egal
 function clean(s){ return String(s).toLowerCase().replace(/[\u200b\u00ad]/g,"").replace(/\s+/g," ").replace(/[.!?,;]+$/,"").trim(); }
-function exact(list, v){ const x = clean(v); return x !== "" && list.some(a => clean(a) === x); }
+// gross = true: Nomen müssen in der Antwort großgeschrieben sein
+function exact(list, v, gross){ const x = clean(v), i = s => s.trim().split(/\s+/).pop()[0];
+  return x !== "" && list.some(a => clean(a) === x && (!gross || i(a) === i(a).toLowerCase() || i(v) === i(a))); }
+const GROSS_TIPP = "Achtung: Nomen schreibt man groß!";
 function solPlain(q){ return q.t === "mc" ? q.opts[q.a] : q.t === "in" ? q.a[0] : q.muster; }
 const NOAUTO = { type:"text", autocomplete:"off", autocapitalize:"off", autocorrect:"off", spellcheck:"false" };
 function checkOpen(q, answer){
@@ -353,14 +356,14 @@ function renderPracticeList(ch, c){
   const p = chP(ch.id);
   const item = (ex, i) => { const done = p.ex[ex.id];
     return el("button", { class:"exitem" + (done?" done":"") + (ex.extra?" extra":""), onclick:()=>openExercise(ch, ex, c) },
-      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}</small></span><span class="go">›</span>`); };
+      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}${ex.heft ? ` · <span class="heft">📗 wie Arbeitsheft ${ex.heft}</span>` : ""}</small></span><span class="go">›</span>`); };
   const pf = pflicht(ch), ex2 = ch.practice.filter(e => e.extra);
   c.appendChild(el("h3", { class:"exsechead" }, `⭐ Pflichtübungen <span>${pf.filter(e=>p.ex[e.id]).length} von ${pf.length} geschafft</span>`));
   const list = el("div", { class:"exlist" }); pf.forEach((ex, i) => list.appendChild(item(ex, i))); c.appendChild(list);
   if(ex2.length){ c.appendChild(el("h3", { class:"exsechead" }, `➕ Zusatzübungen <span>freiwillig – für Profis und wenn noch Zeit ist</span>`));
     const l2 = el("div", { class:"exlist" }); ex2.forEach((ex, i) => l2.appendChild(item(ex, i))); c.appendChild(l2); }
 }
-function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ quiz:"Fragen", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe", gap:"Lücken ausfüllen", mark:"Wörter im Text antippen", drill:"♾️ Trainer – jedes Mal neue Aufgaben" })[ex.type] || ""; }
+function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ quiz:"Fragen", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe", gap:"Lücken ausfüllen", mark:"Wörter im Text antippen", snake:"Wörter trennen", grid:"Wortgitter", drill:"♾️ Trainer – jedes Mal neue Aufgaben" })[ex.type] || ""; }
 
 function exShell(ch, ex, c){
   c.innerHTML = "";
@@ -368,6 +371,8 @@ function exShell(ch, ex, c){
   top.querySelector("button").onclick = () => renderPracticeList(ch, (c.innerHTML="", c));
   c.appendChild(top);
   if(ex.story) c.appendChild(el("div", {}, storyHtml(ex.story, "📖 Märchen lesen: " + STORIES[ex.story].title)));
+  if(ex.heft) c.appendChild(el("div", { class:"heftnote" }, `📗 Passt zum Arbeitsheft ${ex.heft}`));
+  if(ex.info){ const inf = el("div", {}, ex.info); c.appendChild(inf); mountDiagrams(inf); }
   const body = el("div", { class:"exbody" }); c.appendChild(body);
   return body;
 }
@@ -382,7 +387,7 @@ function finishBox(body, ch, ex, msg){
 
 function openExercise(ch, ex, c){
   const body = exShell(ch, ex, c);
-  ({ quiz:exQuiz, sort:exSort, order:exOrder, label:exLabel, pick:exPick, write:exWrite, gap:exGap, mark:exMark, drill:exQuiz })[ex.type](ch, ex, body);
+  ({ quiz:exQuiz, sort:exSort, order:exOrder, label:exLabel, pick:exPick, write:exWrite, gap:exGap, mark:exMark, snake:exSnake, grid:exGrid, drill:exQuiz })[ex.type](ch, ex, body);
 }
 
 // ---------- Fragen (offen + Auswahl) ----------
@@ -414,8 +419,8 @@ function questionWidget(q, onDone){
       if(w.dataset.done) return;
       if(!inp.value.trim()){ inp.focus(); inp.classList.add("shake"); setTimeout(()=>inp.classList.remove("shake"), 400); return; }
       w.dataset.done = "1"; inp.readOnly = true; btn.remove();
-      const ok = exact(q.a, inp.value);
-      w.appendChild(el("div", { class:"fb " + (ok?"ok":"bad") }, ok ? "Richtig! 👍" : `Nicht ganz. Richtig ist: <b>${esc(q.a[0])}</b>`));
+      const ok = exact(q.a, inp.value, q.gross);
+      w.appendChild(el("div", { class:"fb " + (ok?"ok":"bad") }, ok ? "Richtig! 👍" : `${q.gross && exact(q.a, inp.value) ? GROSS_TIPP : "Nicht ganz."} Richtig ist: <b>${esc(q.a[0])}</b>`));
       onDone(ok);
     };
     inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); btn.click(); } };
@@ -609,11 +614,11 @@ function exGap(ch, ex, body){
   let tries = 0;
   btn.onclick = () => {
     let right = 0; tries++;
-    gaps.forEach(g => { const ok = exact(g.a, g.inp.value); if(ok){ right++; g.inp.readOnly = true; } g.inp.classList.toggle("ok", ok); g.inp.classList.toggle("bad", !ok); });
+    gaps.forEach(g => { const ok = exact(g.a, g.inp.value, ex.gross); if(ok){ right++; g.inp.readOnly = true; } g.inp.classList.toggle("ok", ok); g.inp.classList.toggle("bad", !ok); });
     if(right === gaps.length){ row.remove(); fb.className = "fb ok"; fb.textContent = "Alles richtig! 👍"; finishBox(body, ch, ex, tries === 1 ? "Alles richtig – beim ersten Versuch!" : `Geschafft! (${tries} Versuche)`); }
-    else { sol.classList.remove("hidden"); fb.className = "fb maybe"; fb.textContent = `${right} von ${gaps.length} richtig. Die grünen stimmen schon – verbessere die roten.`; }
+    else { sol.classList.remove("hidden"); fb.className = "fb maybe"; fb.textContent = `${right} von ${gaps.length} richtig. Die grünen stimmen schon – verbessere die roten.` + (ex.gross && gaps.some(g => exact(g.a, g.inp.value) && !exact(g.a, g.inp.value, true)) ? " " + GROSS_TIPP : ""); }
   };
-  sol.onclick = () => { gaps.forEach(g => { if(!exact(g.a, g.inp.value)){ g.inp.value = g.a[0]; g.inp.classList.remove("bad"); g.inp.classList.add("shown"); } g.inp.readOnly = true; });
+  sol.onclick = () => { gaps.forEach(g => { if(!exact(g.a, g.inp.value, ex.gross)){ g.inp.value = g.a[0]; g.inp.classList.remove("bad"); g.inp.classList.add("shown"); } g.inp.readOnly = true; });
     row.innerHTML = ""; const again = el("button", { class:"btn" }, "Noch einmal versuchen"); again.onclick = () => openExercise(ch, ex, $("#tabc")); row.appendChild(again);
     fb.className = "fb maybe"; fb.textContent = "Die gelben Lücken sind Lösungen. Schau sie dir genau an und versuche die Übung noch einmal."; };
 }
@@ -634,6 +639,43 @@ function exMark(ch, ex, body){
     if(ws[i].ok){ b.classList.add("ok"); found++; cnt.textContent = `${found} von ${total} gefunden`; if(found === total) finishBox(body, ch, ex, errors===0 ? "Alle gefunden – ohne Fehler!" : `Alle gefunden! (${errors} Fehlversuch${errors===1?"":"e"})`); }
     else { errors++; b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"), 500); }
   }));
+}
+
+// ---------- Wörterschlange: erst trennen, dann Nomen antippen ----------
+function exSnake(ch, ex, body){
+  body.appendChild(el("p", { class:"note" }, ex.prompt));
+  const words = ex.words.map(w => ({ w:w.replace("*","").toUpperCase(), n:w[0] === "*" })), ends = new Set(); let pos = 0;
+  words.forEach(x => { pos += x.w.length; ends.add(pos - 1); }); ends.delete(pos - 1);
+  const cnt = el("div", { class:"prog" }), box = el("div", { class:"snake" }); body.append(cnt, box);
+  let left = ends.size, errors = 0; const show = () => { cnt.textContent = `${ends.size - left} von ${ends.size} Strichen gesetzt`; }; show();
+  [...words.map(x => x.w).join("")].forEach((l, i) => { const b = el("button", { type:"button" }, l); box.appendChild(b);
+    b.onclick = () => { if(b.classList.contains("cut")) return;
+      if(!ends.has(i)){ errors++; b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"), 500); return; }
+      b.classList.add("cut"); left--; show();
+      if(left) return;
+      body.appendChild(el("p", { class:"note" }, "Super, alle Wörter sind getrennt! Tippe jetzt alle Nomen an."));
+      const chips = el("div", { class:"chips" }); body.appendChild(chips); let nn = words.filter(x => x.n).length;
+      words.forEach(x => { const c = el("button", { class:"chip" }, x.w); chips.appendChild(c); c.onclick = () => { if(c.classList.contains("hit") || !nn) return;
+        if(!x.n){ errors++; c.classList.add("wrong"); setTimeout(()=>c.classList.remove("wrong"), 500); return; }
+        c.classList.add("hit"); if(--nn === 0) finishBox(body, ch, ex, errors ? `Geschafft! (${errors} Fehlversuch${errors===1?"":"e"})` : "Alles richtig – ohne Fehler!"); }; }); }; });
+}
+// ---------- Wortgitter: ersten und letzten Buchstaben antippen ----------
+function gridCells(rows, y1, x1, y2, x2){ if(y1 !== y2 && x1 !== x2) return []; const o = [], n = Math.max(Math.abs(y2-y1), Math.abs(x2-x1)), dy = Math.sign(y2-y1), dx = Math.sign(x2-x1); for(let k = 0; k <= n; k++) o.push([y1+k*dy, x1+k*dx]); return o; }
+function exGrid(ch, ex, body){
+  body.appendChild(el("p", { class:"note" }, ex.prompt));
+  const cnt = el("div", { class:"prog" }), g = el("div", { class:"wgrid", style:`grid-template-columns:repeat(${ex.rows[0].length},1fr)` }), list = el("div", { class:"chips" }), stop = el("button", { class:"btn ghost hidden" }, "Fertig – Rest zeigen"); body.append(cnt, g, list, stop);
+  const cell = (y, x) => g.children[y * ex.rows[0].length + x], found = new Set(); let first = null, done = false;
+  const show = () => { cnt.textContent = `${found.size} von ${ex.words.length} Nomen gefunden`; }; show();
+  const end = () => { done = true; stop.remove(); finishBox(body, ch, ex, `${found.size} Nomen gefunden!`); };
+  const mark = (cs, w, cls) => { cs.forEach(([y, x]) => cell(y, x).classList.add(cls)); list.appendChild(el("span", { class:"chip " + cls }, w)); };
+  ex.rows.forEach((r, y) => [...r].forEach((l, x) => { const b = el("button", { type:"button" }, l); g.appendChild(b);
+    b.onclick = () => { if(done) return; if(!first){ first = [y, x]; b.classList.add("sel"); return; }
+      const [y1, x1] = first; cell(y1, x1).classList.remove("sel"); first = null; if(y1 === y && x1 === x) return;
+      let cs = gridCells(ex.rows, y1, x1, y, x), w = cs.map(([a, c]) => ex.rows[a][c]).join(""); if(!ex.words.includes(w)) w = [...w].reverse().join("");
+      if(!ex.words.includes(w)){ b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"), 500); return; }
+      if(found.has(w)) return; found.add(w); mark(cs, w, "hit"); show();
+      if(found.size === ex.words.length) end(); else if(found.size >= ex.min) stop.classList.remove("hidden"); }; }));
+  stop.onclick = () => { ex.words.filter(w => !found.has(w)).forEach(w => { ex.rows.forEach((r, y) => [...r].forEach((_, x) => [[0,1],[1,0]].forEach(([dy, dx]) => { const cs = [...w].map((_, k) => [y+k*dy, x+k*dx]); if(cs.every(([a, c], k) => (ex.rows[a] || "")[c] === w[k])) mark(cs, w, "rest"); }))); }); end(); };
 }
 
 // ---------- Schreibaufgabe ----------
@@ -721,7 +763,7 @@ function renderTest(ch, c){
 }
 
 // ================= GROSSER ABSCHLUSSTEST =================
-const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v2";
+const EXAM_KEY = "deutsch-" + TOPIC.key + "-abschlusstest-v3";
 var examTimer = null;
 const EXAM_TASKS = [];
 FINAL_EXAM.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => EXAM_TASKS.push(Object.assign({ sec: si, id: "s"+si+"t"+ti }, t))));
@@ -752,8 +794,8 @@ function pointsTable(){
 function scoreTask(t, v){
   if(v == null) return 0;
   if(t.t === "mc") return v === t.a ? t.pts : 0;
-  if(t.t === "in") return exact(t.a, v) ? t.pts : 0;
-  if(t.t === "gap"){ const g = gapList(t); let c = 0; g.forEach((a, i) => { if(exact(a, v[i] || "")) c++; }); return Math.floor(c * t.pts / g.length + 1e-9); }
+  if(t.t === "in") return exact(t.a, v, t.gross) ? t.pts : 0;
+  if(t.t === "gap"){ const g = gapList(t); let c = 0; g.forEach((a, i) => { if(exact(a, v[i] || "", t.gross)) c++; }); return Math.floor(c * t.pts / g.length + 1e-9); }
   if(t.t === "mark"){ const ws = markWords(t), n = ws.filter(x => x.ok).length; let c = 0; v.forEach(i => { c += ws[i].ok ? 1 : -1; }); return Math.floor(Math.max(0, c) * t.pts / n + 1e-9); }
   if(t.t === "open"){
     const ans = norm(v); if(!ans) return 0;
